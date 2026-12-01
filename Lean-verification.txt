@@ -1,0 +1,7 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+Command: lean BreakEven.lean
+Source SHA-256: c07201d2dab310f0a97ec3ec43d5af9a8eb7b690da9964aec38b41a5435982d4
+Exit status: 0
+Compiler output:
+'Tigcast.batch24_positive_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Tigcast.batch24_break_even_iff' depends on axioms: [Classical.choice, propext, Quot.sound]

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\footnotesize]
+\node[anchor=east] at (3.9,-0.00) {Photo vs category median};
+\draw (5.860,-0.00) -- (9.462,-0.00); \draw (5.860,-0.10) -- (5.860,0.10); \draw (9.462,-0.10) -- (9.462,0.10);
+\fill[tigred] (7.560,-0.00) circle (0.075);
+\node[anchor=west] at (10.6,-0.00) {$-$0.015 ($-$0.040 to $+$0.014)};
+\node[anchor=east] at (3.9,-0.90) {Photo + tags vs tags};
+\draw (4.790,-0.90) -- (7.137,-0.90); \draw (4.790,-1.00) -- (4.790,-0.80); \draw (7.137,-1.00) -- (7.137,-0.80);
+\fill[tigred] (5.863,-0.90) circle (0.075);
+\node[anchor=west] at (10.6,-0.90) {$-$0.040 ($-$0.056 to $-$0.021)};
+\draw[tiggrey,densely dashed] (8.533,0.45) -- (8.533,-1.55);
+\draw (4.533,-1.55) -- (9.867,-1.55);
+\draw (4.533,-1.55) -- (4.533,-1.63) node[below] {$-$0.06};
+\draw (5.867,-1.55) -- (5.867,-1.63) node[below] {$-$0.04};
+\draw (7.200,-1.55) -- (7.200,-1.63) node[below] {$-$0.02};
+\draw (8.533,-1.55) -- (8.533,-1.63) node[below] {0.00};
+\draw (9.867,-1.55) -- (9.867,-1.63) node[below] {0.02};
+\node at (7.200,-2.30) {Change in MAE (units per initial shop)};
+\end{tikzpicture}

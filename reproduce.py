@@ -1,0 +1,244 @@
+"""Reproduce the Tigcast portfolio's synthetic experiments with Python 3 (stdlib).
+
+Run: python reproduce.py
+Writes numerical_results.json beside this file. Currency values are nominal IDR.
+No customer, sales or external microdata are needed.
+"""
+
+import json
+from functools import lru_cache
+from math import comb, fsum, isclose, sqrt
+from pathlib import Path
+from random import Random
+from statistics import mean, median, stdev
+
+
+PRICE = 150_000
+UNIT_COST = 100_000
+MAX_UNITS = 24
+HISTORY = (0.06, 0.22)
+WORLD_RATES = {
+    "Aligned": (0.06, 0.22),
+    "Uninformative": (0.14, 0.14),
+    "Conflicting": (0.22, 0.06),
+}
+REPEATS, SEED = 640, 27
+PILOT, FUTURE, STRENGTH = 40, 100, 10
+
+
+def binomial(n, rate):
+    return [comb(n, k) * rate ** k * (1 - rate) ** (n - k) for k in range(n + 1)]
+
+
+def predictive(n, alpha, beta):
+    """Adjacent-probability recurrence, independent of the course's log-Beta method."""
+    weights = [1.0]
+    for k in range(n):
+        ratio = ((n - k) / (k + 1)) * ((k + alpha) / (n - k - 1 + beta))
+        weights.append(weights[-1] * ratio)
+    normalizer = fsum(weights)
+    return [w / normalizer for w in weights]
+
+
+def order_values(probabilities):
+    """V(q+1)-V(q) = price * P(D>=q+1) - unit cost, beginning from V(0)=0."""
+    survival = fsum(probabilities)
+    values = [0.0]
+    for q in range(1, MAX_UNITS + 1):
+        survival -= probabilities[q - 1]
+        values.append(values[-1] + PRICE * survival - UNIT_COST)
+    return values
+
+
+def choose(values, minimum):
+    feasible = [0, *range(minimum, MAX_UNITS + 1)]
+    return max(feasible, key=values.__getitem__)  # smaller order wins exact ties
+
+
+@lru_cache(maxsize=None)
+def chosen_order(k, center, weight):
+    alpha = 1 + k + weight * center
+    beta = 1 + PILOT - k + weight * (1 - center)
+    return choose(order_values(predictive(FUTURE, alpha, beta)), 12)
+
+
+def group_options(rate, historical_center):
+    """Rows contain the regrets of the no-history, pooled, and group-matched policies."""
+    true_values = order_values(binomial(FUTURE, rate))
+    oracle = choose(true_values, 12)
+    centers_weights = [(0, 0), (mean(HISTORY), STRENGTH), (historical_center, STRENGTH)]
+    return [
+        [true_values[oracle] - true_values[chosen_order(k, c, m)] for c, m in centers_weights]
+        for k in range(PILOT + 1)
+    ]
+
+
+def finite_population(options, rates, column):
+    differences, local_regrets, historical_regrets, masses = [], [], [], []
+    for rate, rows in zip(rates, options):
+        for mass, row in zip(binomial(PILOT, rate), rows):
+            masses.append(mass / len(rates))
+            local_regrets.append(row[0])
+            historical_regrets.append(row[column])
+            differences.append(row[column] - row[0])
+    assert isclose(fsum(masses), 1.0, abs_tol=1e-12)
+
+    def expectation(values):
+        return fsum(m * v for m, v in zip(masses, values))
+
+    return {
+        "mean_regret_difference": expectation(differences),
+        "mean_local_regret": expectation(local_regrets),
+        "mean_historical_regret": expectation(historical_regrets),
+        "prob_less_regret": expectation(x < 0 for x in differences),
+        "prob_equal_regret": expectation(x == 0 for x in differences),
+        "prob_more_regret": expectation(x > 0 for x in differences),
+    }
+
+
+def analyze_world(rates):
+    options = [group_options(rate, center) for rate, center in zip(rates, HISTORY)]
+    rng = Random(SEED)  # common random stream restarted for each design world
+    paired = []
+    for _ in range(REPEATS):
+        g = rng.randrange(len(rates))
+        k = sum(rng.random() < rates[g] for _ in range(PILOT))
+        paired.append(options[g][k])
+    world = {}
+    for col, name in enumerate(("broad", "matched"), start=1):
+        delta = [row[col] - row[0] for row in paired]
+        average, sd = mean(delta), stdev(delta)
+        se = sd / sqrt(REPEATS)
+        world[name] = {
+            "simulation": {
+                "mean_regret_difference": average,
+                "standard_deviation": sd,
+                "median": median(delta),
+                "mcse": se,
+                "mc_interval_95": [average - 1.96 * se, average + 1.96 * se],
+                "less_equal_more_counts": [
+                    sum(x < 0 for x in delta), sum(x == 0 for x in delta), sum(x > 0 for x in delta)
+                ],
+            },
+            "enumeration": finite_population(options, rates, col),
+        }
+    return world
+
+
+def capstone(h, m):
+    """Three paid buyers in fifty; 200 next eligible buyers; zero current stock."""
+    center = 3 / h
+    alpha, beta = 4 + m * center, 48 + m * (1 - center)
+    pmf = predictive(200, alpha, beta)
+    value = order_values(pmf)[24]
+    expected = fsum(k * mass for k, mass in enumerate(pmf))
+    assert isclose(expected, 200 * alpha / (alpha + beta), abs_tol=1e-10)
+    return {"h": h, "m": m, "mean_buyers": expected, "value_order24": value,
+            "order": 24 if value > 0 else 0}
+
+
+PRIORS = {"uniform Beta(1,1)": (1, 1), "Jeffreys Beta(0.5,0.5)": (0.5, 0.5), "Beta(1,9), mean 10%": (1, 9)}
+
+
+@lru_cache(maxsize=None)
+def prior_order(k, a0, b0, center, weight):
+    """Order chosen after a pilot of k paid in PILOT, starting from Beta(a0, b0)."""
+    alpha = a0 + k + weight * center
+    beta = b0 + PILOT - k + weight * (1 - center)
+    return choose(order_values(predictive(FUTURE, alpha, beta)), 12)
+
+
+def plug_in_order(k):
+    """Treat the pilot rate k/n as the true buying rate (no prior)."""
+    return choose(order_values(binomial(FUTURE, k / PILOT)), 12)
+
+
+def expected_regret(rates, policy):
+    """Exact expected regret over two equally likely groups and all 41 pilot counts."""
+    total = 0.0
+    for rate, center in zip(rates, HISTORY):
+        true_values = order_values(binomial(FUTURE, rate))
+        best = true_values[choose(true_values, 12)]
+        for k, mass in enumerate(binomial(PILOT, rate)):
+            total += mass / len(rates) * (best - true_values[policy(k, center)])
+    return total
+
+
+def prior_sensitivity():
+    pooled = mean(HISTORY)
+    out = {}
+    for name, (a0, b0) in PRIORS.items():
+        rows = {}
+        for world, rates in WORLD_RATES.items():
+            local = expected_regret(rates, lambda k, c: prior_order(k, a0, b0, 0, 0))
+            rows[world] = {
+                "pilot_only_regret": local,
+                "pooled_change": expected_regret(rates, lambda k, c: prior_order(k, a0, b0, pooled, STRENGTH)) - local,
+                "matched_change": expected_regret(rates, lambda k, c: prior_order(k, a0, b0, c, STRENGTH)) - local,
+            }
+        aligned, conflicting = rows["Aligned"]["matched_change"], rows["Conflicting"]["matched_change"]
+        out[name] = {"prior": [a0, b0], "worlds": rows,
+                     "aligned_fraction_needed": conflicting / (conflicting - aligned)}
+    return out
+
+
+def simple_rules():
+    rules = {"plug_in_k_over_n": lambda k, c: plug_in_order(k),
+             "always_order_minimum_12": lambda k, c: 12,
+             "never_order": lambda k, c: 0}
+    return {name: {world: expected_regret(rates, rule) for world, rates in WORLD_RATES.items()}
+            for name, rule in rules.items()}
+
+
+def conflict_check():
+    """Section 5: probability of 3 or fewer paid in 50 if the borrowed rate were right."""
+    rows = []
+    for h in (10, 16, 17):
+        rho = 3 / h
+        rows.append({"h": h, "rho": rho,
+                     "binomial_at_rho": fsum(binomial(50, rho)[:4]),
+                     "history_only_prior_predictive": fsum(predictive(50, 1 + 5 * rho, 1 + 5 * (1 - rho))[:4])})
+    return rows
+
+
+def main():
+    worlds = {name: analyze_world(rates) for name, rates in WORLD_RATES.items()}
+    gains = {world: row["matched"]["enumeration"]["mean_regret_difference"]
+             for world, row in worlds.items()}
+    aligned_share = gains["Conflicting"] / (gains["Conflicting"] - gains["Aligned"])
+    assert isclose(worlds["Aligned"]["broad"]["enumeration"]["mean_regret_difference"],
+                   worlds["Conflicting"]["broad"]["enumeration"]["mean_regret_difference"])
+    checks = [(8, 5), (10, 0), (10, 5), (15, 5), (16, 5), (17, 5), (20, 5),
+              (24, 12.5), (25, 12.5), (25, 13), (30, 12.5), (30, 25), (40, 12.5)]
+    results = {
+        "design": {"seed": SEED, "repeats_per_world": REPEATS, "group_probability": 0.5,
+                   "pilot_n": PILOT, "future_n": FUTURE, "weight": STRENGTH,
+                   "historical_centers": HISTORY, "world_target_rates": WORLD_RATES,
+                   "currency": "IDR", "price": PRICE, "unit_cost": UNIT_COST, "budget": MAX_UNITS * UNIT_COST,
+                   "actions": "0 or any integer 12..24", "regret_difference": "historical policy minus local-only",
+                   "mc_interval": "descriptive Monte Carlo mean +/- 1.96 sample SD / sqrt(640)",
+                   "enumeration": "sum over two equally probable groups and 41 possible pilot counts"},
+        "worlds": worlds,
+        "exploratory_two_world_mixture": {
+            "aligned_fraction_at_equal_expected_matched_and_local_regret": aligned_share,
+            "definition": "aligned fraction; all other draws conflicting; no uninformative worlds",
+        },
+        "capstone_design": {"pilot_buyers": 3, "pilot_eligible": 50, "future_eligible": 200,
+                            "historical_units": 3, "historical_eligible": "h (assumed)",
+                            "actions": [0, 24], "weight_limit_for_this_pilot": 12.5,
+                            "weights_above_limit": "mathematical sensitivity only"},
+        "capstone": [capstone(h, m) for h, m in checks],
+        "prior_sensitivity": prior_sensitivity(),
+        "simple_rules": simple_rules(),
+        "conflict_check": conflict_check(),
+    }
+    uniform = results["prior_sensitivity"]["uniform Beta(1,1)"]["worlds"]
+    for world, row in worlds.items():
+        assert isclose(uniform[world]["matched_change"], row["matched"]["enumeration"]["mean_regret_difference"], abs_tol=1e-6)
+        assert isclose(uniform[world]["pooled_change"], row["broad"]["enumeration"]["mean_regret_difference"], abs_tol=1e-6)
+    out = Path(__file__).with_name("numerical_results.json")
+    out.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

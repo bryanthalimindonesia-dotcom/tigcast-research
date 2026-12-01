@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or the paper, please cite it as below."
+title: "Tigcast and the first stock order: When should a small clothing brand use sales data from another product?"
+type: software
+authors:
+  - family-names: Halim
+    given-names: Bryant Joshua
+date-released: 2026-12-01
+url: "https://tigcast.app/research"
+license: MIT
+preferred-citation:
+  type: report
+  title: "Tigcast and the first stock order: When should a small clothing brand use sales data from another product?"
+  authors:
+    - family-names: Halim
+      given-names: Bryant Joshua
+  year: 2026
+  month: 12
+  url: "https://tigcast.app/benchmarks/first-stock-order.pdf"

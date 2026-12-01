@@ -1,0 +1,47 @@
+# Tigcast and the first stock order
+
+Code and data for the working paper *Tigcast and the first stock order: when should a small clothing brand use sales data from another product?* by Bryant Joshua Halim (December 2026).
+
+A supplier may require a small brand to order at least 24 shirts before the brand has good evidence it can sell even 16. The paper turns a small paid pre-order into an order size with a beta-binomial forecast, a supplier minimum and a cash limit, then asks when borrowing sales history from an older product helps and when it hurts.
+
+- Paper: [Tigcast-and-the-first-stock-order.pdf](Tigcast-and-the-first-stock-order.pdf) (11 pages)
+- The tool built on it: https://tigcast.app/?lang=en (free; the demo needs no sign-up)
+
+## Reproduce the results
+
+Everything except the retail benchmark runs on Python 3's standard library.
+
+```
+python reproduce.py      # recreates numerical_results.json: Table 1 (three starting priors and the simple rules),
+                         # the Monte Carlo check (Table 3), the Section 5 example and its prior-data conflict check
+python make_figures.py   # rewrites figures/fig-*.tex from numerical_results.json and visuelle/RESULTS.json
+pdflatex tigcast.tex     # run twice; builds the paper from source, including the figures
+```
+
+`reproduce.py` sums every possible pilot outcome exactly, so its numbers carry no simulation error; the 640 random pilots (seed 27) are only a check on that. Running it recreates `numerical_results.json` byte for byte.
+
+## What is in here
+
+| Path | What it is |
+| --- | --- |
+| `reproduce.py` | The simulation study, the worked 24-shirt example and the conflict check |
+| `numerical_results.json` | Every number reported in the paper |
+| `make_figures.py`, `figures/` | The figures, generated from the results |
+| `tigcast.tex` | The paper's LaTeX source |
+| `visuelle/` | The retail benchmark (Section 6): code, protocol, tests and aggregate scores |
+| `check_visuelle.py` | Checks the benchmark scores quoted in the paper |
+| `BreakEven.lean`, `Lean-verification.txt` | A short formal check of the break-even arithmetic in Eq. (5) |
+
+The VISUELLE 2.0 input files are not included; request them from the dataset's authors (Skenderi et al., 2022). No seller records are used anywhere in this repository.
+
+## Cite
+
+See [CITATION.cff](CITATION.cff), or:
+
+> Halim, B. J. (2026). *Tigcast and the first stock order: When should a small clothing brand use sales data from another product?* Working paper. https://tigcast.app/benchmarks/first-stock-order.pdf
+
+## Licence
+
+Code: MIT (see [LICENSE](LICENSE)). Paper and figures: CC BY 4.0.
+
+Questions and corrections are welcome as GitHub issues or at official.tigcast@gmail.com.

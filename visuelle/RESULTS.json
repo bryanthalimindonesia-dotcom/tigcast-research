@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "source": "VISUELLE 2.0 / Nuna Lie",
+  "source_url": "https://humaticslab.github.io/forecasting/visuelle",
+  "scope": "One retailer in Italy, 2017\u20132019 seasons. Research only; not a forecast for another brand.",
+  "target": "Mean observed sales in the first two reported weekly bins across recorded initial-launch shops",
+  "primary_metric": "MAE in observed units per recorded initial shop",
+  "audit": {
+    "source_products": 5355,
+    "source_shop_rows": 106850,
+    "initial_shop_rows": 30132,
+    "shops": 110,
+    "seasons": [
+      "AW17",
+      "AW18",
+      "AW19",
+      "SS17",
+      "SS18",
+      "SS19"
+    ],
+    "photos": 5354,
+    "unreadable_photos": 1,
+    "embedding_dimensions": 576,
+    "duplicate_photo_cross_split": 0,
+    "extra_exact_photo_copies": 2,
+    "split_counts": {
+      "train": 3337,
+      "test": 1077,
+      "validation": 879,
+      "gap": 61,
+      "unreadable_photo": 1
+    },
+    "products_with_different_shop_dates": 4922,
+    "zero_total_shop_rows": 0
+  },
+  "cutoffs": {
+    "validation": "2018-11-26",
+    "test": "2019-05-27",
+    "label_maturity_days": 14
+  },
+  "encoder": {
+    "encoder": "torchvision MobileNetV3 Small IMAGENET1K_V1",
+    "dimensions": 576,
+    "count": 5354,
+    "source_count": 5355,
+    "unreadable_images": 1,
+    "torch": "2.15.0+cpu",
+    "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+    "weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f"
+  },
+  "methods": [
+    {
+      "id": "global",
+      "validation": {
+        "mae": 1.116011266060649,
+        "rmse": 1.5211107684794114,
+        "log_mae": 0.2743022259570679,
+        "rho": null
+      },
+      "weights": {},
+      "k": null,
+      "test": {
+        "mae": 0.9612108305897985,
+        "rmse": 1.2955140124471847,
+        "log_mae": 0.241491000052429,
+        "rho": null
+      },
+      "selected": false
+    },
+    {
+      "id": "category",
+      "validation": {
+        "mae": 1.1079881792586448,
+        "rmse": 1.487033799201689,
+        "log_mae": 0.2726939611167333,
+        "rho": 0.1259622433850319
+      },
+      "weights": {},
+      "k": null,
+      "test": {
+        "mae": 0.9420162618482649,
+        "rmse": 1.2611819426284934,
+        "log_mae": 0.23712994917176558,
+        "rho": 0.18492443671391076
+      },
+      "selected": false
+    },
+    {
+      "id": "tags_equal",
+      "groups": [
+        "category",
+        "color",
+        "fabric"
+      ],
+      "k": 150,
+      "weights": {
+        "category": 0.3333333333333333,
+        "color": 0.3333333333333333,
+        "fabric": 0.3333333333333333
+      },
+      "validation": {
+        "mae": 1.119749457505703,
+        "rmse": 1.5409257848882458,
+        "log_mae": 0.2755372323543143,
+        "rho": 0.12411177802148846
+      },
+      "test": {
+        "mae": 0.9662061377158143,
+        "rmse": 1.3076060130152742,
+        "log_mae": 0.2432052772953671,
+        "rho": 0.24877906286665707
+      },
+      "selected": false
+    },
+    {
+      "id": "tags_weighted",
+      "groups": [
+        "category",
+        "color",
+        "fabric"
+      ],
+      "k": 150,
+      "weights": {
+        "category": 0.4347315637752107,
+        "color": 0.11067103796057688,
+        "fabric": 0.4545973982642124
+      },
+      "validation": {
+        "mae": 1.101370031551119,
+        "rmse": 1.5099596215004896,
+        "log_mae": 0.2706401909226538,
+        "rho": 0.1819847300179252
+      },
+      "test": {
+        "mae": 0.947749415783322,
+        "rmse": 1.2812563425963195,
+        "log_mae": 0.23833891908492053,
+        "rho": 0.25159225140998753
+      },
+      "selected": false
+    },
+    {
+      "id": "image",
+      "groups": [
+        "image"
+      ],
+      "k": 50,
+      "weights": {
+        "image": 1.0
+      },
+      "validation": {
+        "mae": 1.0826721539272508,
+        "rmse": 1.4735354573780934,
+        "log_mae": 0.26602629342615813,
+        "rho": 0.15262714887689854
+      },
+      "test": {
+        "mae": 0.9274113244603505,
+        "rmse": 1.2379802106437463,
+        "log_mae": 0.23326485300719765,
+        "rho": 0.2167457941049523
+      },
+      "selected": true
+    },
+    {
+      "id": "tags_image_equal",
+      "groups": [
+        "category",
+        "color",
+        "fabric",
+        "image"
+      ],
+      "k": 50,
+      "weights": {
+        "category": 0.25,
+        "color": 0.25,
+        "fabric": 0.25,
+        "image": 0.25
+      },
+      "validation": {
+        "mae": 1.0977412535788817,
+        "rmse": 1.4867567151236887,
+        "log_mae": 0.26971447709510604,
+        "rho": 0.18053520881861984
+      },
+      "test": {
+        "mae": 0.9261484068732213,
+        "rmse": 1.244285695275114,
+        "log_mae": 0.23312178250083973,
+        "rho": 0.24192261780688898
+      },
+      "selected": false
+    },
+    {
+      "id": "tags_image_weighted",
+      "groups": [
+        "category",
+        "color",
+        "fabric",
+        "image"
+      ],
+      "k": 50,
+      "weights": {
+        "category": 0.0,
+        "color": 0.0,
+        "fabric": 0.0,
+        "image": 1.0
+      },
+      "validation": {
+        "mae": 1.0826721539272508,
+        "rmse": 1.4735354573780934,
+        "log_mae": 0.26602629342615813,
+        "rho": 0.15262714887689854
+      },
+      "test": {
+        "mae": 0.9274113244603505,
+        "rmse": 1.2379802106437463,
+        "log_mae": 0.23326485300719765,
+        "rho": 0.2167457941049523
+      },
+      "selected": false
+    },
+    {
+      "id": "context_equal",
+      "groups": [
+        "category",
+        "color",
+        "fabric",
+        "image",
+        "timing"
+      ],
+      "k": 150,
+      "weights": {
+        "category": 0.2,
+        "color": 0.2,
+        "fabric": 0.2,
+        "image": 0.2,
+        "timing": 0.2
+      },
+      "validation": {
+        "mae": 1.1047371133881194,
+        "rmse": 1.5070863714061942,
+        "log_mae": 0.27138505190367535,
+        "rho": 0.15900507953311704
+      },
+      "test": {
+        "mae": 0.9343936560476728,
+        "rmse": 1.2603420814780706,
+        "log_mae": 0.23497239621497418,
+        "rho": 0.24525931034355306
+      },
+      "selected": false
+    },
+    {
+      "id": "context_weighted",
+      "groups": [
+        "category",
+        "color",
+        "fabric",
+        "image",
+        "timing"
+      ],
+      "k": 50,
+      "weights": {
+        "category": 0.0,
+        "color": 0.0,
+        "fabric": 0.0,
+        "image": 1.0,
+        "timing": 0.0
+      },
+      "validation": {
+        "mae": 1.0826721539272508,
+        "rmse": 1.4735354573780934,
+        "log_mae": 0.26602629342615813,
+        "rho": 0.15262714887689854
+      },
+      "test": {
+        "mae": 0.9274113244603505,
+        "rmse": 1.2379802106437463,
+        "log_mae": 0.23326485300719765,
+        "rho": 0.2167457941049523
+      },
+      "selected": false
+    },
+    {
+      "id": "retrospective_equal",
+      "groups": [
+        "category",
+        "color",
+        "fabric",
+        "image",
+        "timing",
+        "price",
+        "trends"
+      ],
+      "k": 50,
+      "weights": {
+        "category": 0.14285714285714285,
+        "color": 0.14285714285714285,
+        "fabric": 0.14285714285714285,
+        "image": 0.14285714285714285,
+        "timing": 0.14285714285714285,
+        "price": 0.14285714285714285,
+        "trends": 0.14285714285714285
+      },
+      "validation": {
+        "mae": 1.104804057365885,
+        "rmse": 1.4994785726914768,
+        "log_mae": 0.2715914445569911,
+        "rho": 0.15074952812162581
+      },
+      "test": {
+        "mae": 0.9224674135976944,
+        "rmse": 1.2388942523180064,
+        "log_mae": 0.2322028409170043,
+        "rho": 0.27194030230344407
+      },
+      "selected": false
+    },
+    {
+      "id": "retrospective_weighted",
+      "groups": [
+        "category",
+        "color",
+        "fabric",
+        "image",
+        "timing",
+        "price",
+        "trends"
+      ],
+      "k": 50,
+      "weights": {
+        "category": 0.0,
+        "color": 0.0,
+        "fabric": 0.0,
+        "image": 1.0,
+        "timing": 0.0,
+        "price": 0.0,
+        "trends": 0.0
+      },
+      "validation": {
+        "mae": 1.0826721539272508,
+        "rmse": 1.4735354573780934,
+        "log_mae": 0.26602629342615813,
+        "rho": 0.15262714887689854
+      },
+      "test": {
+        "mae": 0.9274113244603505,
+        "rmse": 1.2379802106437463,
+        "log_mae": 0.23326485300719765,
+        "rho": 0.2167457941049523
+      },
+      "selected": false
+    }
+  ],
+  "selected": "image",
+  "paired_comparisons": {
+    "tags_image_weighted_minus_tags_weighted": {
+      "mae_difference": -0.020338091322971513,
+      "lower": -0.043750399083040833,
+      "upper": 0.007927021457665823,
+      "release_clusters": 30,
+      "bootstrap_repeats": 1000
+    },
+    "tags_image_equal_minus_tags_equal": {
+      "mae_difference": -0.040057730842592974,
+      "lower": -0.05615127376775185,
+      "upper": -0.02094559313424494,
+      "release_clusters": 30,
+      "bootstrap_repeats": 1000
+    },
+    "tags_weighted_minus_tags_equal": {
+      "mae_difference": -0.018456721932492304,
+      "lower": -0.030980869372926132,
+      "upper": -0.006496916285326569,
+      "release_clusters": 30,
+      "bootstrap_repeats": 1000
+    },
+    "tags_image_weighted_minus_tags_image_equal": {
+      "mae_difference": 0.00126291758712915,
+      "lower": -0.019295356410895158,
+      "upper": 0.024529427106773853,
+      "release_clusters": 30,
+      "bootstrap_repeats": 1000
+    },
+    "context_weighted_minus_context_equal": {
+      "mae_difference": -0.006982331587322214,
+      "lower": -0.027003725467607913,
+      "upper": 0.016629723944688847,
+      "release_clusters": 30,
+      "bootstrap_repeats": 1000
+    },
+    "image_minus_category": {
+      "mae_difference": -0.014604937387914444,
+      "lower": -0.040093952156586544,
+      "upper": 0.013929591741392825,
+      "release_clusters": 30,
+      "bootstrap_repeats": 1000
+    }
+  },
+  "split_dates": {
+    "train": {
+      "first": "2016-11-28",
+      "last": "2018-11-12"
+    },
+    "validation": {
+      "first": "2018-11-26",
+      "last": "2019-05-13"
+    },
+    "test": {
+      "first": "2019-05-27",
+      "last": "2019-12-30"
+    }
+  },
+  "source_sha256": {
+    "sales.csv": "79ed6a1ccf569b91b159e6bf7a1aa97f09e624f521e6cb2cddb557798686d502",
+    "price_discount_series.csv": "43ca8e38881da4898b7f3f72cf1b0061a8e8ef74eb739b205bbcbf4179cbf2f2",
+    "vis2_gtrends_data.csv": "f87881f5956913fda42453fe78b0c8f60dd5a3feb8d7205b25de14619a9e0225"
+  },
+  "protocol_sha256": "c1dbeb276489abf8e87eff2505e3129c47eb75286e2c22556f80530c411f216a",
+  "limitations": [
+    "Recorded shops/products exclude some zero-sale combinations; stockouts and exposure are not fully observed. This is observed sales, not latent demand.",
+    "Shop release dates differ. Only the earliest-release cohort defines the target; later shop launches are excluded.",
+    "Two reported weekly bins are treated as mature after 14 days; exact record-publication timestamps are not supplied.",
+    "Tags and product-photo capture times are not supplied. Launch-time availability is a retrospective assumption.",
+    "Price and Google Trends variants are retrospective sensitivities: price recording time and historical Trends vintages are unverified.",
+    "No exact photo duplicates cross splits; similar designs with different photos may remain.",
+    "Weights are selected for this smoother and validation period, not causal feature importance or universal fashion weights.",
+    "One frozen generic encoder is tested. A negative image result does not rule out other image representations.",
+    "Public results contain aggregates and original analysis code only. Data redistribution and commercial-image use permissions are not established.",
+    "No user-photo similarity is converted into Bayesian prior strength, buying probability or stock orders."
+  ]
+}

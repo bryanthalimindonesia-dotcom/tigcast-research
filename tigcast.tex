@@ -1,0 +1,263 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,headheight=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,graphicx,booktabs,caption,fancyhdr}
+\usepackage{tikz,pgfplots}\usetikzlibrary{shapes.geometric}\pgfplotsset{compat=1.18}
+\definecolor{tigred}{RGB}{163,32,40}\definecolor{tiggrey}{RGB}{105,112,118}
+\usepackage[hidelinks,unicode]{hyperref}
+\linespread{1.05}
+\setlength{\parindent}{1.5em}\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}\setlength{\intextsep}{10pt}
+\setcounter{topnumber}{3}\renewcommand{\topfraction}{.89}\renewcommand{\textfraction}{.08}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Preprint. December 2026.}\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.1ex plus -.3ex}{.8ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.3ex}{.45ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\newcommand{\Rp}{Rp}
+\urlstyle{same}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=-1
+\hypersetup{pdftitle={Tigcast and the first stock order},pdfauthor={Bryant Joshua Halim},pdfcreator={},pdfproducer={}}
+\begin{document}
+
+{\raggedright\fontsize{17}{19}\selectfont\bfseries Tigcast and the first stock order\par}
+
+{\raggedright\fontsize{12}{15}\selectfont A Methods and Simulation Study: When Should a Small Clothing Brand Use Sales Data From Another Product?\par}\vspace{6pt}
+
+\noindent\textbf{Bryant Joshua Halim}\\ Independent researcher \textperiodcentered{} \href{https://tigcast.app/}{tigcast.app} \textperiodcentered{} \href{mailto:bryanthalim.indonesia@gmail.com}{bryanthalim.indonesia@gmail.com}\par
+
+\begin{abstract}
+A supplier may require a small brand to order at least 24 shirts before the brand has good evidence that it can sell even 16. The paper explores how a stock rule based on a small prepaid pre-order converts into an order size. The paper also addresses the issue of when sales from previous versions of the product should be used as a basis for improving the accuracy of the stock rule. The stock rule includes a beta-binomial forecasting model for potential customers, a minimum requirement set by the supplier, and the amount of money available to purchase the products. It will then select the affordable order with the highest expected value. Using a simulation approach to evaluate the performance of the proposed stock rule using two different product categories that were equally probable to occur, each with a simulated 40-person paid pilot, it was found that if the history of the correct product category was borrowed, then the regret (the expected value given up compared with the best order at the true buying rate) associated with each decision made using the stock rule was reduced by \Rp41,894 per decision under a uniformly distributed prior. Conversely, if the history of the incorrect product category was borrowed, then the regret increased by \Rp60,760 per decision. When evaluating the performance of the proposed stock rule using either a Jeffreys prior or a weakly informative prior centered around 10\%, the reduction in regret was reduced to \Rp18,019 and \Rp9,934 per decision, respectively. Additionally, under these conditions, borrowing history only pays off if the match is right in more than about 83--84\% of launches, compared with 59\% under the uniform prior. Another example provided in the paper shows that changing one assumed historical shopper from 16 to 17 results in changing a recommendation to buy 24 shirts to zero shirts, even though the paid pilot remained unchanged. Furthermore, a chronological benchmark on 1,077 garments from one Italian retailer indicates that product photos did not predict early sales better than a category median, within sampling uncertainty. Therefore, the findings support making the borrowed assumption visible to the seller rather than having it defaulted to borrowing.
+\end{abstract}
+
+\noindent\textit{Keywords.} inventory decisions \textperiodcentered{} beta-binomial prediction \textperiodcentered{} power prior \textperiodcentered{} prior sensitivity \textperiodcentered{} apparel retail \textperiodcentered{} simulation
+
+\section{Introduction}
+
+I started Tigcast after I made an error with my stock from my clothing brand, Toothless Tiger. Most of a first batch of 15 shirts sold at a church event. I assumed that the demand for the product would continue, so I purchased 48 more shirts. As far as I can recall, I only sold 12 of those 48 shirts. The first batch indicated that people at the church function were willing to purchase my shirt. It said almost nothing about how many strangers would pay the same price. All these numbers are based on my memories and they motivate the research.
+
+As a rule, small brands have at least some form of data prior to placing a new order. Small brands may either provide samples of the product to customers, or they can review sales numbers for products that are similar. These methods assess different aspects. When a brand offers a paid pre-order, it will record the number of individuals who viewed the opportunity to purchase as well as the number of individuals who purchased the product. Therefore, the brand records a direct estimate of the rate at which people purchase the product. Sales records from stores provide the quantity of items purchased; however, these records do not include the number of individuals who viewed the product during its availability on store shelves. Firms can learn about total demand from a small sample of pre-orders and order only if the update is favourable (Chemla \& Tinn, 2020). Previous research has shown that advance information and pooling can assist in improving decision making regarding inventory (Mostard et al., 2011; Gupta \& Kallus, 2022). Small sellers still need to decide how much consideration should be given to sales of older products when the next order consumes the majority of their available capital.
+
+\emph{When can borrowing sales from an older product help to improve the next stock order, and what circumstances may cause the opposite to occur?}\par
+
+The first comparison of the study is a paired simulation that measures (in Rupiah) both the benefit of an accurate historical match and the cost of an incorrect historical match. This simulation is repeated with three different initial conditions (priors) and compared with three simple ordering rules. The second comparison of the study is a worked 24-shirt decision that determines the exact moment when the recommended action changes due to assuming a different historical shopper. Finally, the third comparison of the study is a held-out retail benchmark that determines if a product image can provide any value toward providing historical sales information. Figure~\ref{fig:flow} illustrates how the inputs are processed to produce the order decision. Sections 3 through 5 discuss the order decision process, while Section 6 discusses the use of historical sources.
+
+\begin{figure}[htbp]\centering\input{figures/fig-flow.tex}\caption{Tigcast uses a paid offer to create an order. The paid offer ($k$ paid out of $n$) updates the Beta$(a,b)$ buying rate that is used to predict the number of buyers from the next $N$ people. Value and cash are used to select the order. A previous rate $\rho$ may be included in the rate update with a weighting of $m$. Selling price, cash budget and supplier terms are required to complete the last step.}\label{fig:flow}\end{figure}
+
+\section{Related work}
+
+\textit{Learning demand while ordering.} Scarf (1959) introduced a Bayesian approach to solving an inventory decision problem where the demand distribution was unknown but could be estimated using sample data. Lariviere \& Porteus (1999) expanded on Scarf's work by considering the realistic situation where lost sales cannot be directly observed and therefore, the retailer must learn about demand from actual sales instead of demand. Jain, Rudi \& Wang (2015) demonstrated that the exact point in time when the product becomes out of stock provides a significant amount of the missing information. Tigcast is based upon this idea and treats sold-out launch events as being censored. Fisher \& Raman (1996) utilized early-season sales data to lower the cost of demand variability. Mostard et al.\ (2011) evaluated pre-order forecast accuracy versus expert opinion for a mail-order apparel business. They found that which source was superior depended on the types of products being sold. Tigcast applies a similar concept to the even more restrictive condition that the supplier order must occur prior to the selling window beginning.
+
+\textit{Ordering from little data.} Levi, Perakis \& Uichanco (2015) studied how to determine what is the best ordering based on only the observed sample. Besbes \& Mouchtaki (2023) provided a precise finite-sample study of this method and found that tens of observations can already perform well. The plug-in rule in Section 4 is the paid-pilot implementation of this method. In contrast, Natarajan, Sim \& Uichanco (2018) selected a robust ordering using some basic information about demand, such as its mean, spread and asymmetry. Gupta \& Kallus (2022) demonstrated that combining data from numerous small, independent problems can outperform solving them individually. Since the seller in our problem has both a single pilot and a single external source of information, the problem we face is more specific: whether or not to pool the external source with the pilot.
+
+\textit{Using historical information.} To reduce the impact of history, a common approach is to raise the likelihood of the historical data to a power between zero and one, which is the power prior used by Ibrahim \& Chen (2000). The reference weight used by Tigcast is also a power prior but with a constant weight. There are many different ways to determine the extent of historical information that will be incorporated; some of these are based on data-driven approaches. Robust mixture priors keep a vague component that takes over when history disagrees with the new data (Schmidli et al., 2014). The unit information prior developed by Jin \& Yin (2021) sets the amount of borrowing from summary statistics. A prior can be assessed for consistency with the observed data through its prior predictive distribution (Evans \& Moshonov, 2006). This investigation maintains the same weight throughout so that the assumption that changes the stock order stays visible. In addition, the investigation demonstrates how the conflict assessment tool can be used to identify potential risks associated with maintaining a single weight throughout.
+
+\section{Model and decision rule}
+
+\subsection{What counts as demand evidence}
+
+For a single item at a single price point, we define $n$ as the total number of unique individuals who were offered the opportunity to buy, and $k$ as the total number of these same individuals who actually bought the item. The seller has defined the method of counting $n$ prior to the release of the offer (e.g., the number of people who received a private pre-order link). Survey responses, likes, photo reactions etc., do not count towards $n$ or $k$. We define $N$ as the estimated number of additional potential buyers expected to enter the market during the next sales period. Pilot buyers are counted only once and are not included in $N$, and all buyers may purchase only one unit. This model assumes that there will be equal likelihood of purchase in both the pilot phase and the sales period. Any changes in channel, price, repeat exposure or availability could potentially invalidate this assumption.
+
+\subsection{Adding a historical reference}
+
+Let $\rho$ be a reference buying rate and $m$ its weight in effective observations. At $\rho = 0.20$ and $m = 10$, the reference will count as two buyer observations and eight non-buyer observations. If we begin with a Beta$(1,1)$ prior and then add the pilot observation data to this prior, we can obtain the posterior parameter values.
+\begin{equation}
+a = 1 + k + m\rho, \qquad b = 1 + n - k + m(1 - \rho).
+\end{equation}
+This is the power prior of Ibrahim \& Chen (2000) for a binomial reference, where the power is selected to represent $m$ observations. When $m=0$, the pilot only determines the update. The uniform starting prior has a mean of 0.50, which is higher than what most small sellers experience. Section 4.3 illustrates the impact of selecting this value. With a given probability of purchase ($p$), the number of future purchasers ($D$) will follow a binomial distribution. By averaging over the beta posterior, the beta-binomial forecast is generated.
+\begin{equation}
+\Pr(D = d \mid k, n) = \binom{N}{d}\frac{B(a + d,\, b + N - d)}{B(a, b)}, \qquad \mathbb{E}[D \mid k, n] = \frac{Na}{a + b},
+\end{equation}
+where $B$ represents the beta function. The forecast therefore includes both uncertainty about the rate and chance variation in how many future people buy.
+
+\subsection{Choosing a feasible order}
+
+The expected net value of an order when you have a cash budget $C$, a minimum amount to buy from your supplier $L$, a selling price of $r$ after paying all fees and the purchase cost of each unit as $c$; assuming there was no opening stock and therefore, with a batch of $q$ units available to sell, up to $q$ customers could be served; assuming that on time deliveries will occur, leftover items will have no value and there are no additional fees; the decision rule is
+\begin{equation}
+V(q) = r\,\mathbb{E}[\min(D, q)] - cq,
+\end{equation}
+\begin{equation}
+\mathcal{Q} = \{0\} \cup \{q \in \mathbb{N} : L \le q \le \lfloor C/c \rfloor\}, \qquad \hat q = \min \operatorname*{arg\,max}_{q \in \mathcal{Q}} V(q).
+\end{equation}
+If two order sizes have the same expected value, the smaller one is chosen. A seller who cannot risk losing money might want to use a more conservative strategy. If the total amount used by the minimum option equals the entire budget, then the only option available to purchase is $L$. Ordering $L$ is better than ordering nothing exactly when expected sales from $L$ exceed $cL/r$:
+\begin{equation}
+V(L) > 0 \iff \mathbb{E}[\min(D, L)] > cL/r.
+\end{equation}
+The expected number of units sold comes from what is in stock, but even if the average demand is high, there may be some units that do not get purchased.
+
+\section{Simulation study}
+
+\subsection{Design}
+
+A pilot reaches 40 people and a new group of 100 people will follow. Both product types have equal probability of being launched. Their historical buying rates are 6\% and 22\%. Each shirt sells for \Rp150,000 and has a cost of \Rp100,000. There is \Rp2.4 million available. The minimum number of units that can be ordered from the supplier is 12, therefore, the possible order sizes are 0 units and between 12 and 24 units. Section 5 utilizes a minimum of 24 units in order to isolate a single yes-or-no decision.
+
+Three strategies employ the beta-binomial rule. In the pilot only strategy, $m=0$. The pooled history strategy adds weight $m=10$ at the mean historical rate (14\%). The matched history strategy also adds weight $m=10$ but at the rate of the launch's own cohort. Three basic rules are employed as a standard against which other strategies may be compared: a plug-in rule that uses $k/n$ as the true rate, always ordering the minimum of 12, and never ordering.
+
+The same historical references are tested in three settings. The new customers can either use their existing rates, purchase at 14 percent in both groups, or switch their rates. For every method of evaluation, the benchmark order knows what the actual rate of purchases ($\theta$) is, however, it does face random demand. Regret is the expected value that a policy loses compared to that benchmark.
+\begin{equation}
+R_\theta(q) = \max_{s \in \mathcal{Q}} V_\theta(s) - V_\theta(q), \qquad \Delta = \mathbb{E}\bigl[R_\theta(\hat q_{\mathrm{hist}}) - R_\theta(\hat q_{\mathrm{pilot}})\bigr],
+\end{equation}
+where the expected value is averaged across both the group and the pilot. A negative $\Delta$ favours borrowing. To determine the results for each group, all 41 possible pilot counts (0 to 40) are weighted by their binomial probabilities. Because every possible pilot is summed exactly, the results contain no simulation error given the model. In order to assess the accuracy of the deterministic approach, we ran a separate analysis where we drew 640 paired pilots for each setting using random number generator seed 27. The results of this analysis provide Monte Carlo standard errors (Morris, White \& Crowther, 2019). We compared the deterministic and stochastic approaches in Appendix A.
+
+\subsection{Results under a uniform prior}
+
+When the rate was a match, the history was used and reduced the regret expected from \Rp119,294 to \Rp77,400 (Table~\ref{tab:regret}). However, the match did result in the exact same regret as the pilot only option in 73.6\% of the cases based on the likelihood of occurrence. If the rates were to be reversed, then the matched history would increase the regret by \Rp60,760. In both scenarios, the pooled history changed regret by the same \Rp2,938, due to the fact that exchanging two groups of equal probability results in no changes to the pooled rate.
+
+When both groups purchased at 14\%, pooling reduced regret by \Rp19,172 and matching reduced regret by \Rp6,227. The pooled rate was correct for both groups by construction. Separately, at a 14\% buying rate the best feasible order is the supplier minimum of 12 shirts, so the ``always order 12'' rule will have zero regret. This result is a consequence of the selected price levels and restrictions and does not demonstrate that this rule is generally applicable.
+
+\subsection{The starting prior and simple rules}
+
+The magnitude of the effect of borrowing is dependent on the initial prior. For example, the uniform prior assumes there will be one buyer and one non-buyer prior to receiving any data; this pulls a pilot's estimate toward 50\%. Since the actual rates are in the range of 6\% to 22\%, the policy based on only the pilot tends to order too much, so part of what history corrects is the prior itself. Table~\ref{tab:regret} compares two priors that pull estimates less towards 50\%. These are the Jeffreys prior, Beta$(0.5, 0.5)$, having the same mean but half the weight as the uniform prior, and a weakly informative prior centered around 10\%, Beta$(1, 9)$.
+
+When either prior is used, regret for the pilot-only policy decreases when the two groups' buying rates differ. Specifically, the regret decreases from \Rp119,294 to \Rp93,779 (under Jeffreys) or \Rp99,282 (under Beta$(1,9)$). The gain from matched history shrinks to \Rp18,019 or \Rp9,934. Conversely, the cost of a reversed match remains high, with costs ranging from \Rp85,985 to \Rp52,806. Pooling, which provided some assistance with a uniform prior, increases regret by \Rp30,440 or \Rp36,696 in these cases. However, pooling provides greater assistance when both groups make purchases at 14\%. There is no one prior that outperforms all others across all situations. For example, if both groups make purchases at 14\%, the Jeffreys prior results in a pilot-only policy regret of \Rp159,706; whereas the uniform prior results in a regret of \Rp119,206.
+
+The simple rules are an effective baseline. When there is a difference between the groups being analyzed, the plug-in rule will have a regret value of \Rp90,124 which is lower than the uniform prior pilot-only policy but greater than the matched historical data under the same prior (\Rp77,400). In the same settings, if we order the least amount possible every time, our regret will be \Rp289,820, while if we do not order anything, our regret will be \Rp438,583. If both groups purchase at a rate of 14\%, the plug-in rule will perform worse than all of the data-driven policies with a regret of \Rp186,301.
+
+\begin{table}[htbp]\caption{The expected regret of the pilot-only policy and the change in expected regret when history is added to that policy, expressed in Indonesian Rupiah (IDR) per decision, for each of three starting priors. Negative changes favour borrowing.}\label{tab:regret}
+\centering\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Starting prior & Setting & Pilot-only regret & Pooled $\Delta$ & Matched $\Delta$ \\\midrule
+Beta$(1,1)$ & Pattern holds (6\% / 22\%) & 119,294 & $-2{,}938$ & $-41{,}894$ \\
+ & Groups equal (14\% / 14\%) & 119,206 & $-19{,}172$ & $-6{,}227$ \\
+ & Pattern reverses (22\% / 6\%) & 119,294 & $-2{,}938$ & $+60{,}760$ \\\addlinespace
+Beta$(0.5,0.5)$ & Pattern holds & 93,779 & $+30{,}440$ & $-18{,}019$ \\
+ & Groups equal & 159,706 & $-75{,}177$ & $-54{,}767$ \\
+ & Pattern reverses & 93,779 & $+30{,}440$ & $+85{,}985$ \\\addlinespace
+Beta$(1,9)$ & Pattern holds & 99,282 & $+36{,}696$ & $-9{,}934$ \\
+ & Groups equal & 120,215 & $-65{,}322$ & $-33{,}269$ \\
+ & Pattern reverses & 99,282 & $+36{,}696$ & $+52{,}806$ \\\midrule
+\multicolumn{2}{@{}l}{Simple rules: regret} & Groups differ & Groups equal & \\\midrule
+Plug-in $k/n$ & & 90,124 & 186,301 & \\
+Always order 12 & & 289,820 & 0 & \\
+Never order & & 438,583 & 513,583 & \\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[htbp]\centering\resizebox{\linewidth}{!}{\input{figures/fig-regret.tex}}\caption{The change in expected regret for each decision (in thousands of Rupiah), relative to the pilot-only policy, using a uniform prior. Each diamond represents an average across all possible pilots. The open circles represent means of 640 randomly selected pilots, along with their 95\% approximate Monte Carlo intervals.}\label{fig:regret}\end{figure}
+
+\section{Sensitivity to the historical audience}
+
+A second example shows an input a seller often cannot measure: the audience behind an older product's sales. In this case, 3 out of 50 possible customers bought the item and 200 additional customers are expected. The price per shirt and amount of money available remain unchanged from the previous example, however, the minimum quantity required by the supplier is now 24 units. Therefore, the order costs either nothing or \Rp2.4 million. According to equation (5), if the seller orders the batch, they must sell on average more than 16 shirts in order to make the purchase worthwhile.
+
+A Beta$(4, 48)$ posterior distribution results from the pilot alone. This results in an average of 15.38 additional customers purchasing the item. Since there can be at most 24 shirts purchased, the average number of shirts sold would be 14.51. Thus, the batch has an expected value of $-$\Rp223,396 and the decision to wait applies. Consider the situation where a similar garment previously sold three units per shop in its first two weeks. If $h$ represents the assumed number of equivalent customers per store, then the implied rate of sales is $\rho = 3/h$. For $m = 5$ and $h = 10$, ordering 24 would result in an expected value of +\Rp223,154. If $h = 16$, then the expected value of ordering 24 would be +\Rp14,791. If $h = 17$, then the expected value of ordering 24 would be $-$\Rp6,838. In both cases, the pilot still has three paying customers. The reason for the change in sign for the expected value of ordering 24 is due to assumptions made by the seller regarding the audience of the older garment (Figure~\ref{fig:sensitivity}).
+
+The pilot also disagrees with the above reference. At $h=16$ the borrowed rate is $3/16$ (approximately 19\%). If this were the actual rate, then three or fewer buyers out of 50 would occur only about 1\% of the time. Under the broader historical-only prior Beta$(1+5\rho,\,1+5(1-\rho))$, it would happen approximately 9\% of the time. This type of prior predictive checking (Evans \& Moshonov, 2006) flags the cases in which a fixed weight is most risky, and when an adaptive approach to discounting historical data is more appropriate.
+
+Tigcast limits its weight to the lesser of 20 and 25\% of the pilot audience (12.5 in this pilot). With $n=50$, the limit restricts the historical information to less than approximately 20\% of the effective sample size of the posterior ($12.5/64.5$). The limit was a decision made by the designers of Tigcast, which limits how much impact history can have on the results. It was not based upon the data itself. Sellers that can't distinguish between 16 shoppers and 17 shoppers can see the case for waiting or running another paid offer.
+
+\begin{figure}[htbp]\centering\resizebox{\linewidth}{!}{\input{figures/fig-sensitivity.tex}}\caption{The same three paid buyers support different orders as the assumed historical audience changes. (a) Distributions of buyer counts and the 24 shirt limit for the pilot alone and with the reference at $h=16$ and $h=17$. (b) Best possible order based upon assumed shoppers, $h$, and weight, $m$; circles indicate $h=16$ and $h=17$ at weight 5, and the shaded area is in favor of ordering.}\label{fig:sensitivity}\end{figure}
+
+\section{Retail benchmark}
+
+In order to determine if a catalog has a history of rates for the purpose of borrowing, we must find out if the catalog is capable of providing such information. This section will answer this question. A catalogue records units sold per shop, not a buying rate. Therefore, to use the catalog to create a rate of purchase, we would need to know the number of people who could purchase the item ($h$), which as demonstrated in Section 5, is the determining factor in establishing a rate of purchase. However, even though the catalog cannot provide a rate of purchase, it may be able to help us predict what the relative demand for a new garment will be based upon its image and tags.
+
+VISUELLE 2.0 has sales, tagging and image data for 5,355 garments sold by Italian retailer Nuna Lie during six seasons from 2017 to 2019 (Skenderi et al., 2022). Sales are defined as the average number of units sold per shop during the first two weeks of the sale period of a product; only those shops which had the product available for purchase on its initial launch date are included. Training, validation and testing splits were made using the products' launch dates with 3,337 for training, 879 for validation and 1,077 for the final test set. Image features were extracted using a frozen MobileNetV3 Small model and tags consisted of category, color, and fabric. Predictions were based on the average log-transformed sales of the 50 closest training garments, a number chosen using the validation set. All steps involved in this process, including any exclusions, are described in the archive.
+
+On the 1,077 test items, the average absolute error for photo-only predictions was 0.927 units per store; compared with the category median (0.942) (Table~\ref{tab:retail}). This means that there was a difference of $-0.015$, with a 95\% confidence interval of $-0.040$ to $+0.014$, including zero. When photos were added to equal-weight tags, the error decreased by 0.040 ($-0.056$ to $-0.021$). However, tags alone performed worse than the category median. The confidence intervals are based on 1,000 bootstrap samples that keep garments launched on the same date together, across 30 launch dates. The results are based upon data collected from a single retailer during a single test period, and the dependent variable is sales while the item was in stock, as opposed to visits or lost sales. These results do not justify using photos to set a seller's buying rate.
+
+\begin{table}[htbp]\caption{The mean absolute errors of each method in units per initial shop for a period of two weeks. Each method was tested on the same 1,077 test items.}\label{tab:retail}
+\centering\small
+\begin{tabular}{@{}lrl@{}}\toprule
+Method & Test MAE & Information used at launch \\\midrule
+Global median & 0.961 & Training sales only \\
+Category median & 0.942 & Category \\
+Equal-weight tags & 0.966 & Category, colour and fabric \\
+Photo only & 0.927 & Catalogue photograph \\
+Equal-weight tags and photo & 0.926 & Tags and catalogue photograph \\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[htbp]\centering\resizebox{\linewidth}{!}{\input{figures/fig-retail.tex}}\caption{Paired differences in mean absolute error over the 1,077 held-out items (garments), with 95\% bootstrap confidence intervals based on the date of launch. A negative value indicates that the first method listed is better.}\label{fig:retail}\end{figure}
+
+\section{Discussion}
+
+\subsection{What a seller needs to know about a match}
+
+Suppose launches are either aligned or reversed and we denote by $w$ the share where the previous pattern is maintained. When $A$ denotes the aligned change in regret and $F$ the reversed change in regret, then matched history will outperform the pilot only when
+\begin{equation}
+wA + (1 - w)F < 0 \iff w > F/(F - A).
+\end{equation}
+Under the uniform prior, $A$ is approximately equal to $-$\Rp41,894 and $F$ is approximately equal to +\Rp60,760; thus history provides benefit to the seller when more than about 59\% of launches are aligned. With respect to the Jeffreys and Beta$(1,9)$ priors, the thresholds for providing benefit to the seller increase to approximately 83\% and 84\%. A seller would need to be right about the match roughly five times out of six. This research does not provide estimates for $w$ with respect to small apparel brands.
+
+\subsection{Limits of the evidence}
+
+The simulation operates under the assumption of independent behavior of each buyer as well as a constant amount of exposure to potential buyers over time. However, in reality, friends at a launch may buy together; ads could expose the same individual more than once; and the individuals attending a paid preview might vary significantly from those attending the subsequent general sale. Furthermore, historical rates within the simulation are precisely measured; conversely, a true reference rate is estimated and could be based upon an assumed population. Only one weight ($m = 10$), one pilot size, and one price structure were examined in this study. Additionally, the results are dependent upon the initial prior used. The benchmark represents only one Italian retailer. Neither analysis examines changes in profits for Indonesian sellers.
+
+\subsection{A prospective test on real offers}
+
+For every new offer, the seller records the price, the channel (or channels), the time period, the rule for counting $n$, expected reach, vendor terms, and what the seller intends to purchase. The pilot-only and history-assisted forecasts are ``locked'' into the exact same input as above; i.e., the source of $\rho$, the selected value for $m$, as well as the baseline values for both the plug-in forecast and the minimum order. After the sale window closes, the seller records the actual reach, the number of paid purchasers, total units sold, total refunds given, and when the item went out of stock. If there were no limit to the amount of product that could be pre-ordered, then demand above the planned order would be observable.
+
+For launches that did not sell out, the number of units sold is the same as the total amount of demand. Therefore, the excess units from each locked order and the associated profit can be calculated. The forecast comparison is made using three different criteria: absolute error, the extent to which the 80\% predictive interval covers the actual value, and a count forecast scoring rule (e.g., the ranked probability score; Czado, Gneiting \& Held, 2009; Gneiting \& Raftery, 2007). Launches that sold out are treated as censored because the actual demand was greater than or equal to the number of units sold. Therefore, these launches will be presented separately from other launches, rather than being ``filled in'' with data. If there are less than approximately ten launches included in the study, then the results should be described launch by launch without significance tests.
+
+\section{Conclusion}
+
+The use of an old garment for reference is viable for a small clothing company if they can demonstrate that the customer base for both garments is similar; however, the results from this study are more of a cautionary tale than a recommendation. When using a uniform prior, a correct match saved \Rp41,894 in expected regret per decision and a reversed one cost \Rp60,760. If the starting prior pulls a small pilot less towards 50\%, the savings from using an old garment decrease. Furthermore, history pays off only if the match is right in about five launches out of six. In addition, when the minimum purchase amount from the supplier consumes all available funds, a single assumed historical shopper can reverse a 24 shirt order, and the paid pilot remains unchanged. Real catalog data indicates that the product photo did no better than a category median, within sampling uncertainty. To provide the best possible data for future Toothless Tiger launches, it would be beneficial to record the number of paid buyers along with the number of distinct strangers who actually received the offer during the time period in which the product was in-stock. Recording this type of data would allow researchers to verify the assumptions on which future purchases are based.
+
+\section*{Ethics}
+
+The proposed study of sellers is using written consent. The name and email address of each buyer will not be recorded in any way. Only counts and dates are recorded. Sellers' brands are anonymized unless the seller gives permission to use the real name.
+
+\section*{Data and code availability}
+
+The code used to make decisions, the total results, the source of figures, and the retail evaluation process can be found at \url{https://tigcast.app/benchmarks/first-stock-order.zip}. The simulation is run using Python's Standard Library. Scoring the retail benchmark again will require using the VISUELLE 2.0 files, which can be obtained from the authors of the dataset. No records from sellers are used in the reported analyses.
+
+\section*{References}
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\raggedright
+\def\refitem#1{\par\hangindent=1.5em #1}
+
+\refitem{Besbes, O., \& Mouchtaki, O. (2023). How big should your data really be? Data-driven newsvendor: Learning one sample at a time. \emph{Management Science}, 69(10), 5848--5865. doi:10.1287/mnsc.2023.4725.}
+
+\refitem{Chemla, G., \& Tinn, K. (2020). Learning through crowdfunding. \emph{Management Science}, 66(5), 1783--1801.}
+
+\refitem{Czado, C., Gneiting, T., \& Held, L. (2009). Predictive model assessment for count data. \emph{Biometrics}, 65(4), 1254--1261. doi:10.1111/j.1541-0420.2009.01191.x.}
+
+\refitem{Evans, M., \& Moshonov, H. (2006). Checking for prior-data conflict. \emph{Bayesian Analysis}, 1(4), 893--914. doi:10.1214/06-BA129.}
+
+\refitem{Fisher, M., \& Raman, A. (1996). Reducing the cost of demand uncertainty through accurate response to early sales. \emph{Operations Research}, 44(1), 87--99. doi:10.1287/opre.44.1.87.}
+
+\refitem{Gneiting, T., \& Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association}, 102(477), 359--378. doi:10.1198/016214506000001437.}
+
+\refitem{Gupta, V., \& Kallus, N. (2022). Data pooling in stochastic optimization. \emph{Management Science}, 68(3), 1595--1615. doi:10.1287/mnsc.2020.3933.}
+
+\refitem{Ibrahim, J. G., \& Chen, M.-H. (2000). Power prior distributions for regression models. \emph{Statistical Science}, 15(1), 46--60. doi:10.1214/ss/1009212673.}
+
+\refitem{Jain, A., Rudi, N., \& Wang, T. (2015). Demand estimation and ordering under censoring: Stock-out timing is (almost) all you need. \emph{Operations Research}, 63(1), 134--150. doi:10.1287/opre.2014.1326.}
+
+\refitem{Jin, H., \& Yin, G. (2021). Unit information prior for adaptive information borrowing from multiple historical datasets. \emph{Statistics in Medicine}, 40(25), 5657--5672. doi:10.1002/sim.9146.}
+
+\refitem{Lariviere, M. A., \& Porteus, E. L. (1999). Stalking information: Bayesian inventory management with unobserved lost sales. \emph{Management Science}, 45(3), 346--363. doi:10.1287/mnsc.45.3.346.}
+
+\refitem{Levi, R., Perakis, G., \& Uichanco, J. (2015). The data-driven newsvendor problem: New bounds and insights. \emph{Operations Research}, 63(6), 1294--1306. doi:10.1287/opre.2015.1422.}
+
+\refitem{Morris, T. P., White, I. R., \& Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. \emph{Statistics in Medicine}, 38(11), 2074--2102. doi:10.1002/sim.8086.}
+
+\refitem{Mostard, J., Teunter, R., \& de Koster, R. (2011). Forecasting demand for single-period products: A case study in the apparel industry. \emph{European Journal of Operational Research}, 211(1), 139--147. doi:10.1016/j.ejor.2010.11.001.}
+
+\refitem{Natarajan, K., Sim, M., \& Uichanco, J. (2018). Asymmetry and ambiguity in newsvendor models. \emph{Management Science}, 64(7), 3146--3167. doi:10.1287/mnsc.2017.2773.}
+
+\refitem{Scarf, H. (1959). Bayes solutions of the statistical inventory problem. \emph{Annals of Mathematical Statistics}, 30(2), 490--508. doi:10.1214/aoms/1177706264.}
+
+\refitem{Schmidli, H., Gsteiger, S., Roychoudhury, S., O'Hagan, A., Spiegelhalter, D., \& Neuenschwander, B. (2014). Robust meta-analytic-predictive priors in clinical trials with historical control information. \emph{Biometrics}, 70(4), 1023--1032. doi:10.1111/biom.12242.}
+
+\refitem{Skenderi, G., Joppi, C., Denitto, M., Scarpa, B., \& Cristani, M. (2022). The multi-modal universe of fast-fashion: The Visuelle 2.0 benchmark. \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops}. doi:10.1109/CVPRW56347.2022.00245.}
+\par\endgroup
+
+\appendix
+\section{Monte Carlo check}
+
+Table~\ref{tab:mc} shows how the average results for each policy based on the uniform prior shown in Table~\ref{tab:regret} compare to the average results for 640 simulated pilot pairs for each setting. All three policies were tested with the same pilots, and the error bars (intervals) in Figure~\ref{fig:regret} show the simulated mean plus/minus 1.96 times the Monte Carlo standard error.
+
+\begin{table}[htbp]\caption{Exact versus simulated change in regret for each of the two different strategies, under the assumption that decisions were made with a uniform prior (rupiah per decision). MCSE is the Monte Carlo standard error of the simulated average.}\label{tab:mc}
+\centering\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Setting & Policy & Exact & Simulated & MCSE \\\midrule
+Pattern holds & Pooled & $-2{,}938$ & $-3{,}150$ & 825 \\
+ & Matched & $-41{,}894$ & $-45{,}871$ & 3,917 \\
+Groups equal & Pooled & $-19{,}172$ & $-20{,}199$ & 1,854 \\
+ & Matched & $-6{,}227$ & $-4{,}069$ & 6,237 \\
+Pattern reverses & Pooled & $-2{,}938$ & $-3{,}548$ & 814 \\
+ & Matched & $+60{,}760$ & $+58{,}829$ & 4,564 \\\bottomrule
+\end{tabular}\end{table}
+
+\end{document}

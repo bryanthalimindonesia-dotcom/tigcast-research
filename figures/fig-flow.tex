@@ -1,0 +1,9 @@
+\begin{tikzpicture}[box/.style={draw,minimum width=2.75cm,minimum height=1.05cm,align=center,font=\small},>=stealth]
+\node[box] (a) at (0,0) {Paid offer\\[-1pt]\footnotesize $k$ paid among $n$};
+\node[box] (b) at (3.45,0) {Update rate\\[-1pt]\footnotesize Beta$(a,b)$};
+\node[box] (c) at (6.9,0) {Predict buyers\\[-1pt]\footnotesize $N$ further people};
+\node[box] (d) at (10.35,0) {Choose order\\[-1pt]\footnotesize value and cash};
+\draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
+\draw[->,dashed,tiggrey] (3.45,-1.35) -- (b.south);
+\node[font=\footnotesize,text=tiggrey] at (3.45,-1.6) {optional historical rate $\rho$ and weight $m$};
+\end{tikzpicture}
