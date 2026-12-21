@@ -30,6 +30,23 @@ def binomial(n, rate):
     return [comb(n, k) * rate ** k * (1 - rate) ** (n - k) for k in range(n + 1)]
 
 
+def thin(pmf, theta):
+    """Forecast for people who buy at theta times the pilot's rate (binomial thinning).
+
+    Each buyer in the original forecast still buys with probability theta, so for a
+    beta-binomial forecast the later rate is theta * p. At theta = 1 the forecast is
+    returned unchanged, which keeps every other number in this file as it was.
+    """
+    if theta == 1:
+        return list(pmf)
+    out = [0.0] * len(pmf)
+    for x, mass in enumerate(pmf):
+        if mass:
+            for d, share in enumerate(binomial(x, theta)):
+                out[d] += mass * share
+    return out
+
+
 def predictive(n, alpha, beta):
     """Adjacent-probability recurrence, independent of the course's log-Beta method."""
     weights = [1.0]
@@ -201,6 +218,35 @@ def conflict_check():
     return rows
 
 
+LATER_RATES = (1, 0.9, 0.75, 0.5)
+
+
+def later_buyers():
+    """Section 5 example when people who see the shirt later are less keen than pre-order buyers.
+
+    theta is the later buyers' rate as a share of the pilot's rate; the paper's model is theta = 1.
+    break_even_theta is the theta at which ordering 24 is worth exactly zero.
+    """
+    rows = []
+    for h, m in ((10, 0), (10, 5), (16, 5), (17, 5)):
+        center = 3 / h
+        pmf = predictive(200, 4 + m * center, 48 + m * (1 - center))
+        values = {str(theta): order_values(thin(pmf, theta))[24] for theta in LATER_RATES}
+        row = {"h": h, "m": m, "value_order24": values}
+        if values["1"] > 0:  # the value rises with theta, so bisect for the break-even point
+            low, high = 0.0, 1.0
+            for _ in range(45):
+                mid = (low + high) / 2
+                if order_values(thin(pmf, mid))[24] < 0:
+                    low = mid
+                else:
+                    high = mid
+            row["break_even_theta"] = high
+        rows.append(row)
+    return {"model": "later buyers buy at theta times the pilot's rate (binomial thinning of the 200-person forecast)",
+            "rates": list(LATER_RATES), "rows": rows}
+
+
 def main():
     worlds = {name: analyze_world(rates) for name, rates in WORLD_RATES.items()}
     gains = {world: row["matched"]["enumeration"]["mean_regret_difference"]
@@ -231,7 +277,11 @@ def main():
         "prior_sensitivity": prior_sensitivity(),
         "simple_rules": simple_rules(),
         "conflict_check": conflict_check(),
+        "later_buyers": later_buyers(),
     }
+    for row in results["later_buyers"]["rows"]:  # theta = 1 must reproduce the Section 5 example exactly
+        same = next(c for c in results["capstone"] if (c["h"], c["m"]) == (row["h"], row["m"]))
+        assert row["value_order24"]["1"] == same["value_order24"]
     uniform = results["prior_sensitivity"]["uniform Beta(1,1)"]["worlds"]
     for world, row in worlds.items():
         assert isclose(uniform[world]["matched_change"], row["matched"]["enumeration"]["mean_regret_difference"], abs_tol=1e-6)

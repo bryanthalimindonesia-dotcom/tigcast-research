@@ -13,18 +13,23 @@ Everything except the retail benchmark runs on Python 3's standard library.
 
 ```
 python reproduce.py      # recreates numerical_results.json: Table 1 (three starting priors and the simple rules),
-                         # the Monte Carlo check (Table 3), the Section 5 example and its prior-data conflict check
+                         # the Monte Carlo check (Table 3), the Section 5 example, its prior-data conflict check
+                         # and the later-buyer check below
 python make_figures.py   # rewrites figures/fig-*.tex from numerical_results.json and visuelle/RESULTS.json
 pdflatex tigcast.tex     # run twice; builds the paper from source, including the figures
 ```
 
 `reproduce.py` sums every possible pilot outcome exactly, so its numbers carry no simulation error; the 640 random pilots (seed 27) are only a check on that. Running it recreates `numerical_results.json` byte for byte.
 
+## Later buyers
+
+The paper assumes the people who see the shirt after the pre-order buy at the same rate as the pre-order buyers. `later_buyers` in `numerical_results.json` reruns the Section 5 example when they buy at θ times that rate (binomial thinning of the 200-person forecast; θ = 1 is the paper's model and gives the same numbers). With h = 10 and m = 5, ordering 24 stops paying once θ falls below 0.881; with h = 16 it stops paying below 0.992. The same setting is in the Tigcast engine (version 0.3.0).
+
 ## What is in here
 
 | Path | What it is |
 | --- | --- |
-| `reproduce.py` | The simulation study, the worked 24-shirt example and the conflict check |
+| `reproduce.py` | The simulation study, the worked 24-shirt example, the conflict check and the later-buyer check |
 | `numerical_results.json` | Every number reported in the paper |
 | `make_figures.py`, `figures/` | The figures, generated from the results |
 | `tigcast.tex` | The paper's LaTeX source |
