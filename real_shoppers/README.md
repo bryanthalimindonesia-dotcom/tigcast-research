@@ -14,14 +14,14 @@ Split at 2014-07-04: 497 earlier products for fitting, 993 later ones for the sc
 
 | Prediction | Average guess | Inside its 80% range | It expects | RPS | Difference to today, 95% interval | 24 or nothing, per product |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Tigcast today, Beta(1, 1) | 15.6 | 75.6% | 84.9% | 5.02 |  | -Rp10,876 |
-| Beta(0.5, 0.5) | 13.9 | 76.7% | 84.8% | 4.65 | -0.37 (-0.45 to -0.28) | -Rp10,876 |
-| Beta(1, 9) | 13.5 | 77.6% | 85.0% | 4.29 | -0.73 (-0.85 to -0.61) | Rp49,245 |
-| Plug-in k/n | 12.2 | 36.6% | 87.6% | 5.29 | +0.27 (+0.10 to +0.45) | Rp49,245 |
-| Learned start | 11.7 | 77.8% | 85.1% | 3.88 | -1.13 (-1.35 to -0.90) | Rp49,245 |
-| Learned start, discounted | 11.4 | 86.1% | 84.4% | 3.78 | -1.24 (-1.52 to -0.92) | Rp78,852 |
+| Tigcast today, Beta(1, 1) | 15.6 | 75.6% | 84.9% | 5.02 |  | -$1.09 |
+| Beta(0.5, 0.5) | 13.9 | 76.7% | 84.8% | 4.65 | -0.37 (-0.45 to -0.28) | -$1.09 |
+| Beta(1, 9) | 13.5 | 77.6% | 85.0% | 4.29 | -0.73 (-0.85 to -0.61) | $4.92 |
+| Plug-in k/n | 12.2 | 36.6% | 87.6% | 5.29 | +0.27 (+0.10 to +0.45) | $4.92 |
+| Learned start | 11.7 | 77.8% | 85.1% | 3.88 | -1.13 (-1.35 to -0.90) | $4.92 |
+| Learned start, discounted | 11.4 | 86.1% | 84.4% | 3.78 | -1.24 (-1.52 to -0.92) | $7.89 |
 
-RPS is the ranked probability score, lower is better. The intervals come from 1,000 bootstrap samples of launch days.
+RPS is the ranked probability score, lower is better. The intervals come from 1,000 bootstrap samples of launch days. Money is in dollars here. The paper, the code and `RESULTS.json` count in rupiah, and $1 on this page stands for Rp10,000 there.
 
 **The model in use fails the rule fixed in advance.** It predicted 15.6 buyers in 200 and there were 10.6, so it was 48% too high. Its range held the real number for 75.6% of the products where it expected 84.9%. Two things go wrong:
 
@@ -34,23 +34,23 @@ Added after the first results: with the 250 people of every product put in rando
 
 ## What it does to orders
 
-Fixed in advance, the paper's own example: 24 shirts or none, the paid shirts made separately, Rp100,000 to make and Rp150,000 to buy.
+Fixed in advance, the paper's own example: 24 shirts or none, the paid shirts made separately, $10 to make and $15 to buy.
 
 | | Orders | Promised chance of a loss | Really lost, 95% interval | Earned per product |
 | --- | ---: | ---: | ---: | ---: |
-| Today | 348 | 18.0% | 46.8% (40% to 55%) | -Rp10,876 |
-| Careful | 142 | 28.0% | 20.4% (14% to 27%) | Rp78,852 |
+| Today | 348 | 18.0% | 46.8% (40% to 55%) | -$1.09 |
+| Careful | 142 | 28.0% | 20.4% (14% to 27%) | $7.89 |
 
-The careful version earned Rp89,728 more per product (95% interval Rp51,399 to Rp127,009).
+The careful version earned $8.97 more per product (95% interval $5.14 to $12.70).
 
 Not in the protocol, added after the first results: the website's own rule, where the paid shirts are part of the order, with 24 to 48 shirts or none, at the same prices.
 
 | | Orders | Promised chance of a loss | Really lost, 95% interval | Promised per order | Earned per order | Earned per product |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Today | 458 | 17.2% | 45.0% (39% to 52%) | Rp908,770 | Rp195,742 | Rp90,282 |
-| Careful | 348 | 25.4% | 28.4% (24% to 34%) | Rp565,352 | Rp540,948 | Rp189,577 |
+| Today | 458 | 17.2% | 45.0% (39% to 52%) | $90.88 | $19.57 | $9.03 |
+| Careful | 348 | 25.4% | 28.4% (24% to 34%) | $56.54 | $54.09 | $18.96 |
 
-The careful version earned Rp99,295 more per product (95% interval Rp72,815 to Rp124,592).
+The careful version earned $9.93 more per product (95% interval $7.28 to $12.46).
 
 ## Other sizes
 
@@ -87,4 +87,4 @@ python test_benchmark.py
 python benchmark.py --clicks yoochoose-clicks.dat --buys yoochoose-buys.dat --out RESULTS.json
 ```
 
-About a minute and a half and 1.5 GB of memory. The first file is 1.5 GB. At the end it prints the main numbers and says whether they are the same as in the `RESULTS.json` beside it.
+It takes two to three minutes and 1.5 GB of memory. The first file is 1.5 GB. At the end it prints the main numbers and says whether they are the same as in the `RESULTS.json` beside it.
