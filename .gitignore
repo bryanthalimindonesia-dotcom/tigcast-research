@@ -3,4 +3,5 @@ __pycache__/
 *.aux
 *.log
 *.out
+*.dat
 .DS_Store

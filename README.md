@@ -9,7 +9,7 @@ A supplier may require a small brand to order at least 24 shirts before the bran
 
 ## Reproduce the results
 
-Everything except the retail benchmark runs on Python 3's standard library.
+The paper's own numbers need only Python 3's standard library. The retail benchmark and the check on real shoppers need the packages in their `requirements.txt`.
 
 ```
 python reproduce.py      # recreates numerical_results.json: Table 1 (three starting priors and the simple rules),
@@ -25,6 +25,14 @@ pdflatex tigcast.tex     # run twice; builds the paper from source, including th
 
 The paper assumes the people who see the shirt after the pre-order buy at the same rate as the pre-order buyers. `later_buyers` in `numerical_results.json` reruns the Section 5 example when they buy at θ times that rate (binomial thinning of the 200-person forecast; θ = 1 is the paper's model and gives the same numbers). With h = 10 and m = 5, ordering 24 stops paying once θ falls below 0.881; with h = 16 it stops paying below 0.992. The same setting is in the Tigcast engine (version 0.3.0).
 
+## A check on real shoppers
+
+`real_shoppers/` tests this on the visits of one European online shop (RecSys Challenge 2015). For 993 new products, the first 50 visitors stand in for the pre-order and the next 200 for the later audience.
+
+The paper's model guessed too high. It expected 15.6 buyers in the second group and there were 10.6, so it was 48% off. About two thirds of that comes from the uniform starting prior. The rest comes from later visitors, who were 14% less keen. Of the 24-shirt orders the model advised, 47% lost money where it expected 18%. A more careful version, fitted on earlier products only, expected 11.4 buyers, and 20% of its orders lost money where it expected 28%.
+
+The rules were written down before the data was opened ([PROTOCOL.md](real_shoppers/PROTOCOL.md)). The [results](real_shoppers/README.md) say what was added afterwards. This is one web shop, so the careful version may be wrong for a small brand too. The PDF doesn't have this check yet.
+
 ## What is in here
 
 | Path | What it is |
@@ -34,10 +42,11 @@ The paper assumes the people who see the shirt after the pre-order buy at the sa
 | `make_figures.py`, `figures/` | The figures, generated from the results |
 | `tigcast.tex` | The paper's LaTeX source |
 | `visuelle/` | The retail benchmark (Section 6): code, protocol, tests and aggregate scores |
+| `real_shoppers/` | The check on real shoppers: rules, code, tests and totals |
 | `check_visuelle.py` | Checks the benchmark scores quoted in the paper |
 | `BreakEven.lean`, `Lean-verification.txt` | A short formal check of the break-even arithmetic in Eq. (5) |
 
-The VISUELLE 2.0 input files are not included; request them from the dataset's authors (Skenderi et al., 2022). No seller records are used anywhere in this repository.
+The VISUELLE 2.0 input files are not included; request them from the dataset's authors (Skenderi et al., 2022). The files of the [RecSys Challenge 2015](https://recsys.acm.org/recsys15/challenge/) are not included either (licence CC BY-NC-ND 4.0), only totals. No records from Indonesian sellers are used anywhere in this repository.
 
 ## Cite
 

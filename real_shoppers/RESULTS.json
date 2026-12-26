@@ -1,0 +1,8887 @@
+{
+ "made": "2026-12-26",
+ "source": "RecSys Challenge 2015, YOOCHOOSE",
+ "first click": "2014-04-01T03:00:00.124",
+ "last click": "2014-09-30T02:59:59.430",
+ "files": {
+  "clicks": 33003944,
+  "sessions": 9249729,
+  "products": 52739,
+  "buy rows": 1150753,
+  "buyers with a click on that product": 1049817,
+  "buyers without one": 0,
+  "session and product pairs": 26615576
+ },
+ "studies": [
+  {
+   "n": 50,
+   "N": 200,
+   "split date": "2014-07-04",
+   "straddling products left out": 488,
+   "learned start": [
+    1.0148,
+    18.3495
+   ],
+   "discount": 0.42,
+   "median days to person n": 4.0,
+   "median days to person n + N": 6.43,
+   "sets": {
+    "new, earlier": {
+     "rate in first group": 0.05235,
+     "rate in second group": 0.04025,
+     "later rate as a share of the first": [
+      0.7688,
+      [
+       0.6906,
+       0.861
+      ]
+     ],
+     "models": {
+      "Tigcast today, Beta(1, 1)": {
+       "products": 497,
+       "inside": 0.7243,
+       "expects inside": 0.8534,
+       "below": 0.2414,
+       "above": 0.0342,
+       "predicted average": 13.914,
+       "real average": 8.05,
+       "rps": 5.1482,
+       "orders": 141,
+       "earned per product": -136117,
+       "earned per order": -479787,
+       "inside, 95% interval": [
+        0.6699,
+        0.7754
+       ],
+       "promised chance of a loss": 0.1964,
+       "really lost": 0.7092,
+       "really lost, 95% interval": [
+        0.6467,
+        0.7643
+       ]
+      },
+      "Beta(0.5, 0.5)": {
+       "products": 497,
+       "inside": 0.7324,
+       "expects inside": 0.8528,
+       "below": 0.2052,
+       "above": 0.0624,
+       "predicted average": 12.226,
+       "real average": 8.05,
+       "rps": 4.7337,
+       "orders": 141,
+       "earned per product": -136117,
+       "earned per order": -479787,
+       "inside, 95% interval": [
+        0.6767,
+        0.7849
+       ],
+       "promised chance of a loss": 0.2388,
+       "really lost": 0.7092,
+       "really lost, 95% interval": [
+        0.6467,
+        0.7643
+       ],
+       "rps minus Tigcast today": -0.4145,
+       "its 95% interval": [
+        -0.5308,
+        -0.2944
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Beta(1, 9)": {
+       "products": 497,
+       "inside": 0.7485,
+       "expects inside": 0.8552,
+       "below": 0.2012,
+       "above": 0.0503,
+       "predicted average": 12.059,
+       "real average": 8.05,
+       "rps": 4.3035,
+       "orders": 97,
+       "earned per product": -62475,
+       "earned per order": -320103,
+       "inside, 95% interval": [
+        0.6942,
+        0.7957
+       ],
+       "promised chance of a loss": 0.1713,
+       "really lost": 0.6392,
+       "really lost, 95% interval": [
+        0.576,
+        0.7089
+       ],
+       "rps minus Tigcast today": -0.8447,
+       "its 95% interval": [
+        -1.0585,
+        -0.6599
+       ],
+       "earned minus Tigcast today, per product": 73642,
+       "earned difference, 95% interval": [
+        44693,
+        105999
+       ]
+      },
+      "Plug-in k/n": {
+       "products": 497,
+       "inside": 0.3441,
+       "expects inside": 0.8853,
+       "below": 0.3481,
+       "above": 0.3078,
+       "predicted average": 10.471,
+       "real average": 8.05,
+       "rps": 5.4509,
+       "orders": 97,
+       "earned per product": -62475,
+       "earned per order": -320103,
+       "inside, 95% interval": [
+        0.2967,
+        0.3988
+       ],
+       "promised chance of a loss": 0.0506,
+       "really lost": 0.6392,
+       "really lost, 95% interval": [
+        0.576,
+        0.7089
+       ],
+       "rps minus Tigcast today": 0.3028,
+       "its 95% interval": [
+        0.0594,
+        0.5619
+       ],
+       "earned minus Tigcast today, per product": 73642,
+       "earned difference, 95% interval": [
+        44693,
+        105999
+       ]
+      },
+      "Learned start": {
+       "products": 497,
+       "inside": 0.7746,
+       "expects inside": 0.8552,
+       "below": 0.1429,
+       "above": 0.0825,
+       "predicted average": 10.474,
+       "real average": 8.05,
+       "rps": 3.7146,
+       "orders": 97,
+       "earned per product": -62475,
+       "earned per order": -320103,
+       "inside, 95% interval": [
+        0.721,
+        0.8182
+       ],
+       "promised chance of a loss": 0.2485,
+       "really lost": 0.6392,
+       "really lost, 95% interval": [
+        0.576,
+        0.7089
+       ],
+       "rps minus Tigcast today": -1.4335,
+       "its 95% interval": [
+        -1.8188,
+        -1.099
+       ],
+       "earned minus Tigcast today, per product": 73642,
+       "earned difference, 95% interval": [
+        44693,
+        105999
+       ]
+      },
+      "Learned start, discounted": {
+       "products": 497,
+       "inside": 0.8873,
+       "expects inside": 0.8484,
+       "below": 0.0744,
+       "above": 0.0382,
+       "predicted average": 10.476,
+       "real average": 8.05,
+       "rps": 3.3176,
+       "orders": 50,
+       "earned per product": 6036,
+       "earned per order": 60000,
+       "inside, 95% interval": [
+        0.8462,
+        0.9271
+       ],
+       "promised chance of a loss": 0.2633,
+       "really lost": 0.48,
+       "really lost, 95% interval": [
+        0.36,
+        0.6
+       ],
+       "rps minus Tigcast today": -1.8305,
+       "its 95% interval": [
+        -2.401,
+        -1.3232
+       ],
+       "earned minus Tigcast today, per product": 142153,
+       "earned difference, 95% interval": [
+        100585,
+        184783
+       ]
+      }
+     },
+     "planner test": {
+      "Tigcast today, Beta(1, 1)": {
+       "orders": 201,
+       "promised chance of a loss": 0.1949,
+       "really lost": 0.592,
+       "really lost, 95% interval": [
+        0.5359,
+        0.6437
+       ],
+       "promised per order": 821746,
+       "earned per order": -210945,
+       "earned per product": -85312
+      },
+      "Beta(0.5, 0.5)": {
+       "orders": 141,
+       "promised chance of a loss": 0.1271,
+       "really lost": 0.5674,
+       "really lost, 95% interval": [
+        0.4945,
+        0.6482
+       ],
+       "promised per order": 1027161,
+       "earned per order": -84043,
+       "earned per product": -23843
+      },
+      "Beta(1, 9)": {
+       "orders": 141,
+       "promised chance of a loss": 0.1375,
+       "really lost": 0.5177,
+       "really lost, 95% interval": [
+        0.4464,
+        0.5929
+       ],
+       "promised per order": 950924,
+       "earned per order": 2837,
+       "earned per product": 805
+      },
+      "Plug-in k/n": {
+       "orders": 141,
+       "promised chance of a loss": 0.039,
+       "really lost": 0.6028,
+       "really lost, 95% interval": [
+        0.5289,
+        0.6723
+       ],
+       "promised per order": 1205359,
+       "earned per order": -156028,
+       "earned per product": -44266
+      },
+      "Learned start": {
+       "orders": 141,
+       "promised chance of a loss": 0.184,
+       "really lost": 0.4539,
+       "really lost, 95% interval": [
+        0.3664,
+        0.5482
+       ],
+       "promised per order": 786932,
+       "earned per order": 105674,
+       "earned per product": 29980
+      },
+      "Learned start, discounted": {
+       "orders": 141,
+       "promised chance of a loss": 0.2736,
+       "really lost": 0.4043,
+       "really lost, 95% interval": [
+        0.3189,
+        0.5
+       ],
+       "promised per order": 528031,
+       "earned per order": 222340,
+       "earned per product": 63078
+      },
+      "earned with the discounted start minus today, per product": [
+       148390,
+       [
+        99276,
+        203759
+       ]
+      ]
+     },
+     "rate by place in the queue": [
+      0.05235,
+      0.04225,
+      0.03924,
+      0.0398,
+      0.03972
+     ],
+     "order test": {
+      "always 24, per product": -1219920,
+      "never": 0,
+      "with hindsight, per product": 97183,
+      "products where 24 paid off": 57
+     },
+     "by k": [
+      {
+       "k": 0,
+       "products": 131,
+       "real average": 2.98,
+       "real 10 to 90%": [
+        0,
+        8
+       ],
+       "24 with the paid ones inside really lost": 0.977,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 3.85,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.947,
+        "24 loses": 0.977
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 1.96,
+        "range": [
+         0,
+         6
+        ],
+        "inside": 0.87,
+        "24 loses": 0.993
+       },
+       "Beta(1, 9)": {
+        "average": 3.33,
+        "range": [
+         0,
+         8
+        ],
+        "inside": 0.916,
+        "24 loses": 0.986
+       },
+       "Plug-in k/n": {
+        "average": 0.0,
+        "range": [
+         0,
+         0
+        ],
+        "inside": 0.267,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 2.93,
+        "range": [
+         0,
+         7
+        ],
+        "inside": 0.893,
+        "24 loses": 0.992
+       },
+       "Learned start, discounted": {
+        "average": 5.03,
+        "range": [
+         0,
+         12
+        ],
+        "inside": 0.969,
+        "24 loses": 0.948
+       }
+      },
+      {
+       "k": 1,
+       "products": 100,
+       "real average": 5.29,
+       "real 10 to 90%": [
+        1,
+        11
+       ],
+       "24 with the paid ones inside really lost": 0.95,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 7.69,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.88,
+        "24 loses": 0.874
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 5.88,
+        "range": [
+         1,
+         13
+        ],
+        "inside": 0.85,
+        "24 loses": 0.928
+       },
+       "Beta(1, 9)": {
+        "average": 6.67,
+        "range": [
+         1,
+         14
+        ],
+        "inside": 0.86,
+        "24 loses": 0.915
+       },
+       "Plug-in k/n": {
+        "average": 4.0,
+        "range": [
+         2,
+         7
+        ],
+        "inside": 0.54,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 5.81,
+        "range": [
+         1,
+         12
+        ],
+        "inside": 0.83,
+        "24 loses": 0.946
+       },
+       "Learned start, discounted": {
+        "average": 7.11,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.88,
+        "24 loses": 0.879
+       }
+      },
+      {
+       "k": 2,
+       "products": 65,
+       "real average": 8.66,
+       "real 10 to 90%": [
+        2,
+        19
+       ],
+       "24 with the paid ones inside really lost": 0.8,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 11.54,
+        "range": [
+         3,
+         21
+        ],
+        "inside": 0.831,
+        "24 loses": 0.668
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 9.8,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.877,
+        "24 loses": 0.754
+       },
+       "Beta(1, 9)": {
+        "average": 10.0,
+        "range": [
+         3,
+         19
+        ],
+        "inside": 0.815,
+        "24 loses": 0.75
+       },
+       "Plug-in k/n": {
+        "average": 8.0,
+        "range": [
+         5,
+         12
+        ],
+        "inside": 0.446,
+        "24 loses": 0.969
+       },
+       "Learned start": {
+        "average": 8.69,
+        "range": [
+         2,
+         16
+        ],
+        "inside": 0.815,
+        "24 loses": 0.821
+       },
+       "Learned start, discounted": {
+        "average": 9.19,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.877,
+        "24 loses": 0.774
+       }
+      },
+      {
+       "k": 3,
+       "products": 60,
+       "real average": 10.68,
+       "real 10 to 90%": [
+        2,
+        21
+       ],
+       "24 with the paid ones inside really lost": 0.583,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 15.38,
+        "range": [
+         6,
+         26
+        ],
+        "inside": 0.683,
+        "24 loses": 0.415
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 13.73,
+        "range": [
+         5,
+         24
+        ],
+        "inside": 0.717,
+        "24 loses": 0.502
+       },
+       "Beta(1, 9)": {
+        "average": 13.33,
+        "range": [
+         5,
+         23
+        ],
+        "inside": 0.717,
+        "24 loses": 0.515
+       },
+       "Plug-in k/n": {
+        "average": 12.0,
+        "range": [
+         8,
+         16
+        ],
+        "inside": 0.417,
+        "24 loses": 0.576
+       },
+       "Learned start": {
+        "average": 11.58,
+        "range": [
+         4,
+         20
+        ],
+        "inside": 0.717,
+        "24 loses": 0.615
+       },
+       "Learned start, discounted": {
+        "average": 11.27,
+        "range": [
+         3,
+         22
+        ],
+        "inside": 0.8,
+        "24 loses": 0.638
+       }
+      },
+      {
+       "k": 4,
+       "products": 44,
+       "real average": 10.77,
+       "real 10 to 90%": [
+        4,
+        17
+       ],
+       "24 with the paid ones inside really lost": 0.591,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 19.23,
+        "range": [
+         9,
+         31
+        ],
+        "inside": 0.591,
+        "24 loses": 0.205
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 17.65,
+        "range": [
+         7,
+         30
+        ],
+        "inside": 0.727,
+        "24 loses": 0.265
+       },
+       "Beta(1, 9)": {
+        "average": 16.67,
+        "range": [
+         7,
+         28
+        ],
+        "inside": 0.705,
+        "24 loses": 0.287
+       },
+       "Plug-in k/n": {
+        "average": 16.0,
+        "range": [
+         11,
+         21
+        ],
+        "inside": 0.432,
+        "24 loses": 0.117
+       },
+       "Learned start": {
+        "average": 14.46,
+        "range": [
+         6,
+         24
+        ],
+        "inside": 0.773,
+        "24 loses": 0.383
+       },
+       "Learned start, discounted": {
+        "average": 13.35,
+        "range": [
+         4,
+         25
+        ],
+        "inside": 0.864,
+        "24 loses": 0.486
+       }
+      },
+      {
+       "k": 5,
+       "products": 31,
+       "real average": 11.19,
+       "real 10 to 90%": [
+        6,
+        21
+       ],
+       "24 with the paid ones inside really lost": 0.645,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 23.08,
+        "range": [
+         11,
+         36
+        ],
+        "inside": 0.355,
+        "24 loses": 0.08
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 21.57,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.452,
+        "24 loses": 0.11
+       },
+       "Beta(1, 9)": {
+        "average": 20.0,
+        "range": [
+         10,
+         32
+        ],
+        "inside": 0.452,
+        "24 loses": 0.129
+       },
+       "Plug-in k/n": {
+        "average": 20.0,
+        "range": [
+         15,
+         26
+        ],
+        "inside": 0.065,
+        "24 loses": 0.008
+       },
+       "Learned start": {
+        "average": 17.34,
+        "range": [
+         8,
+         28
+        ],
+        "inside": 0.613,
+        "24 loses": 0.195
+       },
+       "Learned start, discounted": {
+        "average": 15.43,
+        "range": [
+         5,
+         28
+        ],
+        "inside": 0.871,
+        "24 loses": 0.338
+       }
+      }
+     ]
+    },
+    "new, later": {
+     "rate in first group": 0.06107,
+     "rate in second group": 0.05278,
+     "later rate as a share of the first": [
+      0.8644,
+      [
+       0.8111,
+       0.9255
+      ]
+     ],
+     "models": {
+      "Tigcast today, Beta(1, 1)": {
+       "products": 993,
+       "inside": 0.7563,
+       "expects inside": 0.8487,
+       "below": 0.1984,
+       "above": 0.0453,
+       "predicted average": 15.59,
+       "real average": 10.557,
+       "rps": 5.0181,
+       "orders": 348,
+       "earned per product": -10876,
+       "earned per order": -31034,
+       "inside, 95% interval": [
+        0.7301,
+        0.7852
+       ],
+       "promised chance of a loss": 0.1796,
+       "really lost": 0.4684,
+       "really lost, 95% interval": [
+        0.4016,
+        0.5468
+       ]
+      },
+      "Beta(0.5, 0.5)": {
+       "products": 993,
+       "inside": 0.7674,
+       "expects inside": 0.8484,
+       "below": 0.1672,
+       "above": 0.0655,
+       "predicted average": 13.935,
+       "real average": 10.557,
+       "rps": 4.6503,
+       "orders": 348,
+       "earned per product": -10876,
+       "earned per order": -31034,
+       "inside, 95% interval": [
+        0.7362,
+        0.8009
+       ],
+       "promised chance of a loss": 0.2189,
+       "really lost": 0.4684,
+       "really lost, 95% interval": [
+        0.4016,
+        0.5468
+       ],
+       "rps minus Tigcast today": -0.3678,
+       "its 95% interval": [
+        -0.4512,
+        -0.2825
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Beta(1, 9)": {
+       "products": 993,
+       "inside": 0.7764,
+       "expects inside": 0.85,
+       "below": 0.1591,
+       "above": 0.0645,
+       "predicted average": 13.511,
+       "real average": 10.557,
+       "rps": 4.2878,
+       "orders": 251,
+       "earned per product": 49245,
+       "earned per order": 194821,
+       "inside, 95% interval": [
+        0.749,
+        0.8047
+       ],
+       "promised chance of a loss": 0.1579,
+       "really lost": 0.3705,
+       "really lost, 95% interval": [
+        0.3025,
+        0.4411
+       ],
+       "rps minus Tigcast today": -0.7303,
+       "its 95% interval": [
+        -0.8462,
+        -0.6054
+       ],
+       "earned minus Tigcast today, per product": 60121,
+       "earned difference, 95% interval": [
+        38175,
+        85485
+       ]
+      },
+      "Plug-in k/n": {
+       "products": 993,
+       "inside": 0.3656,
+       "expects inside": 0.8764,
+       "below": 0.3353,
+       "above": 0.2991,
+       "predicted average": 12.213,
+       "real average": 10.557,
+       "rps": 5.293,
+       "orders": 251,
+       "earned per product": 49245,
+       "earned per order": 194821,
+       "inside, 95% interval": [
+        0.3319,
+        0.401
+       ],
+       "promised chance of a loss": 0.0397,
+       "really lost": 0.3705,
+       "really lost, 95% interval": [
+        0.3025,
+        0.4411
+       ],
+       "rps minus Tigcast today": 0.2748,
+       "its 95% interval": [
+        0.1043,
+        0.4479
+       ],
+       "earned minus Tigcast today, per product": 60121,
+       "earned difference, 95% interval": [
+        38175,
+        85485
+       ]
+      },
+      "Learned start": {
+       "products": 993,
+       "inside": 0.7784,
+       "expects inside": 0.8514,
+       "below": 0.1188,
+       "above": 0.1027,
+       "predicted average": 11.73,
+       "real average": 10.557,
+       "rps": 3.8837,
+       "orders": 251,
+       "earned per product": 49245,
+       "earned per order": 194821,
+       "inside, 95% interval": [
+        0.7522,
+        0.8047
+       ],
+       "promised chance of a loss": 0.2335,
+       "really lost": 0.3705,
+       "really lost, 95% interval": [
+        0.3025,
+        0.4411
+       ],
+       "rps minus Tigcast today": -1.1344,
+       "its 95% interval": [
+        -1.3495,
+        -0.8979
+       ],
+       "earned minus Tigcast today, per product": 60121,
+       "earned difference, 95% interval": [
+        38175,
+        85485
+       ]
+      },
+      "Learned start, discounted": {
+       "products": 993,
+       "inside": 0.861,
+       "expects inside": 0.8438,
+       "below": 0.0624,
+       "above": 0.0765,
+       "predicted average": 11.382,
+       "real average": 10.557,
+       "rps": 3.7776,
+       "orders": 142,
+       "earned per product": 78852,
+       "earned per order": 551408,
+       "inside, 95% interval": [
+        0.8386,
+        0.883
+       ],
+       "promised chance of a loss": 0.2804,
+       "really lost": 0.2042,
+       "really lost, 95% interval": [
+        0.1406,
+        0.2734
+       ],
+       "rps minus Tigcast today": -1.2405,
+       "its 95% interval": [
+        -1.5185,
+        -0.9234
+       ],
+       "earned minus Tigcast today, per product": 89728,
+       "earned difference, 95% interval": [
+        51399,
+        127009
+       ]
+      }
+     },
+     "planner test": {
+      "Tigcast today, Beta(1, 1)": {
+       "orders": 458,
+       "promised chance of a loss": 0.1719,
+       "really lost": 0.4498,
+       "really lost, 95% interval": [
+        0.3899,
+        0.5157
+       ],
+       "promised per order": 908770,
+       "earned per order": 195742,
+       "earned per product": 90282
+      },
+      "Beta(0.5, 0.5)": {
+       "orders": 348,
+       "promised chance of a loss": 0.1175,
+       "really lost": 0.3736,
+       "really lost, 95% interval": [
+        0.3181,
+        0.4361
+       ],
+       "promised per order": 1070890,
+       "earned per order": 390661,
+       "earned per product": 136908
+      },
+      "Beta(1, 9)": {
+       "orders": 348,
+       "promised chance of a loss": 0.1267,
+       "really lost": 0.3506,
+       "really lost, 95% interval": [
+        0.292,
+        0.4129
+       ],
+       "promised per order": 992632,
+       "earned per order": 449425,
+       "earned per product": 157503
+      },
+      "Plug-in k/n": {
+       "orders": 348,
+       "promised chance of a loss": 0.0348,
+       "really lost": 0.3879,
+       "really lost, 95% interval": [
+        0.3291,
+        0.4575
+       ],
+       "promised per order": 1255476,
+       "earned per order": 323563,
+       "earned per product": 113394
+      },
+      "Learned start": {
+       "orders": 348,
+       "promised chance of a loss": 0.167,
+       "really lost": 0.3103,
+       "really lost, 95% interval": [
+        0.2607,
+        0.3643
+       ],
+       "promised per order": 831248,
+       "earned per order": 515948,
+       "earned per product": 180816
+      },
+      "Learned start, discounted": {
+       "orders": 348,
+       "promised chance of a loss": 0.2545,
+       "really lost": 0.2845,
+       "really lost, 95% interval": [
+        0.2353,
+        0.3392
+       ],
+       "promised per order": 565352,
+       "earned per order": 540948,
+       "earned per product": 189577
+      },
+      "earned with the discounted start minus today, per product": [
+       99295,
+       [
+        72815,
+        124592
+       ]
+      ]
+     },
+     "rate by place in the queue": [
+      0.06107,
+      0.05915,
+      0.05273,
+      0.05041,
+      0.04884
+     ],
+     "order test": {
+      "always 24, per product": -943656,
+      "never": 0,
+      "with hindsight, per product": 205287,
+      "products where 24 paid off": 239
+     },
+     "by k": [
+      {
+       "k": 0,
+       "products": 213,
+       "real average": 2.94,
+       "real 10 to 90%": [
+        0,
+        8
+       ],
+       "24 with the paid ones inside really lost": 0.972,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 3.85,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.925,
+        "24 loses": 0.977
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 1.96,
+        "range": [
+         0,
+         6
+        ],
+        "inside": 0.883,
+        "24 loses": 0.993
+       },
+       "Beta(1, 9)": {
+        "average": 3.33,
+        "range": [
+         0,
+         8
+        ],
+        "inside": 0.915,
+        "24 loses": 0.986
+       },
+       "Plug-in k/n": {
+        "average": 0.0,
+        "range": [
+         0,
+         0
+        ],
+        "inside": 0.296,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 2.93,
+        "range": [
+         0,
+         7
+        ],
+        "inside": 0.897,
+        "24 loses": 0.992
+       },
+       "Learned start, discounted": {
+        "average": 5.03,
+        "range": [
+         0,
+         12
+        ],
+        "inside": 0.948,
+        "24 loses": 0.948
+       }
+      },
+      {
+       "k": 1,
+       "products": 175,
+       "real average": 5.69,
+       "real 10 to 90%": [
+        1,
+        13
+       ],
+       "24 with the paid ones inside really lost": 0.92,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 7.69,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.84,
+        "24 loses": 0.874
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 5.88,
+        "range": [
+         1,
+         13
+        ],
+        "inside": 0.817,
+        "24 loses": 0.928
+       },
+       "Beta(1, 9)": {
+        "average": 6.67,
+        "range": [
+         1,
+         14
+        ],
+        "inside": 0.829,
+        "24 loses": 0.915
+       },
+       "Plug-in k/n": {
+        "average": 4.0,
+        "range": [
+         2,
+         7
+        ],
+        "inside": 0.526,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 5.81,
+        "range": [
+         1,
+         12
+        ],
+        "inside": 0.806,
+        "24 loses": 0.946
+       },
+       "Learned start, discounted": {
+        "average": 7.11,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.84,
+        "24 loses": 0.879
+       }
+      },
+      {
+       "k": 2,
+       "products": 147,
+       "real average": 8.89,
+       "real 10 to 90%": [
+        2,
+        18
+       ],
+       "24 with the paid ones inside really lost": 0.769,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 11.54,
+        "range": [
+         3,
+         21
+        ],
+        "inside": 0.789,
+        "24 loses": 0.668
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 9.8,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.837,
+        "24 loses": 0.754
+       },
+       "Beta(1, 9)": {
+        "average": 10.0,
+        "range": [
+         3,
+         19
+        ],
+        "inside": 0.782,
+        "24 loses": 0.75
+       },
+       "Plug-in k/n": {
+        "average": 8.0,
+        "range": [
+         5,
+         12
+        ],
+        "inside": 0.401,
+        "24 loses": 0.969
+       },
+       "Learned start": {
+        "average": 8.69,
+        "range": [
+         2,
+         16
+        ],
+        "inside": 0.782,
+        "24 loses": 0.821
+       },
+       "Learned start, discounted": {
+        "average": 9.19,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.837,
+        "24 loses": 0.774
+       }
+      },
+      {
+       "k": 3,
+       "products": 110,
+       "real average": 11.78,
+       "real 10 to 90%": [
+        3,
+        23
+       ],
+       "24 with the paid ones inside really lost": 0.645,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 15.38,
+        "range": [
+         6,
+         26
+        ],
+        "inside": 0.782,
+        "24 loses": 0.415
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 13.73,
+        "range": [
+         5,
+         24
+        ],
+        "inside": 0.782,
+        "24 loses": 0.502
+       },
+       "Beta(1, 9)": {
+        "average": 13.33,
+        "range": [
+         5,
+         23
+        ],
+        "inside": 0.764,
+        "24 loses": 0.515
+       },
+       "Plug-in k/n": {
+        "average": 12.0,
+        "range": [
+         8,
+         16
+        ],
+        "inside": 0.409,
+        "24 loses": 0.576
+       },
+       "Learned start": {
+        "average": 11.58,
+        "range": [
+         4,
+         20
+        ],
+        "inside": 0.736,
+        "24 loses": 0.615
+       },
+       "Learned start, discounted": {
+        "average": 11.27,
+        "range": [
+         3,
+         22
+        ],
+        "inside": 0.827,
+        "24 loses": 0.638
+       }
+      },
+      {
+       "k": 4,
+       "products": 97,
+       "real average": 12.6,
+       "real 10 to 90%": [
+        4,
+        27
+       ],
+       "24 with the paid ones inside really lost": 0.577,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 19.23,
+        "range": [
+         9,
+         31
+        ],
+        "inside": 0.649,
+        "24 loses": 0.205
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 17.65,
+        "range": [
+         7,
+         30
+        ],
+        "inside": 0.722,
+        "24 loses": 0.265
+       },
+       "Beta(1, 9)": {
+        "average": 16.67,
+        "range": [
+         7,
+         28
+        ],
+        "inside": 0.701,
+        "24 loses": 0.287
+       },
+       "Plug-in k/n": {
+        "average": 16.0,
+        "range": [
+         11,
+         21
+        ],
+        "inside": 0.34,
+        "24 loses": 0.117
+       },
+       "Learned start": {
+        "average": 14.46,
+        "range": [
+         6,
+         24
+        ],
+        "inside": 0.68,
+        "24 loses": 0.383
+       },
+       "Learned start, discounted": {
+        "average": 13.35,
+        "range": [
+         4,
+         25
+        ],
+        "inside": 0.814,
+        "24 loses": 0.486
+       }
+      },
+      {
+       "k": 5,
+       "products": 59,
+       "real average": 15.68,
+       "real 10 to 90%": [
+        6,
+        27
+       ],
+       "24 with the paid ones inside really lost": 0.322,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 23.08,
+        "range": [
+         11,
+         36
+        ],
+        "inside": 0.644,
+        "24 loses": 0.08
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 21.57,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.712,
+        "24 loses": 0.11
+       },
+       "Beta(1, 9)": {
+        "average": 20.0,
+        "range": [
+         10,
+         32
+        ],
+        "inside": 0.695,
+        "24 loses": 0.129
+       },
+       "Plug-in k/n": {
+        "average": 20.0,
+        "range": [
+         15,
+         26
+        ],
+        "inside": 0.373,
+        "24 loses": 0.008
+       },
+       "Learned start": {
+        "average": 17.34,
+        "range": [
+         8,
+         28
+        ],
+        "inside": 0.78,
+        "24 loses": 0.195
+       },
+       "Learned start, discounted": {
+        "average": 15.43,
+        "range": [
+         5,
+         28
+        ],
+        "inside": 0.898,
+        "24 loses": 0.338
+       }
+      },
+      {
+       "k": 6,
+       "products": 50,
+       "real average": 14.7,
+       "real 10 to 90%": [
+        3,
+        28
+       ],
+       "24 with the paid ones inside really lost": 0.32,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 26.92,
+        "range": [
+         14,
+         41
+        ],
+        "inside": 0.44,
+        "24 loses": 0.025
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 25.49,
+        "range": [
+         13,
+         39
+        ],
+        "inside": 0.46,
+        "24 loses": 0.036
+       },
+       "Beta(1, 9)": {
+        "average": 23.33,
+        "range": [
+         12,
+         36
+        ],
+        "inside": 0.54,
+        "24 loses": 0.046
+       },
+       "Plug-in k/n": {
+        "average": 24.0,
+        "range": [
+         18,
+         30
+        ],
+        "inside": 0.28,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 20.23,
+        "range": [
+         10,
+         31
+        ],
+        "inside": 0.62,
+        "24 loses": 0.079
+       },
+       "Learned start, discounted": {
+        "average": 17.51,
+        "range": [
+         6,
+         31
+        ],
+        "inside": 0.84,
+        "24 loses": 0.213
+       }
+      },
+      {
+       "k": 7,
+       "products": 54,
+       "real average": 21.8,
+       "real 10 to 90%": [
+        11,
+        35
+       ],
+       "24 with the paid ones inside really lost": 0.056,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 30.77,
+        "range": [
+         17,
+         46
+        ],
+        "inside": 0.778,
+        "24 loses": 0.006
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 29.41,
+        "range": [
+         16,
+         44
+        ],
+        "inside": 0.796,
+        "24 loses": 0.009
+       },
+       "Beta(1, 9)": {
+        "average": 26.67,
+        "range": [
+         15,
+         40
+        ],
+        "inside": 0.796,
+        "24 loses": 0.013
+       },
+       "Plug-in k/n": {
+        "average": 28.0,
+        "range": [
+         22,
+         34
+        ],
+        "inside": 0.333,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 23.11,
+        "range": [
+         12,
+         35
+        ],
+        "inside": 0.815,
+        "24 loses": 0.026
+       },
+       "Learned start, discounted": {
+        "average": 19.6,
+        "range": [
+         8,
+         33
+        ],
+        "inside": 0.833,
+        "24 loses": 0.12
+       }
+      },
+      {
+       "k": 8,
+       "products": 27,
+       "real average": 18.85,
+       "real 10 to 90%": [
+        8,
+        37
+       ],
+       "24 with the paid ones inside really lost": 0.074,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 34.62,
+        "range": [
+         20,
+         50
+        ],
+        "inside": 0.407,
+        "24 loses": 0.001
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 33.33,
+        "range": [
+         19,
+         49
+        ],
+        "inside": 0.444,
+        "24 loses": 0.002
+       },
+       "Beta(1, 9)": {
+        "average": 30.0,
+        "range": [
+         17,
+         44
+        ],
+        "inside": 0.556,
+        "24 loses": 0.003
+       },
+       "Plug-in k/n": {
+        "average": 32.0,
+        "range": [
+         25,
+         39
+        ],
+        "inside": 0.185,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 25.99,
+        "range": [
+         15,
+         38
+        ],
+        "inside": 0.63,
+        "24 loses": 0.007
+       },
+       "Learned start, discounted": {
+        "average": 21.68,
+        "range": [
+         9,
+         36
+        ],
+        "inside": 0.741,
+        "24 loses": 0.06
+       }
+      },
+      {
+       "k": 9,
+       "products": 21,
+       "real average": 23.62,
+       "real 10 to 90%": [
+        15,
+        32
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 38.46,
+        "range": [
+         23,
+         55
+        ],
+        "inside": 0.571,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 37.25,
+        "range": [
+         22,
+         53
+        ],
+        "inside": 0.619,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 33.33,
+        "range": [
+         20,
+         48
+        ],
+        "inside": 0.81,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 36.0,
+        "range": [
+         29,
+         43
+        ],
+        "inside": 0.286,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 28.88,
+        "range": [
+         17,
+         42
+        ],
+        "inside": 0.81,
+        "24 loses": 0.001
+       },
+       "Learned start, discounted": {
+        "average": 23.76,
+        "range": [
+         11,
+         39
+        ],
+        "inside": 0.952,
+        "24 loses": 0.026
+       }
+      }
+     ]
+    },
+    "new, all": {
+     "rate in first group": 0.05201,
+     "rate in second group": 0.04429,
+     "later rate as a share of the first": [
+      0.8516,
+      [
+       0.8101,
+       0.8987
+      ]
+     ],
+     "models": {
+      "Tigcast today, Beta(1, 1)": {
+       "products": 1978,
+       "inside": 0.7674,
+       "expects inside": 0.8545,
+       "below": 0.1941,
+       "above": 0.0384,
+       "predicted average": 13.848,
+       "real average": 8.859,
+       "rps": 4.6579,
+       "orders": 564,
+       "earned per product": -47169,
+       "earned per order": -165426,
+       "inside, 95% interval": [
+        0.7462,
+        0.7899
+       ],
+       "promised chance of a loss": 0.1882,
+       "really lost": 0.5426,
+       "really lost, 95% interval": [
+        0.4889,
+        0.6004
+       ]
+      },
+      "Beta(0.5, 0.5)": {
+       "products": 1978,
+       "inside": 0.7755,
+       "expects inside": 0.854,
+       "below": 0.1643,
+       "above": 0.0602,
+       "predicted average": 12.159,
+       "real average": 8.859,
+       "rps": 4.2667,
+       "orders": 564,
+       "earned per product": -47169,
+       "earned per order": -165426,
+       "inside, 95% interval": [
+        0.7512,
+        0.8004
+       ],
+       "promised chance of a loss": 0.2291,
+       "really lost": 0.5426,
+       "really lost, 95% interval": [
+        0.4889,
+        0.6004
+       ],
+       "rps minus Tigcast today": -0.3912,
+       "its 95% interval": [
+        -0.4462,
+        -0.3308
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Beta(1, 9)": {
+       "products": 1978,
+       "inside": 0.7851,
+       "expects inside": 0.8559,
+       "below": 0.1593,
+       "above": 0.0556,
+       "predicted average": 12.002,
+       "real average": 8.859,
+       "rps": 3.958,
+       "orders": 396,
+       "earned per product": 11982,
+       "earned per order": 59848,
+       "inside, 95% interval": [
+        0.7646,
+        0.8059
+       ],
+       "promised chance of a loss": 0.1638,
+       "really lost": 0.4444,
+       "really lost, 95% interval": [
+        0.3876,
+        0.5064
+       ],
+       "rps minus Tigcast today": -0.6999,
+       "its 95% interval": [
+        -0.7813,
+        -0.6057
+       ],
+       "earned minus Tigcast today, per product": 59151,
+       "earned difference, 95% interval": [
+        43719,
+        75081
+       ]
+      },
+      "Plug-in k/n": {
+       "products": 1978,
+       "inside": 0.365,
+       "expects inside": 0.8869,
+       "below": 0.3155,
+       "above": 0.3195,
+       "predicted average": 10.402,
+       "real average": 8.859,
+       "rps": 4.8969,
+       "orders": 396,
+       "earned per product": 11982,
+       "earned per order": 59848,
+       "inside, 95% interval": [
+        0.342,
+        0.3875
+       ],
+       "promised chance of a loss": 0.0437,
+       "really lost": 0.4444,
+       "really lost, 95% interval": [
+        0.3876,
+        0.5064
+       ],
+       "rps minus Tigcast today": 0.239,
+       "its 95% interval": [
+        0.1169,
+        0.3635
+       ],
+       "earned minus Tigcast today, per product": 59151,
+       "earned difference, 95% interval": [
+        43719,
+        75081
+       ]
+      },
+      "Learned start": {
+       "products": 1978,
+       "inside": 0.7958,
+       "expects inside": 0.8563,
+       "below": 0.1168,
+       "above": 0.0875,
+       "predicted average": 10.424,
+       "real average": 8.859,
+       "rps": 3.5335,
+       "orders": 396,
+       "earned per product": 11982,
+       "earned per order": 59848,
+       "inside, 95% interval": [
+        0.7753,
+        0.8165
+       ],
+       "promised chance of a loss": 0.2403,
+       "really lost": 0.4444,
+       "really lost, 95% interval": [
+        0.3876,
+        0.5064
+       ],
+       "rps minus Tigcast today": -1.1244,
+       "its 95% interval": [
+        -1.2756,
+        -0.9573
+       ],
+       "earned minus Tigcast today, per product": 59151,
+       "earned difference, 95% interval": [
+        43719,
+        75081
+       ]
+      },
+      "Learned start, discounted": {
+       "products": 1978,
+       "inside": 0.8761,
+       "expects inside": 0.8493,
+       "below": 0.0672,
+       "above": 0.0566,
+       "predicted average": 10.44,
+       "real average": 8.859,
+       "rps": 3.4219,
+       "orders": 214,
+       "earned per product": 46031,
+       "earned per order": 425467,
+       "inside, 95% interval": [
+        0.8598,
+        0.8919
+       ],
+       "promised chance of a loss": 0.2743,
+       "really lost": 0.2804,
+       "really lost, 95% interval": [
+        0.2172,
+        0.3508
+       ],
+       "rps minus Tigcast today": -1.236,
+       "its 95% interval": [
+        -1.4539,
+        -0.9943
+       ],
+       "earned minus Tigcast today, per product": 93200,
+       "earned difference, 95% interval": [
+        70202,
+        117595
+       ]
+      }
+     },
+     "planner test": {
+      "Tigcast today, Beta(1, 1)": {
+       "orders": 778,
+       "promised chance of a loss": 0.1855,
+       "really lost": 0.5013,
+       "really lost, 95% interval": [
+        0.4519,
+        0.5522
+       ],
+       "promised per order": 857242,
+       "earned per order": 51607,
+       "earned per product": 20298
+      },
+      "Beta(0.5, 0.5)": {
+       "orders": 564,
+       "promised chance of a loss": 0.1226,
+       "really lost": 0.4238,
+       "really lost, 95% interval": [
+        0.3766,
+        0.478
+       ],
+       "promised per order": 1046527,
+       "earned per order": 255319,
+       "earned per product": 72801
+      },
+      "Beta(1, 9)": {
+       "orders": 564,
+       "promised chance of a loss": 0.1323,
+       "really lost": 0.3954,
+       "really lost, 95% interval": [
+        0.352,
+        0.4517
+       ],
+       "promised per order": 969715,
+       "earned per order": 321365,
+       "earned per product": 91633
+      },
+      "Plug-in k/n": {
+       "orders": 564,
+       "promised chance of a loss": 0.0371,
+       "really lost": 0.4486,
+       "really lost, 95% interval": [
+        0.3977,
+        0.5039
+       ],
+       "promised per order": 1227355,
+       "earned per order": 188298,
+       "earned per product": 53691
+      },
+      "Learned start": {
+       "orders": 564,
+       "promised chance of a loss": 0.1754,
+       "really lost": 0.3528,
+       "really lost, 95% interval": [
+        0.3074,
+        0.4038
+       ],
+       "promised per order": 807285,
+       "earned per order": 396720,
+       "earned per product": 113119
+      },
+      "Learned start, discounted": {
+       "orders": 564,
+       "promised chance of a loss": 0.2644,
+       "really lost": 0.3209,
+       "really lost, 95% interval": [
+        0.2788,
+        0.3694
+       ],
+       "promised per order": 544388,
+       "earned per order": 441489,
+       "earned per product": 125885
+      },
+      "earned with the discounted start minus today, per product": [
+       105586,
+       [
+        83924,
+        127146
+       ]
+      ]
+     },
+     "rate by place in the queue": [
+      0.05201,
+      0.04785,
+      0.04377,
+      0.04301,
+      0.04255
+     ],
+     "order test": {
+      "always 24, per product": -1153286,
+      "never": 0,
+      "with hindsight, per product": 148483,
+      "products where 24 paid off": 344
+     },
+     "by k": [
+      {
+       "k": 0,
+       "products": 544,
+       "real average": 2.65,
+       "real 10 to 90%": [
+        0,
+        6
+       ],
+       "24 with the paid ones inside really lost": 0.98,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 3.85,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.95,
+        "24 loses": 0.977
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 1.96,
+        "range": [
+         0,
+         6
+        ],
+        "inside": 0.906,
+        "24 loses": 0.993
+       },
+       "Beta(1, 9)": {
+        "average": 3.33,
+        "range": [
+         0,
+         8
+        ],
+        "inside": 0.936,
+        "24 loses": 0.986
+       },
+       "Plug-in k/n": {
+        "average": 0.0,
+        "range": [
+         0,
+         0
+        ],
+        "inside": 0.287,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 2.93,
+        "range": [
+         0,
+         7
+        ],
+        "inside": 0.919,
+        "24 loses": 0.992
+       },
+       "Learned start, discounted": {
+        "average": 5.03,
+        "range": [
+         0,
+         12
+        ],
+        "inside": 0.969,
+        "24 loses": 0.948
+       }
+      },
+      {
+       "k": 1,
+       "products": 387,
+       "real average": 5.23,
+       "real 10 to 90%": [
+        0,
+        12
+       ],
+       "24 with the paid ones inside really lost": 0.941,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 7.69,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.845,
+        "24 loses": 0.874
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 5.88,
+        "range": [
+         1,
+         13
+        ],
+        "inside": 0.824,
+        "24 loses": 0.928
+       },
+       "Beta(1, 9)": {
+        "average": 6.67,
+        "range": [
+         1,
+         14
+        ],
+        "inside": 0.835,
+        "24 loses": 0.915
+       },
+       "Plug-in k/n": {
+        "average": 4.0,
+        "range": [
+         2,
+         7
+        ],
+        "inside": 0.54,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 5.81,
+        "range": [
+         1,
+         12
+        ],
+        "inside": 0.806,
+        "24 loses": 0.946
+       },
+       "Learned start, discounted": {
+        "average": 7.11,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.845,
+        "24 loses": 0.879
+       }
+      },
+      {
+       "k": 2,
+       "products": 269,
+       "real average": 8.63,
+       "real 10 to 90%": [
+        2,
+        18
+       ],
+       "24 with the paid ones inside really lost": 0.781,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 11.54,
+        "range": [
+         3,
+         21
+        ],
+        "inside": 0.803,
+        "24 loses": 0.668
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 9.8,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.848,
+        "24 loses": 0.754
+       },
+       "Beta(1, 9)": {
+        "average": 10.0,
+        "range": [
+         3,
+         19
+        ],
+        "inside": 0.788,
+        "24 loses": 0.75
+       },
+       "Plug-in k/n": {
+        "average": 8.0,
+        "range": [
+         5,
+         12
+        ],
+        "inside": 0.413,
+        "24 loses": 0.969
+       },
+       "Learned start": {
+        "average": 8.69,
+        "range": [
+         2,
+         16
+        ],
+        "inside": 0.792,
+        "24 loses": 0.821
+       },
+       "Learned start, discounted": {
+        "average": 9.19,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.848,
+        "24 loses": 0.774
+       }
+      },
+      {
+       "k": 3,
+       "products": 214,
+       "real average": 11.03,
+       "real 10 to 90%": [
+        3,
+        22
+       ],
+       "24 with the paid ones inside really lost": 0.645,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 15.38,
+        "range": [
+         6,
+         26
+        ],
+        "inside": 0.734,
+        "24 loses": 0.415
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 13.73,
+        "range": [
+         5,
+         24
+        ],
+        "inside": 0.752,
+        "24 loses": 0.502
+       },
+       "Beta(1, 9)": {
+        "average": 13.33,
+        "range": [
+         5,
+         23
+        ],
+        "inside": 0.738,
+        "24 loses": 0.515
+       },
+       "Plug-in k/n": {
+        "average": 12.0,
+        "range": [
+         8,
+         16
+        ],
+        "inside": 0.425,
+        "24 loses": 0.576
+       },
+       "Learned start": {
+        "average": 11.58,
+        "range": [
+         4,
+         20
+        ],
+        "inside": 0.743,
+        "24 loses": 0.615
+       },
+       "Learned start, discounted": {
+        "average": 11.27,
+        "range": [
+         3,
+         22
+        ],
+        "inside": 0.822,
+        "24 loses": 0.638
+       }
+      },
+      {
+       "k": 4,
+       "products": 168,
+       "real average": 11.92,
+       "real 10 to 90%": [
+        4,
+        23
+       ],
+       "24 with the paid ones inside really lost": 0.589,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 19.23,
+        "range": [
+         9,
+         31
+        ],
+        "inside": 0.631,
+        "24 loses": 0.205
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 17.65,
+        "range": [
+         7,
+         30
+        ],
+        "inside": 0.726,
+        "24 loses": 0.265
+       },
+       "Beta(1, 9)": {
+        "average": 16.67,
+        "range": [
+         7,
+         28
+        ],
+        "inside": 0.708,
+        "24 loses": 0.287
+       },
+       "Plug-in k/n": {
+        "average": 16.0,
+        "range": [
+         11,
+         21
+        ],
+        "inside": 0.375,
+        "24 loses": 0.117
+       },
+       "Learned start": {
+        "average": 14.46,
+        "range": [
+         6,
+         24
+        ],
+        "inside": 0.72,
+        "24 loses": 0.383
+       },
+       "Learned start, discounted": {
+        "average": 13.35,
+        "range": [
+         4,
+         25
+        ],
+        "inside": 0.839,
+        "24 loses": 0.486
+       }
+      },
+      {
+       "k": 5,
+       "products": 105,
+       "real average": 14.22,
+       "real 10 to 90%": [
+        6,
+        27
+       ],
+       "24 with the paid ones inside really lost": 0.429,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 23.08,
+        "range": [
+         11,
+         36
+        ],
+        "inside": 0.543,
+        "24 loses": 0.08
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 21.57,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.61,
+        "24 loses": 0.11
+       },
+       "Beta(1, 9)": {
+        "average": 20.0,
+        "range": [
+         10,
+         32
+        ],
+        "inside": 0.59,
+        "24 loses": 0.129
+       },
+       "Plug-in k/n": {
+        "average": 20.0,
+        "range": [
+         15,
+         26
+        ],
+        "inside": 0.276,
+        "24 loses": 0.008
+       },
+       "Learned start": {
+        "average": 17.34,
+        "range": [
+         8,
+         28
+        ],
+        "inside": 0.695,
+        "24 loses": 0.195
+       },
+       "Learned start, discounted": {
+        "average": 15.43,
+        "range": [
+         5,
+         28
+        ],
+        "inside": 0.848,
+        "24 loses": 0.338
+       }
+      },
+      {
+       "k": 6,
+       "products": 77,
+       "real average": 14.95,
+       "real 10 to 90%": [
+        6,
+        29
+       ],
+       "24 with the paid ones inside really lost": 0.286,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 26.92,
+        "range": [
+         14,
+         41
+        ],
+        "inside": 0.455,
+        "24 loses": 0.025
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 25.49,
+        "range": [
+         13,
+         39
+        ],
+        "inside": 0.468,
+        "24 loses": 0.036
+       },
+       "Beta(1, 9)": {
+        "average": 23.33,
+        "range": [
+         12,
+         36
+        ],
+        "inside": 0.571,
+        "24 loses": 0.046
+       },
+       "Plug-in k/n": {
+        "average": 24.0,
+        "range": [
+         18,
+         30
+        ],
+        "inside": 0.273,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 20.23,
+        "range": [
+         10,
+         31
+        ],
+        "inside": 0.662,
+        "24 loses": 0.079
+       },
+       "Learned start, discounted": {
+        "average": 17.51,
+        "range": [
+         6,
+         31
+        ],
+        "inside": 0.857,
+        "24 loses": 0.213
+       }
+      },
+      {
+       "k": 7,
+       "products": 71,
+       "real average": 20.21,
+       "real 10 to 90%": [
+        10,
+        32
+       ],
+       "24 with the paid ones inside really lost": 0.07,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 30.77,
+        "range": [
+         17,
+         46
+        ],
+        "inside": 0.662,
+        "24 loses": 0.006
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 29.41,
+        "range": [
+         16,
+         44
+        ],
+        "inside": 0.704,
+        "24 loses": 0.009
+       },
+       "Beta(1, 9)": {
+        "average": 26.67,
+        "range": [
+         15,
+         40
+        ],
+        "inside": 0.704,
+        "24 loses": 0.013
+       },
+       "Plug-in k/n": {
+        "average": 28.0,
+        "range": [
+         22,
+         34
+        ],
+        "inside": 0.282,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 23.11,
+        "range": [
+         12,
+         35
+        ],
+        "inside": 0.789,
+        "24 loses": 0.026
+       },
+       "Learned start, discounted": {
+        "average": 19.6,
+        "range": [
+         8,
+         33
+        ],
+        "inside": 0.845,
+        "24 loses": 0.12
+       }
+      },
+      {
+       "k": 8,
+       "products": 51,
+       "real average": 17.86,
+       "real 10 to 90%": [
+        8,
+        28
+       ],
+       "24 with the paid ones inside really lost": 0.078,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 34.62,
+        "range": [
+         20,
+         50
+        ],
+        "inside": 0.392,
+        "24 loses": 0.001
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 33.33,
+        "range": [
+         19,
+         49
+        ],
+        "inside": 0.431,
+        "24 loses": 0.002
+       },
+       "Beta(1, 9)": {
+        "average": 30.0,
+        "range": [
+         17,
+         44
+        ],
+        "inside": 0.51,
+        "24 loses": 0.003
+       },
+       "Plug-in k/n": {
+        "average": 32.0,
+        "range": [
+         25,
+         39
+        ],
+        "inside": 0.157,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 25.99,
+        "range": [
+         15,
+         38
+        ],
+        "inside": 0.647,
+        "24 loses": 0.007
+       },
+       "Learned start, discounted": {
+        "average": 21.68,
+        "range": [
+         9,
+         36
+        ],
+        "inside": 0.804,
+        "24 loses": 0.06
+       }
+      },
+      {
+       "k": 9,
+       "products": 30,
+       "real average": 22.37,
+       "real 10 to 90%": [
+        13,
+        31
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 38.46,
+        "range": [
+         23,
+         55
+        ],
+        "inside": 0.533,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 37.25,
+        "range": [
+         22,
+         53
+        ],
+        "inside": 0.567,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 33.33,
+        "range": [
+         20,
+         48
+        ],
+        "inside": 0.733,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 36.0,
+        "range": [
+         29,
+         43
+        ],
+        "inside": 0.233,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 28.88,
+        "range": [
+         17,
+         42
+        ],
+        "inside": 0.733,
+        "24 loses": 0.001
+       },
+       "Learned start, discounted": {
+        "average": 23.76,
+        "range": [
+         11,
+         39
+        ],
+        "inside": 0.933,
+        "24 loses": 0.026
+       }
+      }
+     ]
+    },
+    "every product": {
+     "rate in first group": 0.03475,
+     "rate in second group": 0.03013,
+     "later rate as a share of the first": [
+      0.8671,
+      [
+       0.8429,
+       0.8952
+      ]
+     ],
+     "models": {
+      "Tigcast today, Beta(1, 1)": {
+       "products": 10747,
+       "inside": 0.8226,
+       "expects inside": 0.8663,
+       "below": 0.1562,
+       "above": 0.0211,
+       "predicted average": 10.53,
+       "real average": 6.027,
+       "rps": 3.5615,
+       "orders": 1809,
+       "earned per product": -46701,
+       "earned per order": -277446,
+       "inside, 95% interval": [
+        0.7804,
+        0.8311
+       ],
+       "promised chance of a loss": 0.2096,
+       "really lost": 0.5788,
+       "really lost, 95% interval": [
+        0.5366,
+        0.6034
+       ]
+      },
+      "Beta(0.5, 0.5)": {
+       "products": 10747,
+       "inside": 0.8316,
+       "expects inside": 0.8666,
+       "below": 0.1263,
+       "above": 0.0422,
+       "predicted average": 8.775,
+       "real average": 6.027,
+       "rps": 3.0653,
+       "orders": 1809,
+       "earned per product": -46701,
+       "earned per order": -277446,
+       "inside, 95% interval": [
+        0.7909,
+        0.8394
+       ],
+       "promised chance of a loss": 0.2545,
+       "really lost": 0.5788,
+       "really lost, 95% interval": [
+        0.5366,
+        0.6034
+       ],
+       "rps minus Tigcast today": -0.4962,
+       "its 95% interval": [
+        -0.5155,
+        -0.4005
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Beta(1, 9)": {
+       "products": 10747,
+       "inside": 0.8367,
+       "expects inside": 0.8675,
+       "below": 0.1318,
+       "above": 0.0315,
+       "predicted average": 9.126,
+       "real average": 6.027,
+       "rps": 3.0146,
+       "orders": 1184,
+       "earned per product": 656,
+       "earned per order": 5954,
+       "inside, 95% interval": [
+        0.7956,
+        0.8451
+       ],
+       "promised chance of a loss": 0.1809,
+       "really lost": 0.4654,
+       "really lost, 95% interval": [
+        0.4316,
+        0.5125
+       ],
+       "rps minus Tigcast today": -0.5469,
+       "its 95% interval": [
+        -0.6372,
+        -0.526
+       ],
+       "earned minus Tigcast today, per product": 47357,
+       "earned difference, 95% interval": [
+        43844,
+        61915
+       ]
+      },
+      "Plug-in k/n": {
+       "products": 10747,
+       "inside": 0.4149,
+       "expects inside": 0.9085,
+       "below": 0.2631,
+       "above": 0.322,
+       "predicted average": 6.951,
+       "real average": 6.027,
+       "rps": 3.476,
+       "orders": 1184,
+       "earned per product": 656,
+       "earned per order": 5954,
+       "inside, 95% interval": [
+        0.3642,
+        0.424
+       ],
+       "promised chance of a loss": 0.0521,
+       "really lost": 0.4654,
+       "really lost, 95% interval": [
+        0.4316,
+        0.5125
+       ],
+       "rps minus Tigcast today": -0.0856,
+       "its 95% interval": [
+        -0.1425,
+        0.1845
+       ],
+       "earned minus Tigcast today, per product": 47357,
+       "earned difference, 95% interval": [
+        43844,
+        61915
+       ]
+      },
+      "Learned start": {
+       "products": 10747,
+       "inside": 0.8528,
+       "expects inside": 0.8669,
+       "below": 0.0959,
+       "above": 0.0513,
+       "predicted average": 7.936,
+       "real average": 6.027,
+       "rps": 2.6672,
+       "orders": 1184,
+       "earned per product": 656,
+       "earned per order": 5954,
+       "inside, 95% interval": [
+        0.8029,
+        0.8634
+       ],
+       "promised chance of a loss": 0.2619,
+       "really lost": 0.4654,
+       "really lost, 95% interval": [
+        0.4316,
+        0.5125
+       ],
+       "rps minus Tigcast today": -0.8943,
+       "its 95% interval": [
+        -1.0359,
+        -0.8593
+       ],
+       "earned minus Tigcast today, per product": 47357,
+       "earned difference, 95% interval": [
+        43844,
+        61915
+       ]
+      },
+      "Learned start, discounted": {
+       "products": 10747,
+       "inside": 0.9078,
+       "expects inside": 0.8604,
+       "below": 0.0657,
+       "above": 0.0265,
+       "predicted average": 8.644,
+       "real average": 6.027,
+       "rps": 2.8165,
+       "orders": 563,
+       "earned per product": 22332,
+       "earned per order": 426288,
+       "inside, 95% interval": [
+        0.8781,
+        0.9146
+       ],
+       "promised chance of a loss": 0.2755,
+       "really lost": 0.286,
+       "really lost, 95% interval": [
+        0.2572,
+        0.3504
+       ],
+       "rps minus Tigcast today": -0.7451,
+       "its 95% interval": [
+        -1.0595,
+        -0.6765
+       ],
+       "earned minus Tigcast today, per product": 69033,
+       "earned difference, 95% interval": [
+        63198,
+        94193
+       ]
+      }
+     },
+     "planner test": {
+      "Tigcast today, Beta(1, 1)": {
+       "orders": 2705,
+       "promised chance of a loss": 0.2094,
+       "really lost": 0.5616,
+       "really lost, 95% interval": [
+        0.5033,
+        0.5784
+       ],
+       "promised per order": 755603,
+       "earned per order": -87431,
+       "earned per product": -22006
+      },
+      "Beta(0.5, 0.5)": {
+       "orders": 1809,
+       "promised chance of a loss": 0.1353,
+       "really lost": 0.4439,
+       "really lost, 95% interval": [
+        0.4118,
+        0.4698
+       ],
+       "promised per order": 972585,
+       "earned per order": 195854,
+       "earned per product": 32967
+      },
+      "Beta(1, 9)": {
+       "orders": 1809,
+       "promised chance of a loss": 0.1465,
+       "really lost": 0.4168,
+       "really lost, 95% interval": [
+        0.3836,
+        0.4405
+       ],
+       "promised per order": 899314,
+       "earned per order": 251327,
+       "earned per product": 42305
+      },
+      "Plug-in k/n": {
+       "orders": 1809,
+       "promised chance of a loss": 0.0428,
+       "really lost": 0.4704,
+       "really lost, 95% interval": [
+        0.4367,
+        0.4994
+       ],
+       "promised per order": 1146107,
+       "earned per order": 138004,
+       "earned per product": 23230
+      },
+      "Learned start": {
+       "orders": 1809,
+       "promised chance of a loss": 0.1957,
+       "really lost": 0.3847,
+       "really lost, 95% interval": [
+        0.3529,
+        0.4114
+       ],
+       "promised per order": 733961,
+       "earned per order": 310061,
+       "earned per product": 52191
+      },
+      "Learned start, discounted": {
+       "orders": 1809,
+       "promised chance of a loss": 0.2903,
+       "really lost": 0.3632,
+       "really lost, 95% interval": [
+        0.3247,
+        0.3838
+       ],
+       "promised per order": 476786,
+       "earned per order": 339552,
+       "earned per product": 57155
+      },
+      "earned with the discounted start minus today, per product": [
+       79162,
+       [
+        74163,
+        100058
+       ]
+      ]
+     },
+     "rate by place in the queue": [
+      0.03475,
+      0.03163,
+      0.03037,
+      0.02947,
+      0.02905
+     ],
+     "order test": {
+      "always 24, per product": -1540016,
+      "never": 0,
+      "with hindsight, per product": 73193,
+      "products where 24 paid off": 963
+     },
+     "by k": [
+      {
+       "k": 0,
+       "products": 4343,
+       "real average": 2.02,
+       "real 10 to 90%": [
+        0,
+        5
+       ],
+       "24 with the paid ones inside really lost": 0.992,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 3.85,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.972,
+        "24 loses": 0.977
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 1.96,
+        "range": [
+         0,
+         6
+        ],
+        "inside": 0.934,
+        "24 loses": 0.993
+       },
+       "Beta(1, 9)": {
+        "average": 3.33,
+        "range": [
+         0,
+         8
+        ],
+        "inside": 0.963,
+        "24 loses": 0.986
+       },
+       "Plug-in k/n": {
+        "average": 0.0,
+        "range": [
+         0,
+         0
+        ],
+        "inside": 0.385,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 2.93,
+        "range": [
+         0,
+         7
+        ],
+        "inside": 0.949,
+        "24 loses": 0.992
+       },
+       "Learned start, discounted": {
+        "average": 5.03,
+        "range": [
+         0,
+         12
+        ],
+        "inside": 0.985,
+        "24 loses": 0.948
+       }
+      },
+      {
+       "k": 1,
+       "products": 2286,
+       "real average": 4.22,
+       "real 10 to 90%": [
+        0,
+        9
+       ],
+       "24 with the paid ones inside really lost": 0.971,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 7.69,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.853,
+        "24 loses": 0.874
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 5.88,
+        "range": [
+         1,
+         13
+        ],
+        "inside": 0.839,
+        "24 loses": 0.928
+       },
+       "Beta(1, 9)": {
+        "average": 6.67,
+        "range": [
+         1,
+         14
+        ],
+        "inside": 0.844,
+        "24 loses": 0.915
+       },
+       "Plug-in k/n": {
+        "average": 4.0,
+        "range": [
+         2,
+         7
+        ],
+        "inside": 0.545,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 5.81,
+        "range": [
+         1,
+         12
+        ],
+        "inside": 0.825,
+        "24 loses": 0.946
+       },
+       "Learned start, discounted": {
+        "average": 7.11,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.853,
+        "24 loses": 0.879
+       }
+      },
+      {
+       "k": 2,
+       "products": 1413,
+       "real average": 6.75,
+       "real 10 to 90%": [
+        1,
+        14
+       ],
+       "24 with the paid ones inside really lost": 0.896,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 11.54,
+        "range": [
+         3,
+         21
+        ],
+        "inside": 0.775,
+        "24 loses": 0.668
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 9.8,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.855,
+        "24 loses": 0.754
+       },
+       "Beta(1, 9)": {
+        "average": 10.0,
+        "range": [
+         3,
+         19
+        ],
+        "inside": 0.769,
+        "24 loses": 0.75
+       },
+       "Plug-in k/n": {
+        "average": 8.0,
+        "range": [
+         5,
+         12
+        ],
+        "inside": 0.445,
+        "24 loses": 0.969
+       },
+       "Learned start": {
+        "average": 8.69,
+        "range": [
+         2,
+         16
+        ],
+        "inside": 0.829,
+        "24 loses": 0.821
+       },
+       "Learned start, discounted": {
+        "average": 9.19,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.855,
+        "24 loses": 0.774
+       }
+      },
+      {
+       "k": 3,
+       "products": 896,
+       "real average": 9.33,
+       "real 10 to 90%": [
+        2,
+        18
+       ],
+       "24 with the paid ones inside really lost": 0.753,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 15.38,
+        "range": [
+         6,
+         26
+        ],
+        "inside": 0.675,
+        "24 loses": 0.415
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 13.73,
+        "range": [
+         5,
+         24
+        ],
+        "inside": 0.744,
+        "24 loses": 0.502
+       },
+       "Beta(1, 9)": {
+        "average": 13.33,
+        "range": [
+         5,
+         23
+        ],
+        "inside": 0.737,
+        "24 loses": 0.515
+       },
+       "Plug-in k/n": {
+        "average": 12.0,
+        "range": [
+         8,
+         16
+        ],
+        "inside": 0.417,
+        "24 loses": 0.576
+       },
+       "Learned start": {
+        "average": 11.58,
+        "range": [
+         4,
+         20
+        ],
+        "inside": 0.786,
+        "24 loses": 0.615
+       },
+       "Learned start, discounted": {
+        "average": 11.27,
+        "range": [
+         3,
+         22
+        ],
+        "inside": 0.848,
+        "24 loses": 0.638
+       }
+      },
+      {
+       "k": 4,
+       "products": 625,
+       "real average": 10.84,
+       "real 10 to 90%": [
+        4,
+        20
+       ],
+       "24 with the paid ones inside really lost": 0.621,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 19.23,
+        "range": [
+         9,
+         31
+        ],
+        "inside": 0.563,
+        "24 loses": 0.205
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 17.65,
+        "range": [
+         7,
+         30
+        ],
+        "inside": 0.688,
+        "24 loses": 0.265
+       },
+       "Beta(1, 9)": {
+        "average": 16.67,
+        "range": [
+         7,
+         28
+        ],
+        "inside": 0.678,
+        "24 loses": 0.287
+       },
+       "Plug-in k/n": {
+        "average": 16.0,
+        "range": [
+         11,
+         21
+        ],
+        "inside": 0.363,
+        "24 loses": 0.117
+       },
+       "Learned start": {
+        "average": 14.46,
+        "range": [
+         6,
+         24
+        ],
+        "inside": 0.728,
+        "24 loses": 0.383
+       },
+       "Learned start, discounted": {
+        "average": 13.35,
+        "range": [
+         4,
+         25
+        ],
+        "inside": 0.864,
+        "24 loses": 0.486
+       }
+      },
+      {
+       "k": 5,
+       "products": 382,
+       "real average": 13.59,
+       "real 10 to 90%": [
+        5,
+        25
+       ],
+       "24 with the paid ones inside really lost": 0.414,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 23.08,
+        "range": [
+         11,
+         36
+        ],
+        "inside": 0.573,
+        "24 loses": 0.08
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 21.57,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.628,
+        "24 loses": 0.11
+       },
+       "Beta(1, 9)": {
+        "average": 20.0,
+        "range": [
+         10,
+         32
+        ],
+        "inside": 0.615,
+        "24 loses": 0.129
+       },
+       "Plug-in k/n": {
+        "average": 20.0,
+        "range": [
+         15,
+         26
+        ],
+        "inside": 0.304,
+        "24 loses": 0.008
+       },
+       "Learned start": {
+        "average": 17.34,
+        "range": [
+         8,
+         28
+        ],
+        "inside": 0.738,
+        "24 loses": 0.195
+       },
+       "Learned start, discounted": {
+        "average": 15.43,
+        "range": [
+         5,
+         28
+        ],
+        "inside": 0.877,
+        "24 loses": 0.338
+       }
+      },
+      {
+       "k": 6,
+       "products": 239,
+       "real average": 15.3,
+       "real 10 to 90%": [
+        6,
+        28
+       ],
+       "24 with the paid ones inside really lost": 0.289,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 26.92,
+        "range": [
+         14,
+         41
+        ],
+        "inside": 0.51,
+        "24 loses": 0.025
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 25.49,
+        "range": [
+         13,
+         39
+        ],
+        "inside": 0.527,
+        "24 loses": 0.036
+       },
+       "Beta(1, 9)": {
+        "average": 23.33,
+        "range": [
+         12,
+         36
+        ],
+        "inside": 0.598,
+        "24 loses": 0.046
+       },
+       "Plug-in k/n": {
+        "average": 24.0,
+        "range": [
+         18,
+         30
+        ],
+        "inside": 0.28,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 20.23,
+        "range": [
+         10,
+         31
+        ],
+        "inside": 0.661,
+        "24 loses": 0.079
+       },
+       "Learned start, discounted": {
+        "average": 17.51,
+        "range": [
+         6,
+         31
+        ],
+        "inside": 0.866,
+        "24 loses": 0.213
+       }
+      },
+      {
+       "k": 7,
+       "products": 194,
+       "real average": 18.61,
+       "real 10 to 90%": [
+        9,
+        30
+       ],
+       "24 with the paid ones inside really lost": 0.098,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 30.77,
+        "range": [
+         17,
+         46
+        ],
+        "inside": 0.552,
+        "24 loses": 0.006
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 29.41,
+        "range": [
+         16,
+         44
+        ],
+        "inside": 0.593,
+        "24 loses": 0.009
+       },
+       "Beta(1, 9)": {
+        "average": 26.67,
+        "range": [
+         15,
+         40
+        ],
+        "inside": 0.603,
+        "24 loses": 0.013
+       },
+       "Plug-in k/n": {
+        "average": 28.0,
+        "range": [
+         22,
+         34
+        ],
+        "inside": 0.258,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 23.11,
+        "range": [
+         12,
+         35
+        ],
+        "inside": 0.742,
+        "24 loses": 0.026
+       },
+       "Learned start, discounted": {
+        "average": 19.6,
+        "range": [
+         8,
+         33
+        ],
+        "inside": 0.876,
+        "24 loses": 0.12
+       }
+      },
+      {
+       "k": 8,
+       "products": 124,
+       "real average": 19.29,
+       "real 10 to 90%": [
+        8,
+        31
+       ],
+       "24 with the paid ones inside really lost": 0.081,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 34.62,
+        "range": [
+         20,
+         50
+        ],
+        "inside": 0.476,
+        "24 loses": 0.001
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 33.33,
+        "range": [
+         19,
+         49
+        ],
+        "inside": 0.524,
+        "24 loses": 0.002
+       },
+       "Beta(1, 9)": {
+        "average": 30.0,
+        "range": [
+         17,
+         44
+        ],
+        "inside": 0.589,
+        "24 loses": 0.003
+       },
+       "Plug-in k/n": {
+        "average": 32.0,
+        "range": [
+         25,
+         39
+        ],
+        "inside": 0.202,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 25.99,
+        "range": [
+         15,
+         38
+        ],
+        "inside": 0.694,
+        "24 loses": 0.007
+       },
+       "Learned start, discounted": {
+        "average": 21.68,
+        "range": [
+         9,
+         36
+        ],
+        "inside": 0.839,
+        "24 loses": 0.06
+       }
+      },
+      {
+       "k": 9,
+       "products": 78,
+       "real average": 23.51,
+       "real 10 to 90%": [
+        15,
+        36
+       ],
+       "24 with the paid ones inside really lost": 0.026,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 38.46,
+        "range": [
+         23,
+         55
+        ],
+        "inside": 0.526,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 37.25,
+        "range": [
+         22,
+         53
+        ],
+        "inside": 0.551,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 33.33,
+        "range": [
+         20,
+         48
+        ],
+        "inside": 0.705,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 36.0,
+        "range": [
+         29,
+         43
+        ],
+        "inside": 0.282,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 28.88,
+        "range": [
+         17,
+         42
+        ],
+        "inside": 0.782,
+        "24 loses": 0.001
+       },
+       "Learned start, discounted": {
+        "average": 23.76,
+        "range": [
+         11,
+         39
+        ],
+        "inside": 0.91,
+        "24 loses": 0.026
+       }
+      },
+      {
+       "k": 10,
+       "products": 60,
+       "real average": 27.78,
+       "real 10 to 90%": [
+        14,
+        42
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 42.31,
+        "range": [
+         27,
+         59
+        ],
+        "inside": 0.5,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 41.18,
+        "range": [
+         26,
+         58
+        ],
+        "inside": 0.517,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 36.67,
+        "range": [
+         23,
+         52
+        ],
+        "inside": 0.633,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 40.0,
+        "range": [
+         33,
+         47
+        ],
+        "inside": 0.317,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 31.76,
+        "range": [
+         19,
+         45
+        ],
+        "inside": 0.667,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 25.84,
+        "range": [
+         12,
+         41
+        ],
+        "inside": 0.783,
+        "24 loses": 0.01
+       }
+      },
+      {
+       "k": 11,
+       "products": 41,
+       "real average": 25.85,
+       "real 10 to 90%": [
+        11,
+        37
+       ],
+       "24 with the paid ones inside really lost": 0.024,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 46.15,
+        "range": [
+         30,
+         63
+        ],
+        "inside": 0.341,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 45.1,
+        "range": [
+         29,
+         62
+        ],
+        "inside": 0.39,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 40.0,
+        "range": [
+         26,
+         55
+        ],
+        "inside": 0.415,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 44.0,
+        "range": [
+         37,
+         52
+        ],
+        "inside": 0.049,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 34.64,
+        "range": [
+         22,
+         49
+        ],
+        "inside": 0.463,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 27.92,
+        "range": [
+         14,
+         44
+        ],
+        "inside": 0.756,
+        "24 loses": 0.003
+       }
+      },
+      {
+       "k": 12,
+       "products": 24,
+       "real average": 31.42,
+       "real 10 to 90%": [
+        17,
+        48
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 50.0,
+        "range": [
+         33,
+         68
+        ],
+        "inside": 0.458,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 49.02,
+        "range": [
+         32,
+         67
+        ],
+        "inside": 0.458,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 43.33,
+        "range": [
+         28,
+         59
+        ],
+        "inside": 0.625,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 48.0,
+        "range": [
+         40,
+         56
+        ],
+        "inside": 0.208,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 37.53,
+        "range": [
+         24,
+         52
+        ],
+        "inside": 0.708,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 30.0,
+        "range": [
+         15,
+         46
+        ],
+        "inside": 0.833,
+        "24 loses": 0.001
+       }
+      }
+     ]
+    }
+   },
+   "people mixed at random": {
+    "Tigcast today, Beta(1, 1)": {
+     "inside": 0.864,
+     "expects inside": 0.8515,
+     "predicted average": 14.494,
+     "real average": 10.842
+    },
+    "Beta(0.5, 0.5)": {
+     "inside": 0.859,
+     "expects inside": 0.8517,
+     "predicted average": 12.817,
+     "real average": 10.842
+    },
+    "Beta(1, 9)": {
+     "inside": 0.8781,
+     "expects inside": 0.8531,
+     "predicted average": 12.561,
+     "real average": 10.842
+    },
+    "Plug-in k/n": {
+     "inside": 0.4542,
+     "expects inside": 0.8821,
+     "predicted average": 11.074,
+     "real average": 10.842
+    },
+    "Learned start": {
+     "inside": 0.8792,
+     "expects inside": 0.8541,
+     "predicted average": 10.908,
+     "real average": 10.842
+    },
+    "Learned start, discounted": {
+     "inside": 0.9204,
+     "expects inside": 0.8468,
+     "predicted average": 10.789,
+     "real average": 10.842
+    }
+   },
+   "decision": {
+    "inside minus expected": -0.0924,
+    "predicted over real": 1.4767,
+    "keep today's model": false,
+    "candidate": "Learned start, discounted"
+   }
+  },
+  {
+   "n": 100,
+   "N": 400,
+   "split date": "2014-07-10",
+   "straddling products left out": 293,
+   "learned start": [
+    1.259,
+    23.8674
+   ],
+   "discount": 0.4,
+   "median days to person n": 4.19,
+   "median days to person n + N": 7.05,
+   "sets": {
+    "new, earlier": {
+     "rate in first group": 0.05015,
+     "rate in second group": 0.04271,
+     "later rate as a share of the first": [
+      0.8517,
+      [
+       0.7712,
+       0.9465
+      ]
+     ],
+     "models": {
+      "Tigcast today, Beta(1, 1)": {
+       "products": 474,
+       "inside": 0.6582,
+       "expects inside": 0.8335,
+       "below": 0.2658,
+       "above": 0.0759,
+       "predicted average": 23.587,
+       "real average": 17.084,
+       "rps": 7.7201,
+       "orders": 252,
+       "earned per product": 212658,
+       "earned per order": 400000,
+       "inside, 95% interval": [
+        0.6038,
+        0.7136
+       ],
+       "promised chance of a loss": 0.1227,
+       "really lost": 0.3254,
+       "really lost, 95% interval": [
+        0.2632,
+        0.4
+       ]
+      },
+      "Beta(0.5, 0.5)": {
+       "products": 474,
+       "inside": 0.6751,
+       "expects inside": 0.8357,
+       "below": 0.2173,
+       "above": 0.1076,
+       "predicted average": 21.841,
+       "real average": 17.084,
+       "rps": 7.4112,
+       "orders": 252,
+       "earned per product": 212658,
+       "earned per order": 400000,
+       "inside, 95% interval": [
+        0.6229,
+        0.725
+       ],
+       "promised chance of a loss": 0.1535,
+       "really lost": 0.3254,
+       "really lost, 95% interval": [
+        0.2632,
+        0.4
+       ],
+       "rps minus Tigcast today": -0.3089,
+       "its 95% interval": [
+        -0.4374,
+        -0.1834
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Beta(1, 9)": {
+       "products": 474,
+       "inside": 0.6814,
+       "expects inside": 0.8384,
+       "below": 0.2257,
+       "above": 0.0928,
+       "predicted average": 21.872,
+       "real average": 17.084,
+       "rps": 7.0664,
+       "orders": 252,
+       "earned per product": 212658,
+       "earned per order": 400000,
+       "inside, 95% interval": [
+        0.6214,
+        0.7374
+       ],
+       "promised chance of a loss": 0.1486,
+       "really lost": 0.3254,
+       "really lost, 95% interval": [
+        0.2632,
+        0.4
+       ],
+       "rps minus Tigcast today": -0.6537,
+       "its 95% interval": [
+        -0.845,
+        -0.4627
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Plug-in k/n": {
+       "products": 474,
+       "inside": 0.3755,
+       "expects inside": 0.8574,
+       "below": 0.3439,
+       "above": 0.2806,
+       "predicted average": 20.059,
+       "real average": 17.084,
+       "rps": 8.4031,
+       "orders": 211,
+       "earned per product": 243671,
+       "earned per order": 547393,
+       "inside, 95% interval": [
+        0.3361,
+        0.4258
+       ],
+       "promised chance of a loss": 0.0297,
+       "really lost": 0.2607,
+       "really lost, 95% interval": [
+        0.1891,
+        0.3333
+       ],
+       "rps minus Tigcast today": 0.683,
+       "its 95% interval": [
+        0.445,
+        0.9032
+       ],
+       "earned minus Tigcast today, per product": 31013,
+       "earned difference, 95% interval": [
+        -1511,
+        63554
+       ]
+      },
+      "Learned start": {
+       "products": 474,
+       "inside": 0.7068,
+       "expects inside": 0.8415,
+       "below": 0.1857,
+       "above": 0.1076,
+       "predicted average": 20.056,
+       "real average": 17.084,
+       "rps": 6.3963,
+       "orders": 211,
+       "earned per product": 243671,
+       "earned per order": 547393,
+       "inside, 95% interval": [
+        0.6581,
+        0.7597
+       ],
+       "promised chance of a loss": 0.1214,
+       "really lost": 0.2607,
+       "really lost, 95% interval": [
+        0.1891,
+        0.3333
+       ],
+       "rps minus Tigcast today": -1.3238,
+       "its 95% interval": [
+        -1.7776,
+        -0.8863
+       ],
+       "earned minus Tigcast today, per product": 31013,
+       "earned difference, 95% interval": [
+        -1511,
+        63554
+       ]
+      },
+      "Learned start, discounted": {
+       "products": 474,
+       "inside": 0.7785,
+       "expects inside": 0.815,
+       "below": 0.1582,
+       "above": 0.0633,
+       "predicted average": 20.053,
+       "real average": 17.084,
+       "rps": 5.8297,
+       "orders": 211,
+       "earned per product": 243671,
+       "earned per order": 547393,
+       "inside, 95% interval": [
+        0.7246,
+        0.8167
+       ],
+       "promised chance of a loss": 0.2025,
+       "really lost": 0.2607,
+       "really lost, 95% interval": [
+        0.1891,
+        0.3333
+       ],
+       "rps minus Tigcast today": -1.8904,
+       "its 95% interval": [
+        -2.6833,
+        -1.1401
+       ],
+       "earned minus Tigcast today, per product": 31013,
+       "earned difference, 95% interval": [
+        -1511,
+        63554
+       ]
+      }
+     },
+     "planner test": {
+      "Tigcast today, Beta(1, 1)": {
+       "orders": 291,
+       "promised chance of a loss": 0.1147,
+       "really lost": 0.2955,
+       "really lost, 95% interval": [
+        0.2477,
+        0.3471
+       ],
+       "promised per order": 1249321,
+       "earned per order": 662371,
+       "earned per product": 406646
+      },
+      "Beta(0.5, 0.5)": {
+       "orders": 252,
+       "promised chance of a loss": 0.0859,
+       "really lost": 0.25,
+       "really lost, 95% interval": [
+        0.2058,
+        0.304
+       ],
+       "promised per order": 1345326,
+       "earned per order": 798214,
+       "earned per product": 424367
+      },
+      "Beta(1, 9)": {
+       "orders": 291,
+       "promised chance of a loss": 0.1301,
+       "really lost": 0.2784,
+       "really lost, 95% interval": [
+        0.2289,
+        0.3323
+       ],
+       "promised per order": 1170443,
+       "earned per order": 701546,
+       "earned per product": 430696
+      },
+      "Plug-in k/n": {
+       "orders": 252,
+       "promised chance of a loss": 0.0222,
+       "really lost": 0.2738,
+       "really lost, 95% interval": [
+        0.2282,
+        0.329
+       ],
+       "promised per order": 1529884,
+       "earned per order": 746627,
+       "earned per product": 396941
+      },
+      "Learned start": {
+       "orders": 252,
+       "promised chance of a loss": 0.0865,
+       "really lost": 0.2183,
+       "really lost, 95% interval": [
+        0.1729,
+        0.2753
+       ],
+       "promised per order": 1255085,
+       "earned per order": 865476,
+       "earned per product": 460127
+      },
+      "Learned start, discounted": {
+       "orders": 291,
+       "promised chance of a loss": 0.1792,
+       "really lost": 0.2131,
+       "really lost, 95% interval": [
+        0.1628,
+        0.274
+       ],
+       "promised per order": 919669,
+       "earned per order": 805670,
+       "earned per product": 494620
+      },
+      "earned with the discounted start minus today, per product": [
+       87975,
+       [
+        53792,
+        130754
+       ]
+      ]
+     },
+     "rate by place in the queue": [
+      0.05015,
+      0.04133,
+      0.04112,
+      0.04388,
+      0.04451
+     ],
+     "order test": {
+      "always 24, per product": -331329,
+      "never": 0,
+      "with hindsight, per product": 410759,
+      "products where 24 paid off": 202
+     },
+     "by k": [
+      {
+       "k": 0,
+       "products": 66,
+       "real average": 3.67,
+       "real 10 to 90%": [
+        0,
+        10
+       ],
+       "24 with the paid ones inside really lost": 0.955,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 3.92,
+        "range": [
+         0,
+         10
+        ],
+        "inside": 0.924,
+        "24 loses": 0.974
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 1.98,
+        "range": [
+         0,
+         6
+        ],
+        "inside": 0.818,
+        "24 loses": 0.993
+       },
+       "Beta(1, 9)": {
+        "average": 3.64,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.894,
+        "24 loses": 0.98
+       },
+       "Plug-in k/n": {
+        "average": 0.0,
+        "range": [
+         0,
+         0
+        ],
+        "inside": 0.364,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 4.02,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.894,
+        "24 loses": 0.98
+       },
+       "Learned start, discounted": {
+        "average": 7.73,
+        "range": [
+         1,
+         17
+        ],
+        "inside": 0.606,
+        "24 loses": 0.868
+       }
+      },
+      {
+       "k": 1,
+       "products": 49,
+       "real average": 6.53,
+       "real 10 to 90%": [
+        1,
+        16
+       ],
+       "24 with the paid ones inside really lost": 0.898,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 7.84,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.837,
+        "24 loses": 0.867
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 5.94,
+        "range": [
+         1,
+         13
+        ],
+        "inside": 0.796,
+        "24 loses": 0.925
+       },
+       "Beta(1, 9)": {
+        "average": 7.27,
+        "range": [
+         1,
+         15
+        ],
+        "inside": 0.816,
+        "24 loses": 0.89
+       },
+       "Plug-in k/n": {
+        "average": 4.0,
+        "range": [
+         2,
+         7
+        ],
+        "inside": 0.551,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 7.22,
+        "range": [
+         1,
+         15
+        ],
+        "inside": 0.816,
+        "24 loses": 0.9
+       },
+       "Learned start, discounted": {
+        "average": 10.19,
+        "range": [
+         2,
+         21
+        ],
+        "inside": 0.857,
+        "24 loses": 0.759
+       }
+      },
+      {
+       "k": 2,
+       "products": 68,
+       "real average": 11.18,
+       "real 10 to 90%": [
+        4,
+        21
+       ],
+       "24 with the paid ones inside really lost": 0.691,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 11.76,
+        "range": [
+         4,
+         22
+        ],
+        "inside": 0.838,
+        "24 loses": 0.658
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 9.9,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.853,
+        "24 loses": 0.75
+       },
+       "Beta(1, 9)": {
+        "average": 10.91,
+        "range": [
+         3,
+         20
+        ],
+        "inside": 0.824,
+        "24 loses": 0.702
+       },
+       "Plug-in k/n": {
+        "average": 8.0,
+        "range": [
+         5,
+         12
+        ],
+        "inside": 0.471,
+        "24 loses": 0.967
+       },
+       "Learned start": {
+        "average": 10.42,
+        "range": [
+         3,
+         19
+        ],
+        "inside": 0.809,
+        "24 loses": 0.73
+       },
+       "Learned start, discounted": {
+        "average": 12.65,
+        "range": [
+         3,
+         25
+        ],
+        "inside": 0.882,
+        "24 loses": 0.623
+       }
+      },
+      {
+       "k": 3,
+       "products": 39,
+       "real average": 16.54,
+       "real 10 to 90%": [
+        5,
+        41
+       ],
+       "24 with the paid ones inside really lost": 0.487,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 15.69,
+        "range": [
+         6,
+         27
+        ],
+        "inside": 0.718,
+        "24 loses": 0.408
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 13.86,
+        "range": [
+         5,
+         25
+        ],
+        "inside": 0.769,
+        "24 loses": 0.5
+       },
+       "Beta(1, 9)": {
+        "average": 14.55,
+        "range": [
+         5,
+         25
+        ],
+        "inside": 0.769,
+        "24 loses": 0.459
+       },
+       "Plug-in k/n": {
+        "average": 12.0,
+        "range": [
+         8,
+         16
+        ],
+        "inside": 0.385,
+        "24 loses": 0.576
+       },
+       "Learned start": {
+        "average": 13.62,
+        "range": [
+         5,
+         24
+        ],
+        "inside": 0.718,
+        "24 loses": 0.501
+       },
+       "Learned start, discounted": {
+        "average": 15.1,
+        "range": [
+         4,
+         29
+        ],
+        "inside": 0.795,
+        "24 loses": 0.475
+       }
+      },
+      {
+       "k": 4,
+       "products": 41,
+       "real average": 14.98,
+       "real 10 to 90%": [
+        5,
+        31
+       ],
+       "24 with the paid ones inside really lost": 0.439,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 19.61,
+        "range": [
+         9,
+         32
+        ],
+        "inside": 0.61,
+        "24 loses": 0.204
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 17.82,
+        "range": [
+         7,
+         30
+        ],
+        "inside": 0.756,
+        "24 loses": 0.268
+       },
+       "Beta(1, 9)": {
+        "average": 18.18,
+        "range": [
+         8,
+         30
+        ],
+        "inside": 0.707,
+        "24 loses": 0.243
+       },
+       "Plug-in k/n": {
+        "average": 16.0,
+        "range": [
+         11,
+         21
+        ],
+        "inside": 0.39,
+        "24 loses": 0.122
+       },
+       "Learned start": {
+        "average": 16.81,
+        "range": [
+         7,
+         28
+        ],
+        "inside": 0.732,
+        "24 loses": 0.284
+       },
+       "Learned start, discounted": {
+        "average": 17.56,
+        "range": [
+         6,
+         32
+        ],
+        "inside": 0.78,
+        "24 loses": 0.334
+       }
+      },
+      {
+       "k": 5,
+       "products": 35,
+       "real average": 20.4,
+       "real 10 to 90%": [
+        7,
+        41
+       ],
+       "24 with the paid ones inside really lost": 0.314,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 23.53,
+        "range": [
+         11,
+         37
+        ],
+        "inside": 0.543,
+        "24 loses": 0.081
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 21.78,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.6,
+        "24 loses": 0.114
+       },
+       "Beta(1, 9)": {
+        "average": 21.82,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.6,
+        "24 loses": 0.104
+       },
+       "Plug-in k/n": {
+        "average": 20.0,
+        "range": [
+         15,
+         26
+        ],
+        "inside": 0.343,
+        "24 loses": 0.009
+       },
+       "Learned start": {
+        "average": 20.01,
+        "range": [
+         10,
+         32
+        ],
+        "inside": 0.6,
+        "24 loses": 0.131
+       },
+       "Learned start, discounted": {
+        "average": 20.02,
+        "range": [
+         7,
+         36
+        ],
+        "inside": 0.771,
+        "24 loses": 0.214
+       }
+      },
+      {
+       "k": 6,
+       "products": 29,
+       "real average": 24.48,
+       "real 10 to 90%": [
+        9,
+        45
+       ],
+       "24 with the paid ones inside really lost": 0.103,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 27.45,
+        "range": [
+         14,
+         42
+        ],
+        "inside": 0.621,
+        "24 loses": 0.026
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 25.74,
+        "range": [
+         13,
+         40
+        ],
+        "inside": 0.69,
+        "24 loses": 0.038
+       },
+       "Beta(1, 9)": {
+        "average": 25.45,
+        "range": [
+         13,
+         39
+        ],
+        "inside": 0.69,
+        "24 loses": 0.035
+       },
+       "Plug-in k/n": {
+        "average": 24.0,
+        "range": [
+         18,
+         30
+        ],
+        "inside": 0.448,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 23.21,
+        "range": [
+         12,
+         36
+        ],
+        "inside": 0.69,
+        "24 loses": 0.049
+       },
+       "Learned start, discounted": {
+        "average": 22.47,
+        "range": [
+         9,
+         39
+        ],
+        "inside": 0.793,
+        "24 loses": 0.125
+       }
+      },
+      {
+       "k": 7,
+       "products": 27,
+       "real average": 23.37,
+       "real 10 to 90%": [
+        11,
+        34
+       ],
+       "24 with the paid ones inside really lost": 0.074,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 31.37,
+        "range": [
+         17,
+         47
+        ],
+        "inside": 0.741,
+        "24 loses": 0.006
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 29.7,
+        "range": [
+         16,
+         45
+        ],
+        "inside": 0.704,
+        "24 loses": 0.01
+       },
+       "Beta(1, 9)": {
+        "average": 29.09,
+        "range": [
+         16,
+         44
+        ],
+        "inside": 0.704,
+        "24 loses": 0.01
+       },
+       "Plug-in k/n": {
+        "average": 28.0,
+        "range": [
+         22,
+         35
+        ],
+        "inside": 0.481,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 26.4,
+        "range": [
+         14,
+         40
+        ],
+        "inside": 0.852,
+        "24 loses": 0.015
+       },
+       "Learned start, discounted": {
+        "average": 24.93,
+        "range": [
+         10,
+         42
+        ],
+        "inside": 0.889,
+        "24 loses": 0.065
+       }
+      },
+      {
+       "k": 8,
+       "products": 36,
+       "real average": 22.92,
+       "real 10 to 90%": [
+        11,
+        43
+       ],
+       "24 with the paid ones inside really lost": 0.056,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 35.29,
+        "range": [
+         20,
+         52
+        ],
+        "inside": 0.389,
+        "24 loses": 0.001
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 33.66,
+        "range": [
+         19,
+         50
+        ],
+        "inside": 0.444,
+        "24 loses": 0.002
+       },
+       "Beta(1, 9)": {
+        "average": 32.73,
+        "range": [
+         19,
+         48
+        ],
+        "inside": 0.444,
+        "24 loses": 0.002
+       },
+       "Plug-in k/n": {
+        "average": 32.0,
+        "range": [
+         25,
+         39
+        ],
+        "inside": 0.222,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 29.6,
+        "range": [
+         17,
+         44
+        ],
+        "inside": 0.528,
+        "24 loses": 0.003
+       },
+       "Learned start, discounted": {
+        "average": 27.39,
+        "range": [
+         12,
+         45
+        ],
+        "inside": 0.778,
+        "24 loses": 0.03
+       }
+      }
+     ]
+    },
+    "new, later": {
+     "rate in first group": 0.06325,
+     "rate in second group": 0.05334,
+     "later rate as a share of the first": [
+      0.8433,
+      [
+       0.7667,
+       0.9165
+      ]
+     ],
+     "models": {
+      "Tigcast today, Beta(1, 1)": {
+       "products": 772,
+       "inside": 0.636,
+       "expects inside": 0.8304,
+       "below": 0.2824,
+       "above": 0.0816,
+       "predicted average": 28.726,
+       "real average": 21.335,
+       "rps": 9.2117,
+       "orders": 464,
+       "earned per product": 320790,
+       "earned per order": 533728,
+       "inside, 95% interval": [
+        0.5925,
+        0.6784
+       ],
+       "promised chance of a loss": 0.106,
+       "really lost": 0.2543,
+       "really lost, 95% interval": [
+        0.2047,
+        0.3079
+       ]
+      },
+      "Beta(0.5, 0.5)": {
+       "products": 772,
+       "inside": 0.6554,
+       "expects inside": 0.8312,
+       "below": 0.2332,
+       "above": 0.1114,
+       "predicted average": 27.03,
+       "real average": 21.335,
+       "rps": 8.9056,
+       "orders": 464,
+       "earned per product": 320790,
+       "earned per order": 533728,
+       "inside, 95% interval": [
+        0.6144,
+        0.6951
+       ],
+       "promised chance of a loss": 0.1324,
+       "really lost": 0.2543,
+       "really lost, 95% interval": [
+        0.2047,
+        0.3079
+       ],
+       "rps minus Tigcast today": -0.3061,
+       "its 95% interval": [
+        -0.4266,
+        -0.1953
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Beta(1, 9)": {
+       "products": 772,
+       "inside": 0.6762,
+       "expects inside": 0.8351,
+       "below": 0.2293,
+       "above": 0.0946,
+       "predicted average": 26.637,
+       "real average": 21.335,
+       "rps": 8.3678,
+       "orders": 464,
+       "earned per product": 320790,
+       "earned per order": 533728,
+       "inside, 95% interval": [
+        0.6371,
+        0.7148
+       ],
+       "promised chance of a loss": 0.1281,
+       "really lost": 0.2543,
+       "really lost, 95% interval": [
+        0.2047,
+        0.3079
+       ],
+       "rps minus Tigcast today": -0.8439,
+       "its 95% interval": [
+        -1.0899,
+        -0.6459
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Plug-in k/n": {
+       "products": 772,
+       "inside": 0.3472,
+       "expects inside": 0.8519,
+       "below": 0.3834,
+       "above": 0.2694,
+       "predicted average": 25.301,
+       "real average": 21.335,
+       "rps": 10.0876,
+       "orders": 398,
+       "earned per product": 339443,
+       "earned per order": 658417,
+       "inside, 95% interval": [
+        0.3168,
+        0.381
+       ],
+       "promised chance of a loss": 0.0255,
+       "really lost": 0.206,
+       "really lost, 95% interval": [
+        0.1636,
+        0.2515
+       ],
+       "rps minus Tigcast today": 0.876,
+       "its 95% interval": [
+        0.6669,
+        1.0763
+       ],
+       "earned minus Tigcast today, per product": 18653,
+       "earned difference, 95% interval": [
+        -6916,
+        45321
+       ]
+      },
+      "Learned start": {
+       "products": 772,
+       "inside": 0.7008,
+       "expects inside": 0.8379,
+       "below": 0.1878,
+       "above": 0.1114,
+       "predicted average": 24.245,
+       "real average": 21.335,
+       "rps": 7.4858,
+       "orders": 398,
+       "earned per product": 339443,
+       "earned per order": 658417,
+       "inside, 95% interval": [
+        0.6647,
+        0.7411
+       ],
+       "promised chance of a loss": 0.1004,
+       "really lost": 0.206,
+       "really lost, 95% interval": [
+        0.1636,
+        0.2515
+       ],
+       "rps minus Tigcast today": -1.7259,
+       "its 95% interval": [
+        -2.2825,
+        -1.2796
+       ],
+       "earned minus Tigcast today, per product": 18653,
+       "earned difference, 95% interval": [
+        -6916,
+        45321
+       ]
+      },
+      "Learned start, discounted": {
+       "products": 772,
+       "inside": 0.7759,
+       "expects inside": 0.8152,
+       "below": 0.1438,
+       "above": 0.0803,
+       "predicted average": 23.272,
+       "real average": 21.335,
+       "rps": 6.7243,
+       "orders": 398,
+       "earned per product": 339443,
+       "earned per order": 658417,
+       "inside, 95% interval": [
+        0.7421,
+        0.8091
+       ],
+       "promised chance of a loss": 0.1687,
+       "really lost": 0.206,
+       "really lost, 95% interval": [
+        0.1636,
+        0.2515
+       ],
+       "rps minus Tigcast today": -2.4874,
+       "its 95% interval": [
+        -3.4523,
+        -1.7926
+       ],
+       "earned minus Tigcast today, per product": 18653,
+       "earned difference, 95% interval": [
+        -6916,
+        45321
+       ]
+      }
+     },
+     "planner test": {
+      "Tigcast today, Beta(1, 1)": {
+       "orders": 533,
+       "promised chance of a loss": 0.1046,
+       "really lost": 0.2477,
+       "really lost, 95% interval": [
+        0.207,
+        0.2907
+       ],
+       "promised per order": 1383921,
+       "earned per order": 860507,
+       "earned per product": 594106
+      },
+      "Beta(0.5, 0.5)": {
+       "orders": 464,
+       "promised chance of a loss": 0.0741,
+       "really lost": 0.1983,
+       "really lost, 95% interval": [
+        0.1572,
+        0.2379
+       ],
+       "promised per order": 1502571,
+       "earned per order": 1023060,
+       "earned per product": 614896
+      },
+      "Beta(1, 9)": {
+       "orders": 533,
+       "promised chance of a loss": 0.1188,
+       "really lost": 0.2326,
+       "really lost, 95% interval": [
+        0.192,
+        0.2734
+       ],
+       "promised per order": 1311698,
+       "earned per order": 891182,
+       "earned per product": 615285
+      },
+      "Plug-in k/n": {
+       "orders": 464,
+       "promised chance of a loss": 0.0193,
+       "really lost": 0.2198,
+       "really lost, 95% interval": [
+        0.1729,
+        0.2668
+       ],
+       "promised per order": 1666225,
+       "earned per order": 986746,
+       "earned per product": 593070
+      },
+      "Learned start": {
+       "orders": 464,
+       "promised chance of a loss": 0.075,
+       "really lost": 0.1724,
+       "really lost, 95% interval": [
+        0.1342,
+        0.2089
+       ],
+       "promised per order": 1417067,
+       "earned per order": 1081897,
+       "earned per product": 650259
+      },
+      "Learned start, discounted": {
+       "orders": 533,
+       "promised chance of a loss": 0.1641,
+       "really lost": 0.1839,
+       "really lost, 95% interval": [
+        0.145,
+        0.2201
+       ],
+       "promised per order": 1065592,
+       "earned per order": 976829,
+       "earned per product": 674417
+      },
+      "earned with the discounted start minus today, per product": [
+       80311,
+       [
+        52821,
+        112287
+       ]
+      ]
+     },
+     "rate by place in the queue": [
+      0.06325,
+      0.05452,
+      0.0506,
+      0.05367,
+      0.05457
+     ],
+     "order test": {
+      "always 24, per product": -128627,
+      "never": 0,
+      "with hindsight, per product": 495466,
+      "products where 24 paid off": 373
+     },
+     "by k": [
+      {
+       "k": 0,
+       "products": 88,
+       "real average": 4.5,
+       "real 10 to 90%": [
+        0,
+        13
+       ],
+       "24 with the paid ones inside really lost": 0.92,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 3.92,
+        "range": [
+         0,
+         10
+        ],
+        "inside": 0.875,
+        "24 loses": 0.974
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 1.98,
+        "range": [
+         0,
+         6
+        ],
+        "inside": 0.784,
+        "24 loses": 0.993
+       },
+       "Beta(1, 9)": {
+        "average": 3.64,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.864,
+        "24 loses": 0.98
+       },
+       "Plug-in k/n": {
+        "average": 0.0,
+        "range": [
+         0,
+         0
+        ],
+        "inside": 0.307,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 4.02,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.864,
+        "24 loses": 0.98
+       },
+       "Learned start, discounted": {
+        "average": 7.73,
+        "range": [
+         1,
+         17
+        ],
+        "inside": 0.67,
+        "24 loses": 0.868
+       }
+      },
+      {
+       "k": 1,
+       "products": 78,
+       "real average": 8.56,
+       "real 10 to 90%": [
+        1,
+        17
+       ],
+       "24 with the paid ones inside really lost": 0.833,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 7.84,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.833,
+        "24 loses": 0.867
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 5.94,
+        "range": [
+         1,
+         13
+        ],
+        "inside": 0.756,
+        "24 loses": 0.925
+       },
+       "Beta(1, 9)": {
+        "average": 7.27,
+        "range": [
+         1,
+         15
+        ],
+        "inside": 0.821,
+        "24 loses": 0.89
+       },
+       "Plug-in k/n": {
+        "average": 4.0,
+        "range": [
+         2,
+         7
+        ],
+        "inside": 0.474,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 7.22,
+        "range": [
+         1,
+         15
+        ],
+        "inside": 0.821,
+        "24 loses": 0.9
+       },
+       "Learned start, discounted": {
+        "average": 10.19,
+        "range": [
+         2,
+         21
+        ],
+        "inside": 0.821,
+        "24 loses": 0.759
+       }
+      },
+      {
+       "k": 2,
+       "products": 73,
+       "real average": 9.96,
+       "real 10 to 90%": [
+        2,
+        17
+       ],
+       "24 with the paid ones inside really lost": 0.726,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 11.76,
+        "range": [
+         4,
+         22
+        ],
+        "inside": 0.781,
+        "24 loses": 0.658
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 9.9,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.904,
+        "24 loses": 0.75
+       },
+       "Beta(1, 9)": {
+        "average": 10.91,
+        "range": [
+         3,
+         20
+        ],
+        "inside": 0.808,
+        "24 loses": 0.702
+       },
+       "Plug-in k/n": {
+        "average": 8.0,
+        "range": [
+         5,
+         12
+        ],
+        "inside": 0.466,
+        "24 loses": 0.967
+       },
+       "Learned start": {
+        "average": 10.42,
+        "range": [
+         3,
+         19
+        ],
+        "inside": 0.795,
+        "24 loses": 0.73
+       },
+       "Learned start, discounted": {
+        "average": 12.65,
+        "range": [
+         3,
+         25
+        ],
+        "inside": 0.836,
+        "24 loses": 0.623
+       }
+      },
+      {
+       "k": 3,
+       "products": 69,
+       "real average": 15.43,
+       "real 10 to 90%": [
+        5,
+        32
+       ],
+       "24 with the paid ones inside really lost": 0.493,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 15.69,
+        "range": [
+         6,
+         27
+        ],
+        "inside": 0.754,
+        "24 loses": 0.408
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 13.86,
+        "range": [
+         5,
+         25
+        ],
+        "inside": 0.797,
+        "24 loses": 0.5
+       },
+       "Beta(1, 9)": {
+        "average": 14.55,
+        "range": [
+         5,
+         25
+        ],
+        "inside": 0.797,
+        "24 loses": 0.459
+       },
+       "Plug-in k/n": {
+        "average": 12.0,
+        "range": [
+         8,
+         16
+        ],
+        "inside": 0.536,
+        "24 loses": 0.576
+       },
+       "Learned start": {
+        "average": 13.62,
+        "range": [
+         5,
+         24
+        ],
+        "inside": 0.768,
+        "24 loses": 0.501
+       },
+       "Learned start, discounted": {
+        "average": 15.1,
+        "range": [
+         4,
+         29
+        ],
+        "inside": 0.841,
+        "24 loses": 0.475
+       }
+      },
+      {
+       "k": 4,
+       "products": 66,
+       "real average": 17.39,
+       "real 10 to 90%": [
+        4,
+        37
+       ],
+       "24 with the paid ones inside really lost": 0.394,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 19.61,
+        "range": [
+         9,
+         32
+        ],
+        "inside": 0.576,
+        "24 loses": 0.204
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 17.82,
+        "range": [
+         7,
+         30
+        ],
+        "inside": 0.652,
+        "24 loses": 0.268
+       },
+       "Beta(1, 9)": {
+        "average": 18.18,
+        "range": [
+         8,
+         30
+        ],
+        "inside": 0.636,
+        "24 loses": 0.243
+       },
+       "Plug-in k/n": {
+        "average": 16.0,
+        "range": [
+         11,
+         21
+        ],
+        "inside": 0.333,
+        "24 loses": 0.122
+       },
+       "Learned start": {
+        "average": 16.81,
+        "range": [
+         7,
+         28
+        ],
+        "inside": 0.636,
+        "24 loses": 0.284
+       },
+       "Learned start, discounted": {
+        "average": 17.56,
+        "range": [
+         6,
+         32
+        ],
+        "inside": 0.682,
+        "24 loses": 0.334
+       }
+      },
+      {
+       "k": 5,
+       "products": 57,
+       "real average": 19.68,
+       "real 10 to 90%": [
+        8,
+        40
+       ],
+       "24 with the paid ones inside really lost": 0.175,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 23.53,
+        "range": [
+         11,
+         37
+        ],
+        "inside": 0.719,
+        "24 loses": 0.081
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 21.78,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.772,
+        "24 loses": 0.114
+       },
+       "Beta(1, 9)": {
+        "average": 21.82,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.772,
+        "24 loses": 0.104
+       },
+       "Plug-in k/n": {
+        "average": 20.0,
+        "range": [
+         15,
+         26
+        ],
+        "inside": 0.439,
+        "24 loses": 0.009
+       },
+       "Learned start": {
+        "average": 20.01,
+        "range": [
+         10,
+         32
+        ],
+        "inside": 0.772,
+        "24 loses": 0.131
+       },
+       "Learned start, discounted": {
+        "average": 20.02,
+        "range": [
+         7,
+         36
+        ],
+        "inside": 0.825,
+        "24 loses": 0.214
+       }
+      },
+      {
+       "k": 6,
+       "products": 46,
+       "real average": 24.3,
+       "real 10 to 90%": [
+        9,
+        51
+       ],
+       "24 with the paid ones inside really lost": 0.109,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 27.45,
+        "range": [
+         14,
+         42
+        ],
+        "inside": 0.63,
+        "24 loses": 0.026
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 25.74,
+        "range": [
+         13,
+         40
+        ],
+        "inside": 0.63,
+        "24 loses": 0.038
+       },
+       "Beta(1, 9)": {
+        "average": 25.45,
+        "range": [
+         13,
+         39
+        ],
+        "inside": 0.63,
+        "24 loses": 0.035
+       },
+       "Plug-in k/n": {
+        "average": 24.0,
+        "range": [
+         18,
+         30
+        ],
+        "inside": 0.37,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 23.21,
+        "range": [
+         12,
+         36
+        ],
+        "inside": 0.652,
+        "24 loses": 0.049
+       },
+       "Learned start, discounted": {
+        "average": 22.47,
+        "range": [
+         9,
+         39
+        ],
+        "inside": 0.783,
+        "24 loses": 0.125
+       }
+      },
+      {
+       "k": 7,
+       "products": 44,
+       "real average": 25.82,
+       "real 10 to 90%": [
+        12,
+        41
+       ],
+       "24 with the paid ones inside really lost": 0.045,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 31.37,
+        "range": [
+         17,
+         47
+        ],
+        "inside": 0.636,
+        "24 loses": 0.006
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 29.7,
+        "range": [
+         16,
+         45
+        ],
+        "inside": 0.636,
+        "24 loses": 0.01
+       },
+       "Beta(1, 9)": {
+        "average": 29.09,
+        "range": [
+         16,
+         44
+        ],
+        "inside": 0.636,
+        "24 loses": 0.01
+       },
+       "Plug-in k/n": {
+        "average": 28.0,
+        "range": [
+         22,
+         35
+        ],
+        "inside": 0.341,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 26.4,
+        "range": [
+         14,
+         40
+        ],
+        "inside": 0.705,
+        "24 loses": 0.015
+       },
+       "Learned start, discounted": {
+        "average": 24.93,
+        "range": [
+         10,
+         42
+        ],
+        "inside": 0.886,
+        "24 loses": 0.065
+       }
+      },
+      {
+       "k": 8,
+       "products": 33,
+       "real average": 29.06,
+       "real 10 to 90%": [
+        10,
+        58
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 35.29,
+        "range": [
+         20,
+         52
+        ],
+        "inside": 0.515,
+        "24 loses": 0.001
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 33.66,
+        "range": [
+         19,
+         50
+        ],
+        "inside": 0.515,
+        "24 loses": 0.002
+       },
+       "Beta(1, 9)": {
+        "average": 32.73,
+        "range": [
+         19,
+         48
+        ],
+        "inside": 0.515,
+        "24 loses": 0.002
+       },
+       "Plug-in k/n": {
+        "average": 32.0,
+        "range": [
+         25,
+         39
+        ],
+        "inside": 0.333,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 29.6,
+        "range": [
+         17,
+         44
+        ],
+        "inside": 0.515,
+        "24 loses": 0.003
+       },
+       "Learned start, discounted": {
+        "average": 27.39,
+        "range": [
+         12,
+         45
+        ],
+        "inside": 0.667,
+        "24 loses": 0.03
+       }
+      },
+      {
+       "k": 9,
+       "products": 25,
+       "real average": 27.4,
+       "real 10 to 90%": [
+        10,
+        57
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 39.22,
+        "range": [
+         23,
+         57
+        ],
+        "inside": 0.52,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 37.62,
+        "range": [
+         22,
+         55
+        ],
+        "inside": 0.52,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 36.36,
+        "range": [
+         21,
+         53
+        ],
+        "inside": 0.52,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 36.0,
+        "range": [
+         29,
+         43
+        ],
+        "inside": 0.24,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 32.8,
+        "range": [
+         19,
+         48
+        ],
+        "inside": 0.52,
+        "24 loses": 0.001
+       },
+       "Learned start, discounted": {
+        "average": 29.84,
+        "range": [
+         14,
+         49
+        ],
+        "inside": 0.72,
+        "24 loses": 0.012
+       }
+      },
+      {
+       "k": 10,
+       "products": 42,
+       "real average": 28.31,
+       "real 10 to 90%": [
+        12,
+        49
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 43.14,
+        "range": [
+         26,
+         61
+        ],
+        "inside": 0.381,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 41.58,
+        "range": [
+         25,
+         60
+        ],
+        "inside": 0.429,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 40.0,
+        "range": [
+         24,
+         57
+        ],
+        "inside": 0.5,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 40.0,
+        "range": [
+         32,
+         48
+        ],
+        "inside": 0.214,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 35.99,
+        "range": [
+         22,
+         52
+        ],
+        "inside": 0.548,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 32.3,
+        "range": [
+         15,
+         52
+        ],
+        "inside": 0.786,
+        "24 loses": 0.004
+       }
+      },
+      {
+       "k": 11,
+       "products": 24,
+       "real average": 30.5,
+       "real 10 to 90%": [
+        17,
+        41
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 47.06,
+        "range": [
+         30,
+         66
+        ],
+        "inside": 0.5,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 45.54,
+        "range": [
+         28,
+         64
+        ],
+        "inside": 0.625,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 43.64,
+        "range": [
+         27,
+         61
+        ],
+        "inside": 0.667,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 44.0,
+        "range": [
+         36,
+         52
+        ],
+        "inside": 0.333,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 39.19,
+        "range": [
+         24,
+         55
+        ],
+        "inside": 0.792,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 34.76,
+        "range": [
+         17,
+         55
+        ],
+        "inside": 0.917,
+        "24 loses": 0.001
+       }
+      }
+     ]
+    },
+    "new, all": {
+     "rate in first group": 0.05517,
+     "rate in second group": 0.0481,
+     "later rate as a share of the first": [
+      0.8719,
+      [
+       0.8189,
+       0.9302
+      ]
+     ],
+     "models": {
+      "Tigcast today, Beta(1, 1)": {
+       "products": 1539,
+       "inside": 0.6595,
+       "expects inside": 0.8342,
+       "below": 0.258,
+       "above": 0.0825,
+       "predicted average": 25.558,
+       "real average": 19.241,
+       "rps": 8.205,
+       "orders": 837,
+       "earned per product": 274951,
+       "earned per order": 505556,
+       "inside, 95% interval": [
+        0.6294,
+        0.6888
+       ],
+       "promised chance of a loss": 0.1106,
+       "really lost": 0.2688,
+       "really lost, 95% interval": [
+        0.2309,
+        0.3089
+       ]
+      },
+      "Beta(0.5, 0.5)": {
+       "products": 1539,
+       "inside": 0.6803,
+       "expects inside": 0.8347,
+       "below": 0.2073,
+       "above": 0.1124,
+       "predicted average": 23.831,
+       "real average": 19.241,
+       "rps": 7.9184,
+       "orders": 837,
+       "earned per product": 274951,
+       "earned per order": 505556,
+       "inside, 95% interval": [
+        0.652,
+        0.7079
+       ],
+       "promised chance of a loss": 0.1383,
+       "really lost": 0.2688,
+       "really lost, 95% interval": [
+        0.2309,
+        0.3089
+       ],
+       "rps minus Tigcast today": -0.2866,
+       "its 95% interval": [
+        -0.3616,
+        -0.2115
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Beta(1, 9)": {
+       "products": 1539,
+       "inside": 0.6933,
+       "expects inside": 0.8386,
+       "below": 0.2092,
+       "above": 0.0975,
+       "predicted average": 23.699,
+       "real average": 19.241,
+       "rps": 7.5119,
+       "orders": 837,
+       "earned per product": 274951,
+       "earned per order": 505556,
+       "inside, 95% interval": [
+        0.6661,
+        0.7216
+       ],
+       "promised chance of a loss": 0.1339,
+       "really lost": 0.2688,
+       "really lost, 95% interval": [
+        0.2309,
+        0.3089
+       ],
+       "rps minus Tigcast today": -0.6931,
+       "its 95% interval": [
+        -0.8318,
+        -0.5596
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Plug-in k/n": {
+       "products": 1539,
+       "inside": 0.358,
+       "expects inside": 0.8572,
+       "below": 0.3548,
+       "above": 0.2872,
+       "predicted average": 22.069,
+       "real average": 19.241,
+       "rps": 8.9876,
+       "orders": 714,
+       "earned per product": 300390,
+       "earned per order": 647479,
+       "inside, 95% interval": [
+        0.3353,
+        0.382
+       ],
+       "promised chance of a loss": 0.0261,
+       "really lost": 0.2115,
+       "really lost, 95% interval": [
+        0.1781,
+        0.2474
+       ],
+       "rps minus Tigcast today": 0.7827,
+       "its 95% interval": [
+        0.6482,
+        0.9198
+       ],
+       "earned minus Tigcast today, per product": 25439,
+       "earned difference, 95% interval": [
+        8273,
+        42689
+       ]
+      },
+      "Learned start": {
+       "products": 1539,
+       "inside": 0.7135,
+       "expects inside": 0.8416,
+       "below": 0.1709,
+       "above": 0.1157,
+       "predicted average": 21.662,
+       "real average": 19.241,
+       "rps": 6.8179,
+       "orders": 714,
+       "earned per product": 300390,
+       "earned per order": 647479,
+       "inside, 95% interval": [
+        0.687,
+        0.7398
+       ],
+       "promised chance of a loss": 0.1071,
+       "really lost": 0.2115,
+       "really lost, 95% interval": [
+        0.1781,
+        0.2474
+       ],
+       "rps minus Tigcast today": -1.387,
+       "its 95% interval": [
+        -1.6992,
+        -1.0842
+       ],
+       "earned minus Tigcast today, per product": 25439,
+       "earned difference, 95% interval": [
+        8273,
+        42689
+       ]
+      },
+      "Learned start, discounted": {
+       "products": 1539,
+       "inside": 0.7797,
+       "expects inside": 0.8151,
+       "below": 0.1429,
+       "above": 0.0773,
+       "predicted average": 21.287,
+       "real average": 19.241,
+       "rps": 6.2968,
+       "orders": 714,
+       "earned per product": 300390,
+       "earned per order": 647479,
+       "inside, 95% interval": [
+        0.754,
+        0.8034
+       ],
+       "promised chance of a loss": 0.1809,
+       "really lost": 0.2115,
+       "really lost, 95% interval": [
+        0.1781,
+        0.2474
+       ],
+       "rps minus Tigcast today": -1.9081,
+       "its 95% interval": [
+        -2.4503,
+        -1.4115
+       ],
+       "earned minus Tigcast today, per product": 25439,
+       "earned difference, 95% interval": [
+        8273,
+        42689
+       ]
+      }
+     },
+     "planner test": {
+      "Tigcast today, Beta(1, 1)": {
+       "orders": 967,
+       "promised chance of a loss": 0.1091,
+       "really lost": 0.2575,
+       "really lost, 95% interval": [
+        0.2295,
+        0.2899
+       ],
+       "promised per order": 1331696,
+       "earned per order": 814943,
+       "earned per product": 512053
+      },
+      "Beta(0.5, 0.5)": {
+       "orders": 837,
+       "promised chance of a loss": 0.0777,
+       "really lost": 0.2079,
+       "really lost, 95% interval": [
+        0.1781,
+        0.2384
+       ],
+       "promised per order": 1447014,
+       "earned per order": 979271,
+       "earned per product": 532586
+      },
+      "Beta(1, 9)": {
+       "orders": 967,
+       "promised chance of a loss": 0.1236,
+       "really lost": 0.243,
+       "really lost, 95% interval": [
+        0.2153,
+        0.2754
+       ],
+       "promised per order": 1256575,
+       "earned per order": 847156,
+       "earned per product": 532294
+      },
+      "Plug-in k/n": {
+       "orders": 837,
+       "promised chance of a loss": 0.02,
+       "really lost": 0.2282,
+       "really lost, 95% interval": [
+        0.1965,
+        0.2617
+       ],
+       "promised per order": 1619888,
+       "earned per order": 939008,
+       "earned per product": 510689
+      },
+      "Learned start": {
+       "orders": 837,
+       "promised chance of a loss": 0.0782,
+       "really lost": 0.1816,
+       "really lost, 95% interval": [
+        0.1527,
+        0.2117
+       ],
+       "promised per order": 1358734,
+       "earned per order": 1035544,
+       "earned per product": 563190
+      },
+      "Learned start, discounted": {
+       "orders": 967,
+       "promised chance of a loss": 0.1699,
+       "really lost": 0.1934,
+       "really lost, 95% interval": [
+        0.1685,
+        0.2237
+       ],
+       "promised per order": 1007233,
+       "earned per order": 925491,
+       "earned per product": 581514
+      },
+      "earned with the discounted start minus today, per product": [
+       69461,
+       [
+        51335,
+        88440
+       ]
+      ]
+     },
+     "rate by place in the queue": [
+      0.05517,
+      0.04765,
+      0.04628,
+      0.04875,
+      0.04973
+     ],
+     "order test": {
+      "always 24, per product": -271637,
+      "never": 0,
+      "with hindsight, per product": 452729,
+      "products where 24 paid off": 688
+     },
+     "by k": [
+      {
+       "k": 0,
+       "products": 216,
+       "real average": 4.48,
+       "real 10 to 90%": [
+        0,
+        11
+       ],
+       "24 with the paid ones inside really lost": 0.935,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 3.92,
+        "range": [
+         0,
+         10
+        ],
+        "inside": 0.898,
+        "24 loses": 0.974
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 1.98,
+        "range": [
+         0,
+         6
+        ],
+        "inside": 0.81,
+        "24 loses": 0.993
+       },
+       "Beta(1, 9)": {
+        "average": 3.64,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.88,
+        "24 loses": 0.98
+       },
+       "Plug-in k/n": {
+        "average": 0.0,
+        "range": [
+         0,
+         0
+        ],
+        "inside": 0.282,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 4.02,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.88,
+        "24 loses": 0.98
+       },
+       "Learned start, discounted": {
+        "average": 7.73,
+        "range": [
+         1,
+         17
+        ],
+        "inside": 0.685,
+        "24 loses": 0.868
+       }
+      },
+      {
+       "k": 1,
+       "products": 181,
+       "real average": 7.5,
+       "real 10 to 90%": [
+        1,
+        17
+       ],
+       "24 with the paid ones inside really lost": 0.851,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 7.84,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.807,
+        "24 loses": 0.867
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 5.94,
+        "range": [
+         1,
+         13
+        ],
+        "inside": 0.762,
+        "24 loses": 0.925
+       },
+       "Beta(1, 9)": {
+        "average": 7.27,
+        "range": [
+         1,
+         15
+        ],
+        "inside": 0.796,
+        "24 loses": 0.89
+       },
+       "Plug-in k/n": {
+        "average": 4.0,
+        "range": [
+         2,
+         7
+        ],
+        "inside": 0.492,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 7.22,
+        "range": [
+         1,
+         15
+        ],
+        "inside": 0.796,
+        "24 loses": 0.9
+       },
+       "Learned start, discounted": {
+        "average": 10.19,
+        "range": [
+         2,
+         21
+        ],
+        "inside": 0.79,
+        "24 loses": 0.759
+       }
+      },
+      {
+       "k": 2,
+       "products": 175,
+       "real average": 10.33,
+       "real 10 to 90%": [
+        3,
+        19
+       ],
+       "24 with the paid ones inside really lost": 0.743,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 11.76,
+        "range": [
+         4,
+         22
+        ],
+        "inside": 0.8,
+        "24 loses": 0.658
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 9.9,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.886,
+        "24 loses": 0.75
+       },
+       "Beta(1, 9)": {
+        "average": 10.91,
+        "range": [
+         3,
+         20
+        ],
+        "inside": 0.834,
+        "24 loses": 0.702
+       },
+       "Plug-in k/n": {
+        "average": 8.0,
+        "range": [
+         5,
+         12
+        ],
+        "inside": 0.474,
+        "24 loses": 0.967
+       },
+       "Learned start": {
+        "average": 10.42,
+        "range": [
+         3,
+         19
+        ],
+        "inside": 0.817,
+        "24 loses": 0.73
+       },
+       "Learned start, discounted": {
+        "average": 12.65,
+        "range": [
+         3,
+         25
+        ],
+        "inside": 0.874,
+        "24 loses": 0.623
+       }
+      },
+      {
+       "k": 3,
+       "products": 130,
+       "real average": 15.48,
+       "real 10 to 90%": [
+        4,
+        32
+       ],
+       "24 with the paid ones inside really lost": 0.492,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 15.69,
+        "range": [
+         6,
+         27
+        ],
+        "inside": 0.731,
+        "24 loses": 0.408
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 13.86,
+        "range": [
+         5,
+         25
+        ],
+        "inside": 0.762,
+        "24 loses": 0.5
+       },
+       "Beta(1, 9)": {
+        "average": 14.55,
+        "range": [
+         5,
+         25
+        ],
+        "inside": 0.762,
+        "24 loses": 0.459
+       },
+       "Plug-in k/n": {
+        "average": 12.0,
+        "range": [
+         8,
+         16
+        ],
+        "inside": 0.5,
+        "24 loses": 0.576
+       },
+       "Learned start": {
+        "average": 13.62,
+        "range": [
+         5,
+         24
+        ],
+        "inside": 0.731,
+        "24 loses": 0.501
+       },
+       "Learned start, discounted": {
+        "average": 15.1,
+        "range": [
+         4,
+         29
+        ],
+        "inside": 0.815,
+        "24 loses": 0.475
+       }
+      },
+      {
+       "k": 4,
+       "products": 123,
+       "real average": 16.14,
+       "real 10 to 90%": [
+        5,
+        33
+       ],
+       "24 with the paid ones inside really lost": 0.447,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 19.61,
+        "range": [
+         9,
+         32
+        ],
+        "inside": 0.569,
+        "24 loses": 0.204
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 17.82,
+        "range": [
+         7,
+         30
+        ],
+        "inside": 0.675,
+        "24 loses": 0.268
+       },
+       "Beta(1, 9)": {
+        "average": 18.18,
+        "range": [
+         8,
+         30
+        ],
+        "inside": 0.626,
+        "24 loses": 0.243
+       },
+       "Plug-in k/n": {
+        "average": 16.0,
+        "range": [
+         11,
+         21
+        ],
+        "inside": 0.333,
+        "24 loses": 0.122
+       },
+       "Learned start": {
+        "average": 16.81,
+        "range": [
+         7,
+         28
+        ],
+        "inside": 0.659,
+        "24 loses": 0.284
+       },
+       "Learned start, discounted": {
+        "average": 17.56,
+        "range": [
+         6,
+         32
+        ],
+        "inside": 0.724,
+        "24 loses": 0.334
+       }
+      },
+      {
+       "k": 5,
+       "products": 103,
+       "real average": 19.57,
+       "real 10 to 90%": [
+        7,
+        39
+       ],
+       "24 with the paid ones inside really lost": 0.223,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 23.53,
+        "range": [
+         11,
+         37
+        ],
+        "inside": 0.67,
+        "24 loses": 0.081
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 21.78,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.718,
+        "24 loses": 0.114
+       },
+       "Beta(1, 9)": {
+        "average": 21.82,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.718,
+        "24 loses": 0.104
+       },
+       "Plug-in k/n": {
+        "average": 20.0,
+        "range": [
+         15,
+         26
+        ],
+        "inside": 0.417,
+        "24 loses": 0.009
+       },
+       "Learned start": {
+        "average": 20.01,
+        "range": [
+         10,
+         32
+        ],
+        "inside": 0.718,
+        "24 loses": 0.131
+       },
+       "Learned start, discounted": {
+        "average": 20.02,
+        "range": [
+         7,
+         36
+        ],
+        "inside": 0.825,
+        "24 loses": 0.214
+       }
+      },
+      {
+       "k": 6,
+       "products": 92,
+       "real average": 24.53,
+       "real 10 to 90%": [
+        10,
+        45
+       ],
+       "24 with the paid ones inside really lost": 0.098,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 27.45,
+        "range": [
+         14,
+         42
+        ],
+        "inside": 0.62,
+        "24 loses": 0.026
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 25.74,
+        "range": [
+         13,
+         40
+        ],
+        "inside": 0.652,
+        "24 loses": 0.038
+       },
+       "Beta(1, 9)": {
+        "average": 25.45,
+        "range": [
+         13,
+         39
+        ],
+        "inside": 0.652,
+        "24 loses": 0.035
+       },
+       "Plug-in k/n": {
+        "average": 24.0,
+        "range": [
+         18,
+         30
+        ],
+        "inside": 0.391,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 23.21,
+        "range": [
+         12,
+         36
+        ],
+        "inside": 0.663,
+        "24 loses": 0.049
+       },
+       "Learned start, discounted": {
+        "average": 22.47,
+        "range": [
+         9,
+         39
+        ],
+        "inside": 0.783,
+        "24 loses": 0.125
+       }
+      },
+      {
+       "k": 7,
+       "products": 84,
+       "real average": 25.25,
+       "real 10 to 90%": [
+        12,
+        39
+       ],
+       "24 with the paid ones inside really lost": 0.06,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 31.37,
+        "range": [
+         17,
+         47
+        ],
+        "inside": 0.667,
+        "24 loses": 0.006
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 29.7,
+        "range": [
+         16,
+         45
+        ],
+        "inside": 0.679,
+        "24 loses": 0.01
+       },
+       "Beta(1, 9)": {
+        "average": 29.09,
+        "range": [
+         16,
+         44
+        ],
+        "inside": 0.679,
+        "24 loses": 0.01
+       },
+       "Plug-in k/n": {
+        "average": 28.0,
+        "range": [
+         22,
+         35
+        ],
+        "inside": 0.405,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 26.4,
+        "range": [
+         14,
+         40
+        ],
+        "inside": 0.762,
+        "24 loses": 0.015
+       },
+       "Learned start, discounted": {
+        "average": 24.93,
+        "range": [
+         10,
+         42
+        ],
+        "inside": 0.881,
+        "24 loses": 0.065
+       }
+      },
+      {
+       "k": 8,
+       "products": 83,
+       "real average": 26.36,
+       "real 10 to 90%": [
+        11,
+        49
+       ],
+       "24 with the paid ones inside really lost": 0.024,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 35.29,
+        "range": [
+         20,
+         52
+        ],
+        "inside": 0.494,
+        "24 loses": 0.001
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 33.66,
+        "range": [
+         19,
+         50
+        ],
+        "inside": 0.542,
+        "24 loses": 0.002
+       },
+       "Beta(1, 9)": {
+        "average": 32.73,
+        "range": [
+         19,
+         48
+        ],
+        "inside": 0.53,
+        "24 loses": 0.002
+       },
+       "Plug-in k/n": {
+        "average": 32.0,
+        "range": [
+         25,
+         39
+        ],
+        "inside": 0.289,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 29.6,
+        "range": [
+         17,
+         44
+        ],
+        "inside": 0.566,
+        "24 loses": 0.003
+       },
+       "Learned start, discounted": {
+        "average": 27.39,
+        "range": [
+         12,
+         45
+        ],
+        "inside": 0.747,
+        "24 loses": 0.03
+       }
+      },
+      {
+       "k": 9,
+       "products": 50,
+       "real average": 29.34,
+       "real 10 to 90%": [
+        10,
+        57
+       ],
+       "24 with the paid ones inside really lost": 0.02,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 39.22,
+        "range": [
+         23,
+         57
+        ],
+        "inside": 0.48,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 37.62,
+        "range": [
+         22,
+         55
+        ],
+        "inside": 0.5,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 36.36,
+        "range": [
+         21,
+         53
+        ],
+        "inside": 0.56,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 36.0,
+        "range": [
+         29,
+         43
+        ],
+        "inside": 0.22,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 32.8,
+        "range": [
+         19,
+         48
+        ],
+        "inside": 0.52,
+        "24 loses": 0.001
+       },
+       "Learned start, discounted": {
+        "average": 29.84,
+        "range": [
+         14,
+         49
+        ],
+        "inside": 0.68,
+        "24 loses": 0.012
+       }
+      },
+      {
+       "k": 10,
+       "products": 67,
+       "real average": 30.18,
+       "real 10 to 90%": [
+        12,
+        53
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 43.14,
+        "range": [
+         26,
+         61
+        ],
+        "inside": 0.507,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 41.58,
+        "range": [
+         25,
+         60
+        ],
+        "inside": 0.537,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 40.0,
+        "range": [
+         24,
+         57
+        ],
+        "inside": 0.582,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 40.0,
+        "range": [
+         32,
+         48
+        ],
+        "inside": 0.224,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 35.99,
+        "range": [
+         22,
+         52
+        ],
+        "inside": 0.582,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 32.3,
+        "range": [
+         15,
+         52
+        ],
+        "inside": 0.746,
+        "24 loses": 0.004
+       }
+      },
+      {
+       "k": 11,
+       "products": 43,
+       "real average": 32.65,
+       "real 10 to 90%": [
+        18,
+        48
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 47.06,
+        "range": [
+         30,
+         66
+        ],
+        "inside": 0.535,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 45.54,
+        "range": [
+         28,
+         64
+        ],
+        "inside": 0.605,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 43.64,
+        "range": [
+         27,
+         61
+        ],
+        "inside": 0.628,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 44.0,
+        "range": [
+         36,
+         52
+        ],
+        "inside": 0.372,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 39.19,
+        "range": [
+         24,
+         55
+        ],
+        "inside": 0.721,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 34.76,
+        "range": [
+         17,
+         55
+        ],
+        "inside": 0.907,
+        "24 loses": 0.001
+       }
+      },
+      {
+       "k": 12,
+       "products": 28,
+       "real average": 32.89,
+       "real 10 to 90%": [
+        13,
+        60
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 50.98,
+        "range": [
+         33,
+         70
+        ],
+        "inside": 0.393,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 49.5,
+        "range": [
+         32,
+         69
+        ],
+        "inside": 0.5,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 47.27,
+        "range": [
+         30,
+         66
+        ],
+        "inside": 0.536,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 48.0,
+        "range": [
+         40,
+         56
+        ],
+        "inside": 0.143,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 42.39,
+        "range": [
+         27,
+         59
+        ],
+        "inside": 0.607,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 37.21,
+        "range": [
+         19,
+         58
+        ],
+        "inside": 0.679,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 13,
+       "products": 21,
+       "real average": 33.57,
+       "real 10 to 90%": [
+        17,
+        51
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 54.9,
+        "range": [
+         36,
+         75
+        ],
+        "inside": 0.476,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 53.47,
+        "range": [
+         35,
+         73
+        ],
+        "inside": 0.524,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 50.91,
+        "range": [
+         33,
+         70
+        ],
+        "inside": 0.524,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 52.0,
+        "range": [
+         43,
+         61
+        ],
+        "inside": 0.286,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 45.58,
+        "range": [
+         30,
+         63
+        ],
+        "inside": 0.571,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 39.67,
+        "range": [
+         21,
+         61
+        ],
+        "inside": 0.762,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 14,
+       "products": 30,
+       "real average": 37.97,
+       "real 10 to 90%": [
+        22,
+        59
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 58.82,
+        "range": [
+         40,
+         79
+        ],
+        "inside": 0.4,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 57.43,
+        "range": [
+         38,
+         78
+        ],
+        "inside": 0.433,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 54.55,
+        "range": [
+         36,
+         74
+        ],
+        "inside": 0.5,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 56.0,
+        "range": [
+         47,
+         65
+        ],
+        "inside": 0.167,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 48.78,
+        "range": [
+         32,
+         66
+        ],
+        "inside": 0.633,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 42.13,
+        "range": [
+         23,
+         64
+        ],
+        "inside": 0.867,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 16,
+       "products": 20,
+       "real average": 44.3,
+       "real 10 to 90%": [
+        18,
+        69
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 66.67,
+        "range": [
+         46,
+         88
+        ],
+        "inside": 0.35,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 65.35,
+        "range": [
+         45,
+         87
+        ],
+        "inside": 0.4,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 61.82,
+        "range": [
+         43,
+         82
+        ],
+        "inside": 0.5,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 64.0,
+        "range": [
+         55,
+         73
+        ],
+        "inside": 0.1,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 55.17,
+        "range": [
+         38,
+         74
+        ],
+        "inside": 0.55,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 47.04,
+        "range": [
+         26,
+         70
+        ],
+        "inside": 0.7,
+        "24 loses": 0.0
+       }
+      }
+     ]
+    },
+    "every product": {
+     "rate in first group": 0.03729,
+     "rate in second group": 0.03187,
+     "later rate as a share of the first": [
+      0.8548,
+      [
+       0.8267,
+       0.8912
+      ]
+     ],
+     "models": {
+      "Tigcast today, Beta(1, 1)": {
+       "products": 7021,
+       "inside": 0.7329,
+       "expects inside": 0.8472,
+       "below": 0.2256,
+       "above": 0.0414,
+       "predicted average": 18.543,
+       "real average": 12.748,
+       "rps": 5.8601,
+       "orders": 2631,
+       "earned per product": 93470,
+       "earned per order": 249430,
+       "inside, 95% interval": [
+        0.6702,
+        0.7477
+       ],
+       "promised chance of a loss": 0.1364,
+       "really lost": 0.3683,
+       "really lost, 95% interval": [
+        0.2873,
+        0.3945
+       ]
+      },
+      "Beta(0.5, 0.5)": {
+       "products": 7021,
+       "inside": 0.7537,
+       "expects inside": 0.8457,
+       "below": 0.1748,
+       "above": 0.0715,
+       "predicted average": 16.747,
+       "real average": 12.748,
+       "rps": 5.4464,
+       "orders": 2631,
+       "earned per product": 93470,
+       "earned per order": 249430,
+       "inside, 95% interval": [
+        0.694,
+        0.7677
+       ],
+       "promised chance of a loss": 0.1701,
+       "really lost": 0.3683,
+       "really lost, 95% interval": [
+        0.2873,
+        0.3945
+       ],
+       "rps minus Tigcast today": -0.4137,
+       "its 95% interval": [
+        -0.4387,
+        -0.3043
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Beta(1, 9)": {
+       "products": 7021,
+       "inside": 0.7636,
+       "expects inside": 0.8511,
+       "below": 0.1829,
+       "above": 0.0536,
+       "predicted average": 17.195,
+       "real average": 12.748,
+       "rps": 5.3319,
+       "orders": 2631,
+       "earned per product": 93470,
+       "earned per order": 249430,
+       "inside, 95% interval": [
+        0.7056,
+        0.7774
+       ],
+       "promised chance of a loss": 0.1643,
+       "really lost": 0.3683,
+       "really lost, 95% interval": [
+        0.2873,
+        0.3945
+       ],
+       "rps minus Tigcast today": -0.5282,
+       "its 95% interval": [
+        -0.708,
+        -0.4867
+       ],
+       "earned minus Tigcast today, per product": 0,
+       "earned difference, 95% interval": [
+        0,
+        0
+       ]
+      },
+      "Plug-in k/n": {
+       "products": 7021,
+       "inside": 0.3722,
+       "expects inside": 0.8754,
+       "below": 0.3287,
+       "above": 0.2991,
+       "predicted average": 14.914,
+       "real average": 12.748,
+       "rps": 6.1704,
+       "orders": 2134,
+       "earned per product": 128507,
+       "earned per order": 422798,
+       "inside, 95% interval": [
+        0.3515,
+        0.3823
+       ],
+       "promised chance of a loss": 0.0342,
+       "really lost": 0.2976,
+       "really lost, 95% interval": [
+        0.2257,
+        0.322
+       ],
+       "rps minus Tigcast today": 0.3103,
+       "its 95% interval": [
+        0.2207,
+        0.6676
+       ],
+       "earned minus Tigcast today, per product": 35038,
+       "earned difference, 95% interval": [
+        21785,
+        40913
+       ]
+      },
+      "Learned start": {
+       "products": 7021,
+       "inside": 0.7781,
+       "expects inside": 0.8536,
+       "below": 0.1581,
+       "above": 0.0638,
+       "predicted average": 15.944,
+       "real average": 12.748,
+       "rps": 4.8779,
+       "orders": 2134,
+       "earned per product": 128507,
+       "earned per order": 422798,
+       "inside, 95% interval": [
+        0.7254,
+        0.7907
+       ],
+       "promised chance of a loss": 0.1309,
+       "really lost": 0.2976,
+       "really lost, 95% interval": [
+        0.2257,
+        0.322
+       ],
+       "rps minus Tigcast today": -0.9822,
+       "its 95% interval": [
+        -1.4096,
+        -0.8827
+       ],
+       "earned minus Tigcast today, per product": 35038,
+       "earned difference, 95% interval": [
+        21785,
+        40913
+       ]
+      },
+      "Learned start, discounted": {
+       "products": 7021,
+       "inside": 0.7734,
+       "expects inside": 0.8158,
+       "below": 0.1926,
+       "above": 0.034,
+       "predicted average": 16.893,
+       "real average": 12.748,
+       "rps": 4.961,
+       "orders": 2134,
+       "earned per product": 128507,
+       "earned per order": 422798,
+       "inside, 95% interval": [
+        0.7593,
+        0.789
+       ],
+       "promised chance of a loss": 0.2095,
+       "really lost": 0.2976,
+       "really lost, 95% interval": [
+        0.2257,
+        0.322
+       ],
+       "rps minus Tigcast today": -0.8991,
+       "its 95% interval": [
+        -1.8341,
+        -0.6752
+       ],
+       "earned minus Tigcast today, per product": 35038,
+       "earned difference, 95% interval": [
+        21785,
+        40913
+       ]
+      }
+     },
+     "planner test": {
+      "Tigcast today, Beta(1, 1)": {
+       "orders": 3315,
+       "promised chance of a loss": 0.1431,
+       "really lost": 0.3707,
+       "really lost, 95% interval": [
+        0.2794,
+        0.4
+       ],
+       "promised per order": 1127305,
+       "earned per order": 468024,
+       "earned per product": 220980
+      },
+      "Beta(0.5, 0.5)": {
+       "orders": 2631,
+       "promised chance of a loss": 0.093,
+       "really lost": 0.2862,
+       "really lost, 95% interval": [
+        0.2193,
+        0.3077
+       ],
+       "promised per order": 1304272,
+       "earned per order": 712980,
+       "earned per product": 267177
+      },
+      "Beta(1, 9)": {
+       "orders": 3315,
+       "promised chance of a loss": 0.1624,
+       "really lost": 0.3529,
+       "really lost, 95% interval": [
+        0.2658,
+        0.3811
+       ],
+       "promised per order": 1046863,
+       "earned per order": 505128,
+       "earned per product": 238499
+      },
+      "Plug-in k/n": {
+       "orders": 2631,
+       "promised chance of a loss": 0.0255,
+       "really lost": 0.3079,
+       "really lost, 95% interval": [
+        0.2389,
+        0.3295
+       ],
+       "promised per order": 1480962,
+       "earned per order": 663246,
+       "earned per product": 248540
+      },
+      "Learned start": {
+       "orders": 2631,
+       "promised chance of a loss": 0.0943,
+       "really lost": 0.249,
+       "really lost, 95% interval": [
+        0.1921,
+        0.2669
+       ],
+       "promised per order": 1218605,
+       "earned per order": 782459,
+       "earned per product": 293213
+      },
+      "Learned start, discounted": {
+       "orders": 3315,
+       "promised chance of a loss": 0.2114,
+       "really lost": 0.3005,
+       "really lost, 95% interval": [
+        0.2133,
+        0.329
+       ],
+       "promised per order": 819984,
+       "earned per order": 594419,
+       "earned per product": 280658
+      },
+      "earned with the discounted start minus today, per product": [
+       59678,
+       [
+        54548,
+        77470
+       ]
+      ]
+     },
+     "rate by place in the queue": [
+      0.03729,
+      0.03283,
+      0.0318,
+      0.03159,
+      0.03126
+     ],
+     "order test": {
+      "always 24, per product": -856011,
+      "never": 0,
+      "with hindsight, per product": 257036,
+      "products where 24 paid off": 1886
+     },
+     "by k": [
+      {
+       "k": 0,
+       "products": 1667,
+       "real average": 2.95,
+       "real 10 to 90%": [
+        0,
+        7
+       ],
+       "24 with the paid ones inside really lost": 0.983,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 3.92,
+        "range": [
+         0,
+         10
+        ],
+        "inside": 0.955,
+        "24 loses": 0.974
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 1.98,
+        "range": [
+         0,
+         6
+        ],
+        "inside": 0.879,
+        "24 loses": 0.993
+       },
+       "Beta(1, 9)": {
+        "average": 3.64,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.941,
+        "24 loses": 0.98
+       },
+       "Plug-in k/n": {
+        "average": 0.0,
+        "range": [
+         0,
+         0
+        ],
+        "inside": 0.306,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 4.02,
+        "range": [
+         0,
+         9
+        ],
+        "inside": 0.941,
+        "24 loses": 0.98
+       },
+       "Learned start, discounted": {
+        "average": 7.73,
+        "range": [
+         1,
+         17
+        ],
+        "inside": 0.683,
+        "24 loses": 0.868
+       }
+      },
+      {
+       "k": 1,
+       "products": 1167,
+       "real average": 5.59,
+       "real 10 to 90%": [
+        1,
+        12
+       ],
+       "24 with the paid ones inside really lost": 0.929,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 7.84,
+        "range": [
+         1,
+         16
+        ],
+        "inside": 0.865,
+        "24 loses": 0.867
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 5.94,
+        "range": [
+         1,
+         13
+        ],
+        "inside": 0.83,
+        "24 loses": 0.925
+       },
+       "Beta(1, 9)": {
+        "average": 7.27,
+        "range": [
+         1,
+         15
+        ],
+        "inside": 0.853,
+        "24 loses": 0.89
+       },
+       "Plug-in k/n": {
+        "average": 4.0,
+        "range": [
+         2,
+         7
+        ],
+        "inside": 0.536,
+        "24 loses": 1.0
+       },
+       "Learned start": {
+        "average": 7.22,
+        "range": [
+         1,
+         15
+        ],
+        "inside": 0.853,
+        "24 loses": 0.9
+       },
+       "Learned start, discounted": {
+        "average": 10.19,
+        "range": [
+         2,
+         21
+        ],
+        "inside": 0.775,
+        "24 loses": 0.759
+       }
+      },
+      {
+       "k": 2,
+       "products": 872,
+       "real average": 8.51,
+       "real 10 to 90%": [
+        2,
+        17
+       ],
+       "24 with the paid ones inside really lost": 0.814,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 11.76,
+        "range": [
+         4,
+         22
+        ],
+        "inside": 0.703,
+        "24 loses": 0.658
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 9.9,
+        "range": [
+         2,
+         19
+        ],
+        "inside": 0.851,
+        "24 loses": 0.75
+       },
+       "Beta(1, 9)": {
+        "average": 10.91,
+        "range": [
+         3,
+         20
+        ],
+        "inside": 0.776,
+        "24 loses": 0.702
+       },
+       "Plug-in k/n": {
+        "average": 8.0,
+        "range": [
+         5,
+         12
+        ],
+        "inside": 0.436,
+        "24 loses": 0.967
+       },
+       "Learned start": {
+        "average": 10.42,
+        "range": [
+         3,
+         19
+        ],
+        "inside": 0.769,
+        "24 loses": 0.73
+       },
+       "Learned start, discounted": {
+        "average": 12.65,
+        "range": [
+         3,
+         25
+        ],
+        "inside": 0.803,
+        "24 loses": 0.623
+       }
+      },
+      {
+       "k": 3,
+       "products": 684,
+       "real average": 11.85,
+       "real 10 to 90%": [
+        4,
+        23
+       ],
+       "24 with the paid ones inside really lost": 0.632,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 15.69,
+        "range": [
+         6,
+         27
+        ],
+        "inside": 0.718,
+        "24 loses": 0.408
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 13.86,
+        "range": [
+         5,
+         25
+        ],
+        "inside": 0.782,
+        "24 loses": 0.5
+       },
+       "Beta(1, 9)": {
+        "average": 14.55,
+        "range": [
+         5,
+         25
+        ],
+        "inside": 0.782,
+        "24 loses": 0.459
+       },
+       "Plug-in k/n": {
+        "average": 12.0,
+        "range": [
+         8,
+         16
+        ],
+        "inside": 0.433,
+        "24 loses": 0.576
+       },
+       "Learned start": {
+        "average": 13.62,
+        "range": [
+         5,
+         24
+        ],
+        "inside": 0.77,
+        "24 loses": 0.501
+       },
+       "Learned start, discounted": {
+        "average": 15.1,
+        "range": [
+         4,
+         29
+        ],
+        "inside": 0.861,
+        "24 loses": 0.475
+       }
+      },
+      {
+       "k": 4,
+       "products": 497,
+       "real average": 13.54,
+       "real 10 to 90%": [
+        4,
+        25
+       ],
+       "24 with the paid ones inside really lost": 0.495,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 19.61,
+        "range": [
+         9,
+         32
+        ],
+        "inside": 0.652,
+        "24 loses": 0.204
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 17.82,
+        "range": [
+         7,
+         30
+        ],
+        "inside": 0.748,
+        "24 loses": 0.268
+       },
+       "Beta(1, 9)": {
+        "average": 18.18,
+        "range": [
+         8,
+         30
+        ],
+        "inside": 0.692,
+        "24 loses": 0.243
+       },
+       "Plug-in k/n": {
+        "average": 16.0,
+        "range": [
+         11,
+         21
+        ],
+        "inside": 0.4,
+        "24 loses": 0.122
+       },
+       "Learned start": {
+        "average": 16.81,
+        "range": [
+         7,
+         28
+        ],
+        "inside": 0.73,
+        "24 loses": 0.284
+       },
+       "Learned start, discounted": {
+        "average": 17.56,
+        "range": [
+         6,
+         32
+        ],
+        "inside": 0.801,
+        "24 loses": 0.334
+       }
+      },
+      {
+       "k": 5,
+       "products": 410,
+       "real average": 16.65,
+       "real 10 to 90%": [
+        6,
+        31
+       ],
+       "24 with the paid ones inside really lost": 0.322,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 23.53,
+        "range": [
+         11,
+         37
+        ],
+        "inside": 0.629,
+        "24 loses": 0.081
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 21.78,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.693,
+        "24 loses": 0.114
+       },
+       "Beta(1, 9)": {
+        "average": 21.82,
+        "range": [
+         10,
+         35
+        ],
+        "inside": 0.693,
+        "24 loses": 0.104
+       },
+       "Plug-in k/n": {
+        "average": 20.0,
+        "range": [
+         15,
+         26
+        ],
+        "inside": 0.346,
+        "24 loses": 0.009
+       },
+       "Learned start": {
+        "average": 20.01,
+        "range": [
+         10,
+         32
+        ],
+        "inside": 0.673,
+        "24 loses": 0.131
+       },
+       "Learned start, discounted": {
+        "average": 20.02,
+        "range": [
+         7,
+         36
+        ],
+        "inside": 0.824,
+        "24 loses": 0.214
+       }
+      },
+      {
+       "k": 6,
+       "products": 333,
+       "real average": 19.47,
+       "real 10 to 90%": [
+        7,
+        35
+       ],
+       "24 with the paid ones inside really lost": 0.171,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 27.45,
+        "range": [
+         14,
+         42
+        ],
+        "inside": 0.607,
+        "24 loses": 0.026
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 25.74,
+        "range": [
+         13,
+         40
+        ],
+        "inside": 0.643,
+        "24 loses": 0.038
+       },
+       "Beta(1, 9)": {
+        "average": 25.45,
+        "range": [
+         13,
+         39
+        ],
+        "inside": 0.643,
+        "24 loses": 0.035
+       },
+       "Plug-in k/n": {
+        "average": 24.0,
+        "range": [
+         18,
+         30
+        ],
+        "inside": 0.333,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 23.21,
+        "range": [
+         12,
+         36
+        ],
+        "inside": 0.655,
+        "24 loses": 0.049
+       },
+       "Learned start, discounted": {
+        "average": 22.47,
+        "range": [
+         9,
+         39
+        ],
+        "inside": 0.808,
+        "24 loses": 0.125
+       }
+      },
+      {
+       "k": 7,
+       "products": 295,
+       "real average": 21.84,
+       "real 10 to 90%": [
+        8,
+        37
+       ],
+       "24 with the paid ones inside really lost": 0.108,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 31.37,
+        "range": [
+         17,
+         47
+        ],
+        "inside": 0.59,
+        "24 loses": 0.006
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 29.7,
+        "range": [
+         16,
+         45
+        ],
+        "inside": 0.624,
+        "24 loses": 0.01
+       },
+       "Beta(1, 9)": {
+        "average": 29.09,
+        "range": [
+         16,
+         44
+        ],
+        "inside": 0.617,
+        "24 loses": 0.01
+       },
+       "Plug-in k/n": {
+        "average": 28.0,
+        "range": [
+         22,
+         35
+        ],
+        "inside": 0.329,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 26.4,
+        "range": [
+         14,
+         40
+        ],
+        "inside": 0.708,
+        "24 loses": 0.015
+       },
+       "Learned start, discounted": {
+        "average": 24.93,
+        "range": [
+         10,
+         42
+        ],
+        "inside": 0.834,
+        "24 loses": 0.065
+       }
+      },
+      {
+       "k": 8,
+       "products": 228,
+       "real average": 24.53,
+       "real 10 to 90%": [
+        10,
+        44
+       ],
+       "24 with the paid ones inside really lost": 0.048,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 35.29,
+        "range": [
+         20,
+         52
+        ],
+        "inside": 0.5,
+        "24 loses": 0.001
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 33.66,
+        "range": [
+         19,
+         50
+        ],
+        "inside": 0.526,
+        "24 loses": 0.002
+       },
+       "Beta(1, 9)": {
+        "average": 32.73,
+        "range": [
+         19,
+         48
+        ],
+        "inside": 0.504,
+        "24 loses": 0.002
+       },
+       "Plug-in k/n": {
+        "average": 32.0,
+        "range": [
+         25,
+         39
+        ],
+        "inside": 0.285,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 29.6,
+        "range": [
+         17,
+         44
+        ],
+        "inside": 0.561,
+        "24 loses": 0.003
+       },
+       "Learned start, discounted": {
+        "average": 27.39,
+        "range": [
+         12,
+         45
+        ],
+        "inside": 0.741,
+        "24 loses": 0.03
+       }
+      },
+      {
+       "k": 9,
+       "products": 151,
+       "real average": 26.3,
+       "real 10 to 90%": [
+        12,
+        43
+       ],
+       "24 with the paid ones inside really lost": 0.013,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 39.22,
+        "range": [
+         23,
+         57
+        ],
+        "inside": 0.51,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 37.62,
+        "range": [
+         22,
+         55
+        ],
+        "inside": 0.543,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 36.36,
+        "range": [
+         21,
+         53
+        ],
+        "inside": 0.583,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 36.0,
+        "range": [
+         29,
+         43
+        ],
+        "inside": 0.285,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 32.8,
+        "range": [
+         19,
+         48
+        ],
+        "inside": 0.583,
+        "24 loses": 0.001
+       },
+       "Learned start, discounted": {
+        "average": 29.84,
+        "range": [
+         14,
+         49
+        ],
+        "inside": 0.775,
+        "24 loses": 0.012
+       }
+      },
+      {
+       "k": 10,
+       "products": 161,
+       "real average": 27.68,
+       "real 10 to 90%": [
+        13,
+        47
+       ],
+       "24 with the paid ones inside really lost": 0.012,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 43.14,
+        "range": [
+         26,
+         61
+        ],
+        "inside": 0.478,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 41.58,
+        "range": [
+         25,
+         60
+        ],
+        "inside": 0.491,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 40.0,
+        "range": [
+         24,
+         57
+        ],
+        "inside": 0.528,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 40.0,
+        "range": [
+         32,
+         48
+        ],
+        "inside": 0.217,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 35.99,
+        "range": [
+         22,
+         52
+        ],
+        "inside": 0.571,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 32.3,
+        "range": [
+         15,
+         52
+        ],
+        "inside": 0.801,
+        "24 loses": 0.004
+       }
+      },
+      {
+       "k": 11,
+       "products": 116,
+       "real average": 29.7,
+       "real 10 to 90%": [
+        14,
+        48
+       ],
+       "24 with the paid ones inside really lost": 0.009,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 47.06,
+        "range": [
+         30,
+         66
+        ],
+        "inside": 0.431,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 45.54,
+        "range": [
+         28,
+         64
+        ],
+        "inside": 0.509,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 43.64,
+        "range": [
+         27,
+         61
+        ],
+        "inside": 0.552,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 44.0,
+        "range": [
+         36,
+         52
+        ],
+        "inside": 0.233,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 39.19,
+        "range": [
+         24,
+         55
+        ],
+        "inside": 0.621,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 34.76,
+        "range": [
+         17,
+         55
+        ],
+        "inside": 0.836,
+        "24 loses": 0.001
+       }
+      },
+      {
+       "k": 12,
+       "products": 81,
+       "real average": 32.69,
+       "real 10 to 90%": [
+        14,
+        50
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 50.98,
+        "range": [
+         33,
+         70
+        ],
+        "inside": 0.42,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 49.5,
+        "range": [
+         32,
+         69
+        ],
+        "inside": 0.494,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 47.27,
+        "range": [
+         30,
+         66
+        ],
+        "inside": 0.543,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 48.0,
+        "range": [
+         40,
+         56
+        ],
+        "inside": 0.173,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 42.39,
+        "range": [
+         27,
+         59
+        ],
+        "inside": 0.667,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 37.21,
+        "range": [
+         19,
+         58
+        ],
+        "inside": 0.704,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 13,
+       "products": 62,
+       "real average": 33.08,
+       "real 10 to 90%": [
+        17,
+        51
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 54.9,
+        "range": [
+         36,
+         75
+        ],
+        "inside": 0.387,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 53.47,
+        "range": [
+         35,
+         73
+        ],
+        "inside": 0.419,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 50.91,
+        "range": [
+         33,
+         70
+        ],
+        "inside": 0.468,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 52.0,
+        "range": [
+         43,
+         61
+        ],
+        "inside": 0.242,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 45.58,
+        "range": [
+         30,
+         63
+        ],
+        "inside": 0.548,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 39.67,
+        "range": [
+         21,
+         61
+        ],
+        "inside": 0.79,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 14,
+       "products": 65,
+       "real average": 37.97,
+       "real 10 to 90%": [
+        21,
+        59
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 58.82,
+        "range": [
+         40,
+         79
+        ],
+        "inside": 0.385,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 57.43,
+        "range": [
+         38,
+         78
+        ],
+        "inside": 0.462,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 54.55,
+        "range": [
+         36,
+         74
+        ],
+        "inside": 0.477,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 56.0,
+        "range": [
+         47,
+         65
+        ],
+        "inside": 0.169,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 48.78,
+        "range": [
+         32,
+         66
+        ],
+        "inside": 0.615,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 42.13,
+        "range": [
+         23,
+         64
+        ],
+        "inside": 0.815,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 15,
+       "products": 41,
+       "real average": 43.49,
+       "real 10 to 90%": [
+        24,
+        63
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 62.75,
+        "range": [
+         43,
+         84
+        ],
+        "inside": 0.463,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 61.39,
+        "range": [
+         42,
+         82
+        ],
+        "inside": 0.537,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 58.18,
+        "range": [
+         39,
+         78
+        ],
+        "inside": 0.537,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 60.0,
+        "range": [
+         51,
+         69
+        ],
+        "inside": 0.244,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 51.98,
+        "range": [
+         35,
+         70
+        ],
+        "inside": 0.634,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 44.58,
+        "range": [
+         25,
+         67
+        ],
+        "inside": 0.805,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 16,
+       "products": 42,
+       "real average": 44.1,
+       "real 10 to 90%": [
+        22,
+        67
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 66.67,
+        "range": [
+         46,
+         88
+        ],
+        "inside": 0.357,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 65.35,
+        "range": [
+         45,
+         87
+        ],
+        "inside": 0.405,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 61.82,
+        "range": [
+         43,
+         82
+        ],
+        "inside": 0.476,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 64.0,
+        "range": [
+         55,
+         73
+        ],
+        "inside": 0.19,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 55.17,
+        "range": [
+         38,
+         74
+        ],
+        "inside": 0.619,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 47.04,
+        "range": [
+         26,
+         70
+        ],
+        "inside": 0.81,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 17,
+       "products": 30,
+       "real average": 43.6,
+       "real 10 to 90%": [
+        20,
+        63
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 70.59,
+        "range": [
+         50,
+         93
+        ],
+        "inside": 0.367,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 69.31,
+        "range": [
+         48,
+         91
+        ],
+        "inside": 0.367,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 65.45,
+        "range": [
+         46,
+         86
+        ],
+        "inside": 0.4,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 68.0,
+        "range": [
+         58,
+         78
+        ],
+        "inside": 0.2,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 58.37,
+        "range": [
+         41,
+         77
+        ],
+        "inside": 0.567,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 49.5,
+        "range": [
+         28,
+         73
+        ],
+        "inside": 0.833,
+        "24 loses": 0.0
+       }
+      },
+      {
+       "k": 18,
+       "products": 32,
+       "real average": 50.88,
+       "real 10 to 90%": [
+        28,
+        78
+       ],
+       "24 with the paid ones inside really lost": 0.0,
+       "Tigcast today, Beta(1, 1)": {
+        "average": 74.51,
+        "range": [
+         53,
+         97
+        ],
+        "inside": 0.406,
+        "24 loses": 0.0
+       },
+       "Beta(0.5, 0.5)": {
+        "average": 73.27,
+        "range": [
+         52,
+         96
+        ],
+        "inside": 0.438,
+        "24 loses": 0.0
+       },
+       "Beta(1, 9)": {
+        "average": 69.09,
+        "range": [
+         49,
+         90
+        ],
+        "inside": 0.656,
+        "24 loses": 0.0
+       },
+       "Plug-in k/n": {
+        "average": 72.0,
+        "range": [
+         62,
+         82
+        ],
+        "inside": 0.281,
+        "24 loses": 0.0
+       },
+       "Learned start": {
+        "average": 61.57,
+        "range": [
+         43,
+         81
+        ],
+        "inside": 0.656,
+        "24 loses": 0.0
+       },
+       "Learned start, discounted": {
+        "average": 51.95,
+        "range": [
+         30,
+         76
+        ],
+        "inside": 0.688,
+        "24 loses": 0.0
+       }
+      }
+     ]
+    }
+   },
+   "people mixed at random": {
+    "Tigcast today, Beta(1, 1)": {
+     "inside": 0.8277,
+     "expects inside": 0.8314,
+     "predicted average": 25.805,
+     "real average": 22.08
+    },
+    "Beta(0.5, 0.5)": {
+     "inside": 0.8303,
+     "expects inside": 0.8307,
+     "predicted average": 24.08,
+     "real average": 22.08
+    },
+    "Beta(1, 9)": {
+     "inside": 0.8459,
+     "expects inside": 0.8363,
+     "predicted average": 23.928,
+     "real average": 22.08
+    },
+    "Plug-in k/n": {
+     "inside": 0.4689,
+     "expects inside": 0.8513,
+     "predicted average": 22.321,
+     "real average": 22.08
+    },
+    "Learned start": {
+     "inside": 0.8433,
+     "expects inside": 0.8399,
+     "predicted average": 21.864,
+     "real average": 22.08
+    },
+    "Learned start, discounted": {
+     "inside": 0.864,
+     "expects inside": 0.8151,
+     "predicted average": 21.442,
+     "real average": 22.08
+    }
+   },
+   "decision": {
+    "inside minus expected": -0.1944,
+    "predicted over real": 1.3464,
+    "keep today's model": false,
+    "candidate": "Learned start, discounted"
+   }
+  }
+ ],
+ "other sizes": [
+  {
+   "n": 20,
+   "N": 200,
+   "products": 1019,
+   "today": {
+    "inside": 0.68,
+    "expects inside": 0.814,
+    "predicted over real": 1.823,
+    "promised chance of a loss": 0.133,
+    "really lost": 0.545,
+    "earned per product": -78508
+   },
+   "careful": {
+    "inside": 0.858,
+    "expects inside": 0.865,
+    "predicted over real": 1.001,
+    "promised chance of a loss": 0.326,
+    "really lost": 0.3,
+    "earned per product": 67370
+   }
+  },
+  {
+   "n": 25,
+   "N": 100,
+   "products": 1209,
+   "today": {
+    "inside": 0.801,
+    "expects inside": 0.871,
+    "predicted over real": 1.578,
+    "promised chance of a loss": 0.253,
+    "really lost": 0.625,
+    "earned per product": -67163
+   },
+   "careful": {
+    "inside": 0.858,
+    "expects inside": 0.886,
+    "predicted over real": 0.948,
+    "promised chance of a loss": 0.322,
+    "really lost": 0.286,
+    "earned per product": 14020
+   }
+  },
+  {
+   "n": 50,
+   "N": 50,
+   "products": 1293,
+   "today": {
+    "inside": 0.864,
+    "expects inside": 0.896,
+    "predicted over real": 1.364,
+    "promised chance of a loss": 0.17,
+    "really lost": 0.339,
+    "earned per product": 21964
+   },
+   "careful": {
+    "inside": 0.889,
+    "expects inside": 0.898,
+    "predicted over real": 1.002,
+    "promised chance of a loss": 0.216,
+    "really lost": 0.127,
+    "earned per product": 29312
+   }
+  },
+  {
+   "n": 50,
+   "N": 100,
+   "products": 1126,
+   "today": {
+    "inside": 0.798,
+    "expects inside": 0.874,
+    "predicted over real": 1.42,
+    "promised chance of a loss": 0.195,
+    "really lost": 0.476,
+    "earned per product": 22647
+   },
+   "careful": {
+    "inside": 0.863,
+    "expects inside": 0.864,
+    "predicted over real": 1.035,
+    "promised chance of a loss": 0.261,
+    "really lost": 0.232,
+    "earned per product": 84813
+   }
+  },
+  {
+   "n": 50,
+   "N": 200,
+   "products": 993,
+   "today": {
+    "inside": 0.756,
+    "expects inside": 0.849,
+    "predicted over real": 1.477,
+    "promised chance of a loss": 0.172,
+    "really lost": 0.45,
+    "earned per product": 90282
+   },
+   "careful": {
+    "inside": 0.861,
+    "expects inside": 0.844,
+    "predicted over real": 1.078,
+    "promised chance of a loss": 0.254,
+    "really lost": 0.284,
+    "earned per product": 189577
+   }
+  },
+  {
+   "n": 50,
+   "N": 500,
+   "products": 822,
+   "today": {
+    "inside": 0.625,
+    "expects inside": 0.811,
+    "predicted over real": 1.479,
+    "promised chance of a loss": 0.164,
+    "really lost": 0.351,
+    "earned per product": 470134
+   },
+   "careful": {
+    "inside": 0.819,
+    "expects inside": 0.816,
+    "predicted over real": 1.065,
+    "promised chance of a loss": 0.182,
+    "really lost": 0.166,
+    "earned per product": 661800
+   }
+  },
+  {
+   "n": 50,
+   "N": 1000,
+   "products": 720,
+   "today": {
+    "inside": 0.626,
+    "expects inside": 0.805,
+    "predicted over real": 1.399,
+    "promised chance of a loss": 0.077,
+    "really lost": 0.149,
+    "earned per product": 1235625
+   },
+   "careful": {
+    "inside": 0.825,
+    "expects inside": 0.811,
+    "predicted over real": 1.004,
+    "promised chance of a loss": 0.144,
+    "really lost": 0.116,
+    "earned per product": 1244375
+   }
+  },
+  {
+   "n": 100,
+   "N": 200,
+   "products": 946,
+   "today": {
+    "inside": 0.721,
+    "expects inside": 0.854,
+    "predicted over real": 1.367,
+    "promised chance of a loss": 0.119,
+    "really lost": 0.287,
+    "earned per product": 293605
+   },
+   "careful": {
+    "inside": 0.84,
+    "expects inside": 0.849,
+    "predicted over real": 1.144,
+    "promised chance of a loss": 0.136,
+    "really lost": 0.142,
+    "earned per product": 372674
+   }
+  },
+  {
+   "n": 100,
+   "N": 400,
+   "products": 840,
+   "today": {
+    "inside": 0.635,
+    "expects inside": 0.83,
+    "predicted over real": 1.332,
+    "promised chance of a loss": 0.099,
+    "really lost": 0.232,
+    "earned per product": 628750
+   },
+   "careful": {
+    "inside": 0.829,
+    "expects inside": 0.833,
+    "predicted over real": 1.108,
+    "promised chance of a loss": 0.118,
+    "really lost": 0.134,
+    "earned per product": 707560
+   }
+  },
+  {
+   "n": 100,
+   "N": 1000,
+   "products": 715,
+   "today": {
+    "inside": 0.58,
+    "expects inside": 0.808,
+    "predicted over real": 1.221,
+    "promised chance of a loss": 0.094,
+    "really lost": 0.112,
+    "earned per product": 1423706
+   },
+   "careful": {
+    "inside": 0.771,
+    "expects inside": 0.811,
+    "predicted over real": 1.015,
+    "promised chance of a loss": 0.128,
+    "really lost": 0.095,
+    "earned per product": 1418601
+   }
+  },
+  {
+   "n": 200,
+   "N": 200,
+   "products": 875,
+   "today": {
+    "inside": 0.699,
+    "expects inside": 0.859,
+    "predicted over real": 1.204,
+    "promised chance of a loss": 0.054,
+    "really lost": 0.119,
+    "earned per product": 609714
+   },
+   "careful": {
+    "inside": 0.779,
+    "expects inside": 0.851,
+    "predicted over real": 1.1,
+    "promised chance of a loss": 0.078,
+    "really lost": 0.105,
+    "earned per product": 633886
+   }
+  },
+  {
+   "n": 200,
+   "N": 800,
+   "products": 729,
+   "today": {
+    "inside": 0.562,
+    "expects inside": 0.822,
+    "predicted over real": 1.073,
+    "promised chance of a loss": 0.06,
+    "really lost": 0.073,
+    "earned per product": 1429492
+   },
+   "careful": {
+    "inside": 0.734,
+    "expects inside": 0.818,
+    "predicted over real": 0.977,
+    "promised chance of a loss": 0.085,
+    "really lost": 0.06,
+    "earned per product": 1425857
+   }
+  },
+  {
+   "n": 500,
+   "N": 500,
+   "products": 729,
+   "today": {
+    "inside": 0.573,
+    "expects inside": 0.835,
+    "predicted over real": 0.94,
+    "promised chance of a loss": 0.022,
+    "really lost": 0.015,
+    "earned per product": 1566255
+   },
+   "careful": {
+    "inside": 0.649,
+    "expects inside": 0.83,
+    "predicted over real": 0.905,
+    "promised chance of a loss": 0.026,
+    "really lost": 0.012,
+    "earned per product": 1562689
+   }
+  },
+  {
+   "n": 500,
+   "N": 1000,
+   "products": 680,
+   "today": {
+    "inside": 0.434,
+    "expects inside": 0.823,
+    "predicted over real": 0.897,
+    "promised chance of a loss": 0.023,
+    "really lost": 0.016,
+    "earned per product": 1864191
+   },
+   "careful": {
+    "inside": 0.574,
+    "expects inside": 0.819,
+    "predicted over real": 0.864,
+    "promised chance of a loss": 0.031,
+    "really lost": 0.015,
+    "earned per product": 1854926
+   }
+  }
+ ]
+}
