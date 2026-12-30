@@ -4,7 +4,7 @@ Code and data for the working paper *Tigcast and the first stock order: when sho
 
 A supplier may require a small brand to order at least 24 shirts before the brand has good evidence it can sell even 16. The paper turns a small paid pre-order into an order size with a beta-binomial forecast, a supplier minimum and a cash limit, then asks when borrowing sales history from an older product helps and when it hurts.
 
-- Paper: [Tigcast-and-the-first-stock-order.pdf](Tigcast-and-the-first-stock-order.pdf) (11 pages)
+- Paper: [Tigcast-and-the-first-stock-order.pdf](Tigcast-and-the-first-stock-order.pdf) (13 pages, 30 December 2026)
 - The tool built on it: https://tigcast.app/?lang=en (free; the demo needs no sign-up)
 
 ## Reproduce the results
@@ -13,9 +13,9 @@ The paper's own numbers need only Python 3's standard library. The retail benchm
 
 ```
 python reproduce.py      # recreates numerical_results.json: Table 1 (three starting priors and the simple rules),
-                         # the Monte Carlo check (Table 3), the Section 5 example, its prior-data conflict check
-                         # and the later-buyer check below
-python make_figures.py   # rewrites figures/fig-*.tex from numerical_results.json and visuelle/RESULTS.json
+                         # the Monte Carlo check (Table 3), the Section 5 example with its conflict checks, paid shirts
+                         # and later buyers, every weight from 1 to 20 (Figure 2) and the one-launch odds in Section 7.3
+python make_figures.py   # rewrites figures/fig-*.tex from reproduce.py and visuelle/RESULTS.json
 pdflatex tigcast.tex     # run twice; builds the paper from source, including the figures
 ```
 
@@ -23,7 +23,7 @@ pdflatex tigcast.tex     # run twice; builds the paper from source, including th
 
 ## Later buyers
 
-The paper assumes the people who see the shirt after the pre-order buy at the same rate as the pre-order buyers. `later_buyers` in `numerical_results.json` reruns the Section 5 example when they buy at θ times that rate (binomial thinning of the 200-person forecast; θ = 1 is the paper's model and gives the same numbers). With h = 10 and m = 5, ordering 24 stops paying once θ falls below 0.881; with h = 16 it stops paying below 0.992. The same setting is in the Tigcast engine (version 0.3.0).
+The main model assumes the people who see the shirt after the pre-order buy at the same rate as the pre-order buyers. Section 5 of the paper also asks what happens when they buy at θ times that rate, and `later_buyers` in `numerical_results.json` has those numbers (binomial thinning of the 200-person forecast; θ = 1 is the main model). With h = 10 and m = 5, ordering 24 stops paying once θ falls below 0.881; with h = 16 it stops paying below 0.992. With the paid shirts in the same order and no older shirt, it stops below 0.905. The same setting is in the Tigcast engine (version 0.3.0).
 
 ## A check on real shoppers
 
@@ -37,8 +37,8 @@ The rules were written down before the data was opened ([PROTOCOL.md](real_shopp
 
 | Path | What it is |
 | --- | --- |
-| `reproduce.py` | The simulation study, the worked 24-shirt example, the conflict check and the later-buyer check |
-| `numerical_results.json` | Every number reported in the paper |
+| `reproduce.py` | The simulation study, the worked 24-shirt example and every check around it |
+| `numerical_results.json` | The numbers behind the paper's simulation, worked example and test plan |
 | `make_figures.py`, `figures/` | The figures, generated from the results |
 | `tigcast.tex` | The paper's LaTeX source |
 | `visuelle/` | The retail benchmark (Section 6): code, protocol, tests and aggregate scores |

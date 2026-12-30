@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\footnotesize]
+\path[use as bounding box] (0,0) rectangle (13.97,6.2);
+\node[anchor=north west,inner sep=0] at (0,6.2) {Expected value of ordering 24 shirts (thousand rupiah)};
+\begin{axis}[at={(1.0cm,1.0cm)},anchor=south west,scale only axis,clip=false,axis x line*=bottom,axis y line*=left,axis line style={black!60},tick align=outside,tick style={black!60,line width=.4pt},major tick length=2.5pt,tick label style={font=\footnotesize},width=12.9cm,height=4.6cm,xmin=7.5,xmax=30.5,ymin=-300,ymax=370,
+  xtick={8,10,12,14,16,18,20,22,24,26,28,30},ytick={-200,0,200},yticklabels={$-200$,0,$+200$}]
+\draw[black,line width=.7pt] (axis cs:7.5,0) -- (axis cs:30.5,0);
+\draw[black!60,line width=.5pt,dashed] (axis cs:7.5,-223.396) -- (axis cs:30.5,-223.396);
+\addplot[black!50,line width=.5pt] coordinates {(8.000,349.100) (9.000,280.442) (10.000,223.154) (11.000,174.743) (12.000,133.359) (13.000,97.612) (14.000,66.448) (15.000,39.053) (16.000,14.791) (17.000,-6.838) (18.000,-26.238) (19.000,-43.733) (20.000,-59.588) (21.000,-74.021) (22.000,-87.215) (23.000,-99.321) (24.000,-110.469) (25.000,-120.766) (26.000,-130.307) (27.000,-139.171) (28.000,-147.427) (29.000,-155.137) (30.000,-162.351)};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(8.000,349.100) (9.000,280.442) (10.000,223.154) (11.000,174.743) (12.000,133.359) (13.000,97.612) (14.000,66.448) (15.000,39.053) (16.000,14.791)};
+\addplot[only marks,mark=*,mark size=2pt,mark options={draw=black,fill=white,line width=.6pt}] coordinates {(17.000,-6.838) (18.000,-26.238) (19.000,-43.733) (20.000,-59.588) (21.000,-74.021) (22.000,-87.215) (23.000,-99.321) (24.000,-110.469) (25.000,-120.766) (26.000,-130.307) (27.000,-139.171) (28.000,-147.427) (29.000,-155.137) (30.000,-162.351)};
+\node[anchor=south east,font=\footnotesize\itshape,inner xsep=0] at (axis cs:30.5,4) {order 24};
+\node[anchor=north east,font=\footnotesize\itshape,inner xsep=0] at (axis cs:30.5,-4) {order none};
+\draw[black!60,line width=.4pt] (axis cs:16.18,26) -- (axis cs:17.35,118);
+\node[anchor=south west,align=left,inner sep=1pt] at (axis cs:17.3,118) {16 people: $+$Rp14,791, so order 24};
+\draw[black!60,line width=.4pt] (axis cs:16.8,-18) -- (axis cs:15.75,-96);
+\node[anchor=north east,align=right,inner sep=1pt] at (axis cs:15.9,-98) {17 people: $-$Rp6,838, so order none};
+\node[anchor=north east,inner xsep=0,inner ysep=2pt] at (axis cs:30.5,-223.396) {pre-order alone, nothing borrowed: $-$Rp223,396, so order none};
+\end{axis}
+\node[anchor=south,inner sep=0] at (7.45,0.02) {People assumed to have seen the older shirt in each shop, $h$};
+\end{tikzpicture}

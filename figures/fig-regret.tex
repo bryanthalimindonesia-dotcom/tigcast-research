@@ -1,43 +1,27 @@
 \begin{tikzpicture}[font=\footnotesize]
-\node[anchor=east,font=\footnotesize\itshape] at (2.500,0.000) {Pattern holds};
-\node[anchor=east] at (2.900,-0.500) {Pooled};
-\draw[tiggrey] (7.895,-0.620) -- (8.170,-0.620); \draw[tiggrey] (7.895,-0.690) -- (7.895,-0.550); \draw[tiggrey] (8.170,-0.690) -- (8.170,-0.550);
-\draw[tiggrey,fill=white] (8.032,-0.620) circle (0.06);
-\node[diamond,fill=black,inner sep=0pt,minimum size=0.17cm] at (8.050,-0.460) {};
-\node[anchor=east] at (2.900,-1.000) {Matched};
-\draw[tiggrey] (3.748,-1.120) -- (5.054,-1.120); \draw[tiggrey] (3.748,-1.190) -- (3.748,-1.050); \draw[tiggrey] (5.054,-1.190) -- (5.054,-1.050);
-\draw[tiggrey,fill=white] (4.401,-1.120) circle (0.06);
-\node[diamond,fill=tigred,inner sep=0pt,minimum size=0.17cm] at (4.739,-0.960) {};
-\node[anchor=east,font=\footnotesize\itshape] at (2.500,-1.500) {Groups equal};
-\node[anchor=east] at (2.900,-2.000) {Pooled};
-\draw[tiggrey] (6.274,-2.120) -- (6.892,-2.120); \draw[tiggrey] (6.274,-2.190) -- (6.274,-2.050); \draw[tiggrey] (6.892,-2.190) -- (6.892,-2.050);
-\draw[tiggrey,fill=white] (6.583,-2.120) circle (0.06);
-\node[diamond,fill=black,inner sep=0pt,minimum size=0.17cm] at (6.670,-1.960) {};
-\node[anchor=east] at (2.900,-2.500) {Matched};
-\draw[tiggrey] (6.915,-2.620) -- (8.993,-2.620); \draw[tiggrey] (6.915,-2.690) -- (6.915,-2.550); \draw[tiggrey] (8.993,-2.690) -- (8.993,-2.550);
-\draw[tiggrey,fill=white] (7.954,-2.620) circle (0.06);
-\node[diamond,fill=tigred,inner sep=0pt,minimum size=0.17cm] at (7.771,-2.460) {};
-\node[anchor=east,font=\footnotesize\itshape] at (2.500,-3.000) {Pattern reverses};
-\node[anchor=east] at (2.900,-3.500) {Pooled};
-\draw[tiggrey] (7.863,-3.620) -- (8.134,-3.620); \draw[tiggrey] (7.863,-3.690) -- (7.863,-3.550); \draw[tiggrey] (8.134,-3.690) -- (8.134,-3.550);
-\draw[tiggrey,fill=white] (7.998,-3.620) circle (0.06);
-\node[diamond,fill=black,inner sep=0pt,minimum size=0.17cm] at (8.050,-3.460) {};
-\node[anchor=east] at (2.900,-4.000) {Matched};
-\draw[tiggrey] (12.540,-4.120) -- (14.061,-4.120); \draw[tiggrey] (12.540,-4.190) -- (12.540,-4.050); \draw[tiggrey] (14.061,-4.190) -- (14.061,-4.050);
-\draw[tiggrey,fill=white] (13.300,-4.120) circle (0.06);
-\node[diamond,fill=tigred,inner sep=0pt,minimum size=0.17cm] at (13.465,-3.960) {};
-\draw (8.300,0.25) -- (8.300,-4.650);
-\draw (3.200,-4.650) -- (13.400,-4.650);
-\draw (3.200,-4.650) -- (3.200,-4.730) node[below] {$-60$};
-\draw (4.900,-4.650) -- (4.900,-4.730) node[below] {$-40$};
-\draw (6.600,-4.650) -- (6.600,-4.730) node[below] {$-20$};
-\draw (8.300,-4.650) -- (8.300,-4.730) node[below] {$0$};
-\draw (10.000,-4.650) -- (10.000,-4.730) node[below] {$20$};
-\draw (11.700,-4.650) -- (11.700,-4.730) node[below] {$40$};
-\draw (13.400,-4.650) -- (13.400,-4.730) node[below] {$60$};
-\node[font=\footnotesize\itshape,text=tiggrey,anchor=east] at (8.200,-4.470) {$\leftarrow$ borrowing helps};
-\node[font=\footnotesize\itshape,text=tiggrey,anchor=west] at (8.400,-4.470) {borrowing hurts $\rightarrow$};
-\node at (8.300,-5.500) {Change in expected regret (thousand Rp per decision)};
-\node[diamond,fill=black,inner sep=0pt,minimum size=0.17cm] at (4.050,0.75) {}; \node[anchor=west] at (4.178,0.75) {exact, all 41 pilots};
-\draw[tiggrey] (7.280,0.75) -- (7.960,0.75); \draw[tiggrey,fill=white] (7.620,0.75) circle (0.06); \node[anchor=west] at (8.045,0.75) {640 simulated pilots, approximate 95\% interval};
+\path[use as bounding box] (0,0) rectangle (13.97,5.55);
+\node[anchor=north west,inner sep=0] at (0,5.55) {Thousand rupiah per decision};
+\begin{axis}[at={(0.75cm,1.0cm)},anchor=south west,scale only axis,clip=false,axis x line*=bottom,axis y line*=left,axis line style={black!60},tick align=outside,tick style={black!60,line width=.4pt},major tick length=2.5pt,tick label style={font=\footnotesize},width=4.05cm,height=3.45cm,xmin=0,xmax=21,ymin=0,ymax=158,
+  xtick={1,5,10,15,20},ytick={0,50,100,150},yticklabels={0,50,100,150},ymajorgrids,grid style={black!14,line width=.3pt}]
+\draw[black!45,line width=.4pt] (axis cs:10,0) -- (axis cs:10,158);
+\addplot[black!55,line width=.6pt,mark=*,mark size=1.3pt,mark options={draw=black!70,fill=white,line width=.5pt}] coordinates {(1.000,2.769) (2.000,5.010) (3.000,5.014) (4.000,6.096) (5.000,6.548) (6.000,7.445) (7.000,7.445) (8.000,7.450) (9.000,8.944) (10.000,41.894) (11.000,44.014) (12.000,44.018) (13.000,44.202) (14.000,49.007) (15.000,49.008) (16.000,49.347) (17.000,50.697) (18.000,50.717) (19.000,50.717) (20.000,50.717)};
+\addplot[black,line width=.6pt,mark=*,mark size=1.3pt] coordinates {(1.000,2.523) (2.000,4.229) (3.000,0.610) (4.000,2.888) (5.000,7.999) (6.000,48.335) (7.000,48.335) (8.000,46.300) (9.000,54.512) (10.000,60.760) (11.000,60.458) (12.000,61.753) (13.000,95.914) (14.000,98.976) (15.000,99.392) (16.000,103.732) (17.000,106.486) (18.000,109.078) (19.000,110.075) (20.000,109.677)};
+\node[anchor=south west,inner sep=0] at (axis cs:0,166) {Uniform prior, Beta$(1,1)$};
+\node[anchor=south east,align=right,inner sep=0] at (axis cs:20.8,121) {a wrong\\match costs};\node[anchor=north east,align=right,inner sep=0] at (axis cs:20.8,42) {a right\\match saves};
+\end{axis}
+\begin{axis}[at={(5.27cm,1.0cm)},anchor=south west,scale only axis,clip=false,axis x line*=bottom,axis y line*=left,axis line style={black!60},tick align=outside,tick style={black!60,line width=.4pt},major tick length=2.5pt,tick label style={font=\footnotesize},width=4.05cm,height=3.45cm,xmin=0,xmax=21,ymin=0,ymax=158,
+  xtick={1,5,10,15,20},ytick={0,50,100,150},yticklabels={},ymajorgrids,grid style={black!14,line width=.3pt}]
+\draw[black!45,line width=.4pt] (axis cs:10,0) -- (axis cs:10,158);
+\addplot[black!55,line width=.6pt,mark=*,mark size=1.3pt,mark options={draw=black!70,fill=white,line width=.5pt}] coordinates {(1.000,2.620) (2.000,5.917) (3.000,5.937) (4.000,5.942) (5.000,5.942) (6.000,7.636) (7.000,10.012) (8.000,14.913) (9.000,17.995) (10.000,18.019) (11.000,18.109) (12.000,18.444) (13.000,18.445) (14.000,19.833) (15.000,20.472) (16.000,20.635) (17.000,22.844) (18.000,22.848) (19.000,22.848) (20.000,22.848)};
+\addplot[black,line width=.6pt,mark=*,mark size=1.3pt] coordinates {(1.000,2.737) (2.000,35.706) (3.000,37.187) (4.000,35.185) (5.000,35.185) (6.000,43.531) (7.000,41.495) (8.000,42.922) (9.000,82.201) (10.000,85.985) (11.000,89.363) (12.000,90.848) (13.000,91.264) (14.000,96.083) (15.000,98.534) (16.000,130.772) (17.000,135.864) (18.000,137.859) (19.000,138.143) (20.000,137.764)};
+\node[anchor=south west,inner sep=0] at (axis cs:0,166) {Jeffreys prior, Beta$(0.5,0.5)$};
+\end{axis}
+\begin{axis}[at={(9.79cm,1.0cm)},anchor=south west,scale only axis,clip=false,axis x line*=bottom,axis y line*=left,axis line style={black!60},tick align=outside,tick style={black!60,line width=.4pt},major tick length=2.5pt,tick label style={font=\footnotesize},width=4.05cm,height=3.45cm,xmin=0,xmax=21,ymin=0,ymax=158,
+  xtick={1,5,10,15,20},ytick={0,50,100,150},yticklabels={},ymajorgrids,grid style={black!14,line width=.3pt}]
+\draw[black!45,line width=.4pt] (axis cs:10,0) -- (axis cs:10,158);
+\addplot[black!55,line width=.6pt,mark=*,mark size=1.3pt,mark options={draw=black!70,fill=white,line width=.5pt}] coordinates {(1.000,0.024) (2.000,0.113) (3.000,0.449) (4.000,3.660) (5.000,3.660) (6.000,6.722) (7.000,6.812) (8.000,6.812) (9.000,6.816) (10.000,9.934) (11.000,13.130) (12.000,14.112) (13.000,14.112) (14.000,14.116) (15.000,14.205) (16.000,17.108) (17.000,17.109) (18.000,17.292) (19.000,19.483) (20.000,19.483)};
+\addplot[black,line width=.6pt,mark=*,mark size=1.3pt] coordinates {(1.000,4.031) (2.000,7.409) (3.000,8.894) (4.000,43.838) (5.000,43.838) (6.000,46.437) (7.000,50.973) (8.000,50.439) (9.000,52.433) (10.000,52.806) (11.000,97.232) (12.000,98.603) (13.000,98.342) (14.000,101.539) (15.000,105.170) (16.000,105.323) (17.000,107.336) (18.000,143.121) (19.000,144.145) (20.000,144.040)};
+\node[anchor=south west,inner sep=0] at (axis cs:0,166) {Beta$(1,9)$, mean 10\%};
+\end{axis}
+\node[anchor=south,inner sep=0] at (7.3,0.02) {Weight given to the older product, $m$ (people)};
 \end{tikzpicture}

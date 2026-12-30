@@ -247,6 +247,72 @@ def later_buyers():
             "rates": list(LATER_RATES), "rows": rows}
 
 
+def value_with_paid(pmf, paid, q=MAX_UNITS):
+    """Equation (6): the paid shirts come out of the same order of q."""
+    return PRICE * fsum(min(paid + d, q) * mass for d, mass in enumerate(pmf)) - UNIT_COST * q
+
+
+def bought_later(paid, h):
+    """Section 5 forecast for 200 later people after `paid` of 50; h = None leaves the older shirt out."""
+    m, center = (0, 0) if h is None else (5, 3 / h)
+    return predictive(200, 1 + paid + m * center, 51 - paid + m * (1 - center))
+
+
+def paid_shirts_in_order():
+    rows = [{"paid": paid, "h": h, "value_order24": value_with_paid(bought_later(paid, h), paid)}
+            for paid, hs in ((3, (None, 16, 17)), (2, (None, 11, 12))) for h in hs]
+    low, high, pmf = 0.0, 1.0, bought_later(3, None)
+    for _ in range(45):
+        mid = (low + high) / 2
+        low, high = (mid, high) if value_with_paid(thin(pmf, mid), 3) < 0 else (low, mid)
+    return {"rows": rows, "break_even_theta_without_older_shirt": high,
+            "expected_sold_of_24": {str(h): fsum(min(d, 24) * mass for d, mass in enumerate(bought_later(3, h))) for h in (16, 17)}}
+
+
+def conflict_check_two_sided():
+    """Evans and Moshonov (2006): chance of every count no more likely than 3 of 50, at h = 16 and m = 5."""
+    pmf = predictive(50, 1 + 5 * 3 / 16, 1 + 5 * 13 / 16)
+    return fsum(mass for mass in pmf if mass <= pmf[3])
+
+
+def weight_sweep():
+    """Figure 2: what a right match saves and a wrong match costs at each weight, for the three starting priors."""
+    out = {}
+    for name, (a0, b0) in PRIORS.items():
+        base = {w: expected_regret(r, lambda k, c: prior_order(k, a0, b0, 0, 0)) for w, r in WORLD_RATES.items()}
+        rows = []
+        for m in (*range(1, 21), 9.75):
+            change = {w: expected_regret(r, lambda k, c: prior_order(k, a0, b0, c, m)) - base[w] for w, r in WORLD_RATES.items()}
+            right, wrong = change["Aligned"], change["Conflicting"]
+            half = (wrong + change["Uninformative"]) / 2  # half of the wrong matches are only uninformative
+            rows.append({"m": m, "right_match_saves": -right, "wrong_match_costs": wrong,
+                         "share_that_must_match": wrong / (wrong - right),
+                         "share_if_half_of_wrong_are_uninformative": half / (half - right)})
+        out[name] = rows
+    return out
+
+
+def one_launch():
+    """Section 7.3: how often one launch lands outside or inside the 80% range (50 people first, 200 later)."""
+    ranges = []
+    for k in range(51):
+        total, low, high = 0.0, None, None
+        for d, mass in enumerate(predictive(200, 1 + k, 51 - k)):
+            total += mass
+            if low is None and total >= 0.1 - 1e-12:
+                low = d
+            if high is None and total >= 0.9 - 1e-12:
+                high = d
+        ranges.append((low, high))
+
+    def inside(rate, later):
+        pmf = binomial(200, later)
+        return fsum(mass * fsum(pmf[low:high + 1]) for mass, (low, high) in zip(binomial(50, rate), ranges))
+
+    return [{"rate": p, "outside_if_model_right": 1 - inside(p, p), "inside_if_later_half_as_keen": inside(p, p / 2)}
+            for p in (0.04, 0.06, 0.08, 0.10, 0.15, 0.20)]
+
+
 def main():
     worlds = {name: analyze_world(rates) for name, rates in WORLD_RATES.items()}
     gains = {world: row["matched"]["enumeration"]["mean_regret_difference"]
@@ -278,6 +344,10 @@ def main():
         "simple_rules": simple_rules(),
         "conflict_check": conflict_check(),
         "later_buyers": later_buyers(),
+        "paid_shirts_in_order": paid_shirts_in_order(),
+        "conflict_check_two_sided": conflict_check_two_sided(),
+        "weight_sweep": weight_sweep(),
+        "one_launch": one_launch(),
     }
     for row in results["later_buyers"]["rows"]:  # theta = 1 must reproduce the Section 5 example exactly
         same = next(c for c in results["capstone"] if (c["h"], c["m"]) == (row["h"], row["m"]))

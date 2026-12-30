@@ -1,8 +1,8 @@
 """Write the paper's four figures as TikZ files, with every plotted value computed from the archive.
 
-Usage: python make_figures.py   (run from this folder after python reproduce.py)
-Reads numerical_results.json and visuelle/RESULTS.json from that folder and calls reproduce.py's
-own predictive() and capstone() functions, so the figures cannot drift from the reported numbers.
+Usage: python make_figures.py   (run from this folder)
+Calls reproduce.py's own functions and reads visuelle/RESULTS.json, so the figures cannot drift
+from the reported numbers.
 """
 import importlib.util
 import json
@@ -15,7 +15,6 @@ OUT.mkdir(exist_ok=True)
 spec = importlib.util.spec_from_file_location('reproduce', ARCHIVE / 'reproduce.py')
 rep = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rep)
-results = json.loads((ARCHIVE / 'numerical_results.json').read_text())
 retail = json.loads((ARCHIVE / 'visuelle' / 'RESULTS.json').read_text())['paired_comparisons']
 
 
@@ -24,51 +23,90 @@ def minus(value, digits=3):
     return ('$-$' if value < 0 else '$+$') + text
 
 
-# Figure 1: flow (no data).
-(OUT / 'fig-flow.tex').write_text(r'''\begin{tikzpicture}[box/.style={draw,minimum width=2.75cm,minimum height=1.05cm,align=center,font=\small},>=stealth]
-\node[box] (a) at (0,0) {Paid offer\\[-1pt]\footnotesize $k$ paid among $n$};
-\node[box] (b) at (3.45,0) {Update rate\\[-1pt]\footnotesize Beta$(a,b)$};
-\node[box] (c) at (6.9,0) {Predict buyers\\[-1pt]\footnotesize $N$ further people};
-\node[box] (d) at (10.35,0) {Choose order\\[-1pt]\footnotesize value and cash};
-\draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
-\draw[->,dashed,tiggrey] (3.45,-1.35) -- (b.south);
-\node[font=\footnotesize,text=tiggrey] at (3.45,-1.6) {optional historical rate $\rho$ and weight $m$};
-\end{tikzpicture}
+def write(name, text):
+    (OUT / name).write_text(text, encoding='utf-8', newline='\n')
+
+
+def rp(v):
+    return ('$-$' if v < 0 else '$+$') + f'Rp{abs(round(v)):,}'
+
+
+def value(h, m):
+    return rep.capstone(h, m)['value_order24']
+
+
+def pts(pairs, digits=3):
+    return ' '.join(f'({x:.3f},{y:.{digits}f})' for x, y in pairs)
+
+
+AXIS = ('anchor=south west,scale only axis,clip=false,axis x line*=bottom,axis y line*=left,axis line style={black!60},'
+        'tick align=outside,tick style={black!60,line width=.4pt},major tick length=2.5pt,tick label style={font=\\footnotesize}')
+
+
+# Figure 1: the value of ordering 24 for each assumed audience of the older shirt.
+vals = {h: value(h, 5) for h in range(8, 31)}
+pilot = value(10, 0)
+assert vals[16] > 0 > vals[17] and round(vals[16]) == 14791 and round(vals[17]) == -6838 and round(pilot) == -223396
+every = pts((h, v / 1000) for h, v in vals.items())
+up = pts((h, v / 1000) for h, v in vals.items() if v > 0)
+down = pts((h, v / 1000) for h, v in vals.items() if v < 0)
+write('fig-main.tex', rf'''\begin{{tikzpicture}}[font=\footnotesize]
+\path[use as bounding box] (0,0) rectangle (13.97,6.2);
+\node[anchor=north west,inner sep=0] at (0,6.2) {{Expected value of ordering 24 shirts (thousand rupiah)}};
+\begin{{axis}}[at={{(1.0cm,1.0cm)}},{AXIS},width=12.9cm,height=4.6cm,xmin=7.5,xmax=30.5,ymin=-300,ymax=370,
+  xtick={{8,10,12,14,16,18,20,22,24,26,28,30}},ytick={{-200,0,200}},yticklabels={{$-200$,0,$+200$}}]
+\draw[black,line width=.7pt] (axis cs:7.5,0) -- (axis cs:30.5,0);
+\draw[black!60,line width=.5pt,dashed] (axis cs:7.5,{pilot / 1000:.3f}) -- (axis cs:30.5,{pilot / 1000:.3f});
+\addplot[black!50,line width=.5pt] coordinates {{{every}}};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {{{up}}};
+\addplot[only marks,mark=*,mark size=2pt,mark options={{draw=black,fill=white,line width=.6pt}}] coordinates {{{down}}};
+\node[anchor=south east,font=\footnotesize\itshape,inner xsep=0] at (axis cs:30.5,4) {{order 24}};
+\node[anchor=north east,font=\footnotesize\itshape,inner xsep=0] at (axis cs:30.5,-4) {{order none}};
+\draw[black!60,line width=.4pt] (axis cs:16.18,26) -- (axis cs:17.35,118);
+\node[anchor=south west,align=left,inner sep=1pt] at (axis cs:17.3,118) {{16 people: {rp(vals[16])}, so order 24}};
+\draw[black!60,line width=.4pt] (axis cs:16.8,-18) -- (axis cs:15.75,-96);
+\node[anchor=north east,align=right,inner sep=1pt] at (axis cs:15.9,-98) {{17 people: {rp(vals[17])}, so order none}};
+\node[anchor=north east,inner xsep=0,inner ysep=2pt] at (axis cs:30.5,{pilot / 1000:.3f}) {{pre-order alone, nothing borrowed: {rp(pilot)}, so order none}};
+\end{{axis}}
+\node[anchor=south,inner sep=0] at (7.45,0.02) {{People assumed to have seen the older shirt in each shop, $h$}};
+\end{{tikzpicture}}
 ''')
 
-# Figure 2: change in regret, exact and simulated, uniform prior.
-names = [('Aligned', 'Pattern holds'), ('Uninformative', 'Groups equal'), ('Conflicting', 'Pattern reverses')]
-x0, scale = 3.2, 10.2 / 120  # cm at -60 thousand; cm per thousand rupiah
-X = lambda thousand: x0 + (thousand + 60) * scale
-lines = [r'\begin{tikzpicture}[font=\footnotesize]']
-y = 0.0
-rows = []
-for key, title in names:
-    lines.append(rf'\node[anchor=east,font=\footnotesize\itshape] at ({x0 - 0.7:.3f},{y:.3f}) {{{title}}};')
-    y -= 0.5
-    for policy, label, colour in (('broad', 'Pooled', 'black'), ('matched', 'Matched', 'tigred')):
-        world = results['worlds'][key][policy]
-        exact = world['enumeration']['mean_regret_difference'] / 1000
-        sim = world['simulation']['mean_regret_difference'] / 1000
-        lo, hi = (v / 1000 for v in world['simulation']['mc_interval_95'])
-        lines.append(rf'\node[anchor=east] at ({x0 - 0.3:.3f},{y:.3f}) {{{label}}};')
-        lines.append(rf'\draw[tiggrey] ({X(lo):.3f},{y - 0.12:.3f}) -- ({X(hi):.3f},{y - 0.12:.3f}); \draw[tiggrey] ({X(lo):.3f},{y - 0.19:.3f}) -- ({X(lo):.3f},{y - 0.05:.3f}); \draw[tiggrey] ({X(hi):.3f},{y - 0.19:.3f}) -- ({X(hi):.3f},{y - 0.05:.3f});')
-        lines.append(rf'\draw[tiggrey,fill=white] ({X(sim):.3f},{y - 0.12:.3f}) circle (0.06);')
-        lines.append(rf'\node[diamond,fill={colour},inner sep=0pt,minimum size=0.17cm] at ({X(exact):.3f},{y + 0.04:.3f}) {{}};')
-        rows.append((title, label, exact, sim))
-        y -= 0.5
-bottom = y - 0.15
-lines.append(rf'\draw ({X(0):.3f},0.25) -- ({X(0):.3f},{bottom:.3f});')
-lines.append(rf'\draw ({X(-60):.3f},{bottom:.3f}) -- ({X(60):.3f},{bottom:.3f});')
-for tick in range(-60, 61, 20):
-    lines.append(rf'\draw ({X(tick):.3f},{bottom:.3f}) -- ({X(tick):.3f},{bottom - 0.08:.3f}) node[below] {{${tick}$}};')
-lines.append(rf'\node[font=\footnotesize\itshape,text=tiggrey,anchor=east] at ({X(0) - 0.1:.3f},{bottom + 0.18:.3f}) {{$\leftarrow$ borrowing helps}};')
-lines.append(rf'\node[font=\footnotesize\itshape,text=tiggrey,anchor=west] at ({X(0) + 0.1:.3f},{bottom + 0.18:.3f}) {{borrowing hurts $\rightarrow$}};')
-lines.append(rf'\node at ({X(0):.3f},{bottom - 0.85:.3f}) {{Change in expected regret (thousand Rp per decision)}};')
-lines.append(rf'\node[diamond,fill=black,inner sep=0pt,minimum size=0.17cm] at ({X(-50):.3f},0.75) {{}}; \node[anchor=west] at ({X(-48.5):.3f},0.75) {{exact, all 41 pilots}};')
-lines.append(rf'\draw[tiggrey] ({X(-12):.3f},0.75) -- ({X(-4):.3f},0.75); \draw[tiggrey,fill=white] ({X(-8):.3f},0.75) circle (0.06); \node[anchor=west] at ({X(-3):.3f},0.75) {{640 simulated pilots, approximate 95\% interval}};')
-lines.append(r'\end{tikzpicture}')
-(OUT / 'fig-regret.tex').write_text('\n'.join(lines) + '\n')
+# Figure 2: what a right match saves and what a wrong match costs, by weight.
+RATES = rep.WORLD_RATES
+
+
+def sweep(a0, b0, weights=range(1, 21)):
+    base = rep.expected_regret(RATES['Aligned'], lambda k, c: rep.prior_order(k, a0, b0, 0, 0))
+    rows = []
+    for m in weights:
+        right = rep.expected_regret(RATES['Aligned'], lambda k, c: rep.prior_order(k, a0, b0, c, m)) - base
+        wrong = rep.expected_regret(RATES['Conflicting'], lambda k, c: rep.prior_order(k, a0, b0, c, m)) - base
+        rows.append((m, -right / 1000, wrong / 1000))
+    return rows
+
+
+panels = [('Uniform prior, Beta$(1,1)$', sweep(1, 1)), ('Jeffreys prior, Beta$(0.5,0.5)$', sweep(0.5, 0.5)), ('Beta$(1,9)$, mean 10\\%', sweep(1, 9))]
+for _, rows in panels:
+    assert all(cost > saved for m, saved, cost in rows if m >= 5)
+assert round(1000 * panels[0][1][9][1]) == 41894 and round(1000 * panels[0][1][9][2]) == 60760
+body = [r'\begin{tikzpicture}[font=\footnotesize]', r'\path[use as bounding box] (0,0) rectangle (13.97,5.55);',
+        r'\node[anchor=north west,inner sep=0] at (0,5.55) {Thousand rupiah per decision};']
+for i, (title, rows) in enumerate(panels):
+    x = 0.75 + i * 4.52
+    ylab = '{0,50,100,150}' if i == 0 else '{}'
+    body.append(rf'''\begin{{axis}}[at={{({x:.2f}cm,1.0cm)}},{AXIS},width=4.05cm,height=3.45cm,xmin=0,xmax=21,ymin=0,ymax=158,
+  xtick={{1,5,10,15,20}},ytick={{0,50,100,150}},yticklabels={ylab},ymajorgrids,grid style={{black!14,line width=.3pt}}]
+\draw[black!45,line width=.4pt] (axis cs:10,0) -- (axis cs:10,158);
+\addplot[black!55,line width=.6pt,mark=*,mark size=1.3pt,mark options={{draw=black!70,fill=white,line width=.5pt}}] coordinates {{{pts((m, s) for m, s, _ in rows)}}};
+\addplot[black,line width=.6pt,mark=*,mark size=1.3pt] coordinates {{{pts((m, w) for m, _, w in rows)}}};
+\node[anchor=south west,inner sep=0] at (axis cs:0,166) {{{title}}};''')
+    if i == 0:
+        body.append(r'\node[anchor=south east,align=right,inner sep=0] at (axis cs:20.8,121) {a wrong\\match costs};'
+                    r'\node[anchor=north east,align=right,inner sep=0] at (axis cs:20.8,42) {a right\\match saves};')
+    body.append(r'\end{axis}')
+body += [r'\node[anchor=south,inner sep=0] at (7.3,0.02) {Weight given to the older product, $m$ (people)};', r'\end{tikzpicture}', '']
+write('fig-regret.tex', '\n'.join(body))
 
 # Figure 3: Section 5 sensitivity, computed with reproduce.capstone() and reproduce.predictive().
 pilot = rep.predictive(200, 4, 48)
@@ -140,8 +178,5 @@ lines.append(rf'\node at ({Xr(-0.02):.3f},{axis_y - 0.75:.2f}) {{Change in MAE (
 lines.append(r'\end{tikzpicture}')
 (OUT / 'fig-retail.tex').write_text('\n'.join(lines) + '\n')
 
-print('Figure 2 rows (thousand Rp, exact / simulated):')
-for title, label, exact, sim in rows:
-    print(f'  {title:16s} {label:8s} {exact:+8.3f} {sim:+8.3f}')
 print('Figure 3 weight needed at h = 10, 16, 17, 20:', [threshold(h) for h in (10, 16, 17, 20)])
 print('Figure 4:', [(label, round(r['mae_difference'], 4), round(r['lower'], 4), round(r['upper'], 4)) for label, r in pairs])
