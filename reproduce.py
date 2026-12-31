@@ -293,7 +293,7 @@ def weight_sweep():
 
 
 def one_launch():
-    """Section 7.3: how often one launch lands outside or inside the 80% range (50 people first, 200 later)."""
+    """Section 8.3: how often one launch lands outside or inside the 80% range (50 people first, 200 later)."""
     ranges = []
     for k in range(51):
         total, low, high = 0.0, None, None

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\footnotesize]
+\begin{axis}[width=11.6cm,height=6.2cm,xmin=-0.6,xmax=11.6,ymin=0,ymax=42,xtick={0,1,...,9},ytick={0,10,20,30,40},axis lines=left,clip=false,
+  xlabel={Buyers among the first 50 visitors, $k$},ylabel={Buyers among the next 200},tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\addplot[tiggrey!60,only marks,mark=none,error bars/.cd,y dir=both,y explicit,error mark=none,error bar style={line width=.6pt}] coordinates {(0,2.94) +- (0,5.06) -= (0,2.94) (1,5.69) +- (0,7.31) -= (0,4.69) (2,8.89) +- (0,9.11) -= (0,6.89) (3,11.78) +- (0,11.22) -= (0,8.78) (4,12.60) +- (0,14.40) -= (0,8.60) (5,15.68) +- (0,11.32) -= (0,9.68) (6,14.70) +- (0,13.30) -= (0,11.70) (7,21.80) +- (0,13.20) -= (0,10.80) (8,18.85) +- (0,18.15) -= (0,10.85) (9,23.62) +- (0,8.38) -= (0,8.62)};
+\addplot[black,thick,dashed] coordinates {(0,3.85) (1,7.69) (2,11.54) (3,15.38) (4,19.23) (5,23.08) (6,26.92) (7,30.77) (8,34.62) (9,38.46)};
+\addplot[tigred,thick] coordinates {(0,5.03) (1,7.11) (2,9.19) (3,11.27) (4,13.35) (5,15.43) (6,17.51) (7,19.60) (8,21.68) (9,23.76)};
+\addplot[black,only marks,mark=*,mark size=2pt] coordinates {(0,2.94) (1,5.69) (2,8.89) (3,11.78) (4,12.60) (5,15.68) (6,14.70) (7,21.80) (8,18.85) (9,23.62)};
+\node[anchor=west] at (axis cs:9.2,38.6) {original model};
+\node[anchor=west] at (axis cs:9.2,26.2) {careful version};
+\node[anchor=west] at (axis cs:9.2,20.4) {what happened};
+\end{axis}
+\end{tikzpicture}

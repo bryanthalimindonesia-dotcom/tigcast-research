@@ -1,7 +1,7 @@
-"""Write the paper's four figures as TikZ files, with every plotted value computed from the archive.
+"""Write the paper's five figures as TikZ files, with every plotted value computed from the archive.
 
 Usage: python make_figures.py   (run from this folder)
-Calls reproduce.py's own functions and reads visuelle/RESULTS.json, so the figures cannot drift
+Calls reproduce.py's own functions and reads visuelle/RESULTS.json and real_shoppers/RESULTS.json, so the figures cannot drift
 from the reported numbers.
 """
 import importlib.util
@@ -16,6 +16,7 @@ spec = importlib.util.spec_from_file_location('reproduce', ARCHIVE / 'reproduce.
 rep = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rep)
 retail = json.loads((ARCHIVE / 'visuelle' / 'RESULTS.json').read_text())['paired_comparisons']
+shoppers = json.loads((ARCHIVE / 'real_shoppers' / 'RESULTS.json').read_text(encoding='utf-8'))
 
 
 def minus(value, digits=3):
@@ -157,7 +158,26 @@ last_h = edge[-1][0]
 \end{{tikzpicture}}
 ''')
 
-# Figure 4: VISUELLE paired differences with launch-date bootstrap intervals.
+# Figure 4: real later buyers against both forecasts, from the check on real shoppers.
+later = shoppers['studies'][0]['sets']['new, later']; first, careful = 'Tigcast today, Beta(1, 1)', 'Learned start, discounted'
+rows = [r for r in later['by k'] if r['k'] <= 9]
+at = lambda key: ' '.join(f"({r['k']},{key(r):.2f})" for r in rows)
+bars = ' '.join(f"({r['k']},{r['real average']:.2f}) +- (0,{r['real 10 to 90%'][1] - r['real average']:.2f}) -= (0,{r['real average'] - r['real 10 to 90%'][0]:.2f})" for r in rows)
+write('fig-shoppers.tex', rf'''\begin{{tikzpicture}}[font=\footnotesize]
+\begin{{axis}}[width=11.6cm,height=6.2cm,xmin=-0.6,xmax=11.6,ymin=0,ymax=42,xtick={{0,1,...,9}},ytick={{0,10,20,30,40}},axis lines=left,clip=false,
+  xlabel={{Buyers among the first 50 visitors, $k$}},ylabel={{Buyers among the next 200}},tick label style={{font=\footnotesize}},label style={{font=\footnotesize}}]
+\addplot[tiggrey!60,only marks,mark=none,error bars/.cd,y dir=both,y explicit,error mark=none,error bar style={{line width=.6pt}}] coordinates {{{bars}}};
+\addplot[black,thick,dashed] coordinates {{{at(lambda r: r[first]['average'])}}};
+\addplot[tigred,thick] coordinates {{{at(lambda r: r[careful]['average'])}}};
+\addplot[black,only marks,mark=*,mark size=2pt] coordinates {{{at(lambda r: r['real average'])}}};
+\node[anchor=west] at (axis cs:9.2,38.6) {{original model}};
+\node[anchor=west] at (axis cs:9.2,26.2) {{careful version}};
+\node[anchor=west] at (axis cs:9.2,20.4) {{what happened}};
+\end{{axis}}
+\end{{tikzpicture}}
+''')
+
+# Figure 5: VISUELLE paired differences with launch-date bootstrap intervals.
 pairs = [('Photo vs category median', retail['image_minus_category']),
          ('Photo + tags vs tags', retail['tags_image_equal_minus_tags_equal'])]
 Xr = lambda v: 4.2 + (v + 0.065) * (6.0 / 0.09)
@@ -179,4 +199,4 @@ lines.append(r'\end{tikzpicture}')
 (OUT / 'fig-retail.tex').write_text('\n'.join(lines) + '\n')
 
 print('Figure 3 weight needed at h = 10, 16, 17, 20:', [threshold(h) for h in (10, 16, 17, 20)])
-print('Figure 4:', [(label, round(r['mae_difference'], 4), round(r['lower'], 4), round(r['upper'], 4)) for label, r in pairs])
+print('Figure 5:', [(label, round(r['mae_difference'], 4), round(r['lower'], 4), round(r['upper'], 4)) for label, r in pairs])

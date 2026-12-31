@@ -4,7 +4,7 @@ Code and data for the working paper *Tigcast and the first stock order: when sho
 
 A supplier may require a small brand to order at least 24 shirts before the brand has good evidence it can sell even 16. The paper turns a small paid pre-order into an order size with a beta-binomial forecast, a supplier minimum and a cash limit, then asks when borrowing sales history from an older product helps and when it hurts.
 
-- Paper: [Tigcast-and-the-first-stock-order.pdf](Tigcast-and-the-first-stock-order.pdf) (13 pages, 30 December 2026)
+- Paper: [Tigcast-and-the-first-stock-order.pdf](Tigcast-and-the-first-stock-order.pdf) (14 pages, 31 December 2026)
 - The tool built on it: https://tigcast.app/?lang=en (free; the demo needs no sign-up)
 
 ## Reproduce the results
@@ -13,9 +13,9 @@ The paper's own numbers need only Python 3's standard library. The retail benchm
 
 ```
 python reproduce.py      # recreates numerical_results.json: Table 1 (three starting priors and the simple rules),
-                         # the Monte Carlo check (Table 3), the Section 5 example with its conflict checks, paid shirts
-                         # and later buyers, every weight from 1 to 20 (Figure 2) and the one-launch odds in Section 7.3
-python make_figures.py   # rewrites figures/fig-*.tex from reproduce.py and visuelle/RESULTS.json
+                         # the Monte Carlo check (Table 4), the Section 5 example with its conflict checks, paid shirts
+                         # and later buyers, every weight from 1 to 20 (Figure 2) and the one-launch odds in Section 8.3
+python make_figures.py   # rewrites figures/fig-*.tex from reproduce.py and the two RESULTS.json files
 pdflatex tigcast.tex     # run twice; builds the paper from source, including the figures
 ```
 
@@ -27,11 +27,11 @@ The main model assumes the people who see the shirt after the pre-order buy at t
 
 ## A check on real shoppers
 
-`real_shoppers/` tests this on the visits of one European online shop (RecSys Challenge 2015). For 993 new products, the first 50 visitors stand in for the pre-order and the next 200 for the later audience.
+`real_shoppers/` (Section 6 of the paper) tests this on the visits of one European online shop (RecSys Challenge 2015). For 993 new products, the first 50 visitors stand in for the pre-order and the next 200 for the later audience.
 
 The paper's model guessed too high. It expected 15.6 buyers in the second group and there were 10.6, so it was 48% off. About two thirds of that comes from the uniform starting prior. The rest comes from later visitors, who were 14% less keen. Of the 24-shirt orders the model advised, 47% lost money where it expected 18%. A more careful version, fitted on earlier products only, expected 11.4 buyers, and 20% of its orders lost money where it expected 28%.
 
-The rules were written down before the data was opened ([PROTOCOL.md](real_shoppers/PROTOCOL.md)). The [results](real_shoppers/README.md) say what was added afterwards. This is one web shop, so the careful version may be wrong for a small brand too. The PDF doesn't have this check yet.
+The rules were written down before the data was opened ([PROTOCOL.md](real_shoppers/PROTOCOL.md)). The [results](real_shoppers/README.md) say what was added afterwards. This is one web shop, so the careful version may be wrong for a small brand too.
 
 ## What is in here
 
@@ -41,8 +41,8 @@ The rules were written down before the data was opened ([PROTOCOL.md](real_shopp
 | `numerical_results.json` | The numbers behind the paper's simulation, worked example and test plan |
 | `make_figures.py`, `figures/` | The figures, generated from the results |
 | `tigcast.tex` | The paper's LaTeX source |
-| `visuelle/` | The retail benchmark (Section 6): code, protocol, tests and aggregate scores |
-| `real_shoppers/` | The check on real shoppers: rules, code, tests and totals |
+| `visuelle/` | The retail benchmark (Section 7): code, protocol, tests and aggregate scores |
+| `real_shoppers/` | The check on real shoppers (Section 6): rules, code, tests and totals |
 | `check_visuelle.py` | Checks the benchmark scores quoted in the paper |
 | `BreakEven.lean`, `Lean-verification.txt` | A short formal check of the break-even arithmetic in Eq. (5) |
 
